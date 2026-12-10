@@ -334,7 +334,7 @@
       "refersTo": "button",
       "description": "Default typographic button: transparent, 1px ink border, tracked caps.",
       "html": "<button class=\"ds-btn\">Modifica</button> <button class=\"ds-btn\" disabled>Elimina</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:1px solid var(--ink,#16191F);border-radius:0;background:transparent;color:var(--ink,#16191F);cursor:pointer;font:700 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-btn:focus-visible{outline:2px solid var(--lang,#B0243A);outline-offset:3px}.ds-btn:disabled{text-decoration:line-through;opacity:.55;cursor:not-allowed}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:1px solid var(--ink,#16191F);border-radius:0;background:transparent;color:var(--ink,#16191F);cursor:pointer;font:700 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-btn:focus-visible{outline:2px solid var(--lang,#0055A4);outline-offset:3px}.ds-btn:disabled{text-decoration:line-through;opacity:.55;cursor:not-allowed}"
     },
     {
       "name": "Primary Button",
@@ -342,7 +342,7 @@
       "refersTo": "button-primary",
       "description": "Main action of a view, filled in the active language cloth.",
       "html": "<button class=\"ds-btn-primary\">Salva la voce</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:1px solid var(--lang,#B0243A);border-radius:0;background:var(--lang,#B0243A);color:#fff;cursor:pointer;font:700 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-btn-primary:focus-visible{outline:2px solid var(--lang,#B0243A);outline-offset:3px}.ds-btn-primary:disabled{text-decoration:line-through;opacity:.55;cursor:not-allowed}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:1px solid var(--lang,#0055A4);border-radius:0;background:var(--lang,#0055A4);color:#fff;cursor:pointer;font:700 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-btn-primary:focus-visible{outline:2px solid var(--lang,#0055A4);outline-offset:3px}.ds-btn-primary:disabled{text-decoration:line-through;opacity:.55;cursor:not-allowed}"
     },
     {
       "name": "Filter Chip",
@@ -350,7 +350,7 @@
       "refersTo": "chip",
       "description": "List filters; pressed chips are inked solid.",
       "html": "<button class=\"ds-chip\" aria-pressed=\"true\">tutte</button> <button class=\"ds-chip\" aria-pressed=\"false\">da ripassare</button>",
-      "css": ".ds-chip{border:1px solid var(--ink,#16191F);border-radius:0;background:transparent;color:var(--ink,#16191F);padding:6px 12px;min-height:34px;font:600 .8125rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;cursor:pointer}.ds-chip[aria-pressed=true]{background:var(--ink,#16191F);color:var(--paper,#F3F4F1)}.ds-chip:focus-visible{outline:2px solid var(--lang,#B0243A);outline-offset:3px}"
+      "css": ".ds-chip{border:1px solid var(--ink,#16191F);border-radius:0;background:transparent;color:var(--ink,#16191F);padding:6px 12px;min-height:34px;font:600 .8125rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;cursor:pointer}.ds-chip[aria-pressed=true]{background:var(--ink,#16191F);color:var(--paper,#F3F4F1)}.ds-chip:focus-visible{outline:2px solid var(--lang,#0055A4);outline-offset:3px}"
     },
     {
       "name": "Field",
@@ -358,7 +358,7 @@
       "refersTo": "field",
       "description": "White slip with tracked-caps label above and pencil hint below.",
       "html": "<label class=\"ds-field\"><span>Parola</span><input lang=\"fr\" placeholder=\"le choix\"><small>con l'articolo</small></label>",
-      "css": ".ds-field{display:block}.ds-field>span{display:block;margin-bottom:4px;font:700 .75rem \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#4A505C)}.ds-field input{width:100%;border:1px solid var(--ink,#16191F);border-radius:0;background:#fff;padding:12px;font:400 1.0625rem \"Source Serif 4\",Georgia,serif;color:var(--ink,#16191F);-webkit-appearance:none;appearance:none}.ds-field input:focus{outline:2px solid var(--lang,#B0243A);outline-offset:-1px}.ds-field small{display:block;margin-top:4px;color:var(--ink-3,#5F6574);font-size:.875rem}"
+      "css": ".ds-field{display:block}.ds-field>span{display:block;margin-bottom:4px;font:700 .75rem \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#4A505C)}.ds-field input{width:100%;border:1px solid var(--ink,#16191F);border-radius:0;background:#fff;padding:12px;font:400 1.0625rem \"Source Serif 4\",Georgia,serif;color:var(--ink,#16191F);-webkit-appearance:none;appearance:none}.ds-field input:focus{outline:2px solid var(--lang,#0055A4);outline-offset:-1px}.ds-field small{display:block;margin-top:4px;color:var(--ink-3,#5F6574);font-size:.875rem}"
     },
     {
       "name": "Search",
@@ -366,7 +366,7 @@
       "refersTo": "field",
       "description": "Borderless search on a single ink underline that thickens to the language colour on focus.",
       "html": "<label class=\"ds-search\"><input type=\"search\" placeholder=\"Cerca in italiano o in francese\"></label>",
-      "css": ".ds-search{display:flex;border-bottom:1px solid var(--ink,#16191F);padding:4px 0}.ds-search input{flex:1;border:0;background:transparent;padding:10px 0;font:500 1.0625rem \"Archivo Narrow\",\"Arial Narrow\",sans-serif;outline:none;color:var(--ink,#16191F)}.ds-search:focus-within{border-bottom:2px solid var(--lang,#B0243A);margin-bottom:-1px}"
+      "css": ".ds-search{display:flex;border-bottom:1px solid var(--ink,#16191F);padding:4px 0}.ds-search input{flex:1;border:0;background:transparent;padding:10px 0;font:500 1.0625rem \"Archivo Narrow\",\"Arial Narrow\",sans-serif;outline:none;color:var(--ink,#16191F)}.ds-search:focus-within{border-bottom:2px solid var(--lang,#0055A4);margin-bottom:-1px}"
     },
     {
       "name": "Bottom Nav",
@@ -374,14 +374,14 @@
       "refersTo": "nav",
       "description": "Four sections; the current one takes the language colour and an underline.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 10h16M4 15h10M4 20h7\"/></svg><span>Voci</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z\"/><path d=\"m14.5 7.5 3 3\"/></svg><span>Interroga</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 4v16M4 12h16\"/></svg><span>Aggiungi</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3\"/></svg><span>Impostazioni</span></a></nav>",
-      "css": ".ds-nav{display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:var(--paper,#F3F4F1);border-top:1px solid var(--ink,#16191F)}.ds-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font:700 .6875rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4A505C)}.ds-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-nav a[aria-current=page]{color:var(--lang,#B0243A)}.ds-nav a[aria-current=page] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.ds-nav a:focus-visible{outline:2px solid var(--lang,#B0243A);outline-offset:-4px}"
+      "css": ".ds-nav{display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:var(--paper,#F3F4F1);border-top:1px solid var(--ink,#16191F)}.ds-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font:700 .6875rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4A505C)}.ds-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-nav a[aria-current=page]{color:var(--lang,#0055A4)}.ds-nav a[aria-current=page] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.ds-nav a:focus-visible{outline:2px solid var(--lang,#0055A4);outline-offset:-4px}"
     },
     {
       "name": "Thumb-Index Tabs",
       "kind": "custom",
       "refersTo": "thumb-tab",
       "description": "Signature: three language cloths on the right edge; the active one is wider.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" style=\"background:#1D3C8C\" aria-pressed=\"false\">EN</button><button class=\"ds-tab\" style=\"background:#B0243A\" aria-pressed=\"true\">FR</button><button class=\"ds-tab\" style=\"background:#1F6B52\" aria-pressed=\"false\">ES</button></div>",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" style=\"background:#C8102E\" aria-pressed=\"false\">EN</button><button class=\"ds-tab\" style=\"background:#0055A4\" aria-pressed=\"true\">FR</button><button class=\"ds-tab\" style=\"background:#F1BF00\" aria-pressed=\"false\">ES</button></div>",
       "css": ".ds-tabs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ds-tab{width:34px;height:68px;border:0;border-radius:0;padding:0;color:#fff;cursor:pointer;font:700 .8125rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;letter-spacing:.12em;writing-mode:vertical-rl;transition:width .3s cubic-bezier(.16,1,.3,1)}.ds-tab[aria-pressed=true]{width:44px}.ds-tab:focus-visible{outline:2px solid #fff;outline-offset:-5px}"
     },
     {
@@ -390,7 +390,7 @@
       "refersTo": "title",
       "description": "Target word, Italian gloss, memory ramp; a due row carries a square mark.",
       "html": "<ul class=\"ds-list\"><li class=\"due\"><button><span class=\"w\" lang=\"fr\">le choix</span><span class=\"it\">la scelta</span><span class=\"meta\"><span class=\"ds-ramp\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></span></span></button></li><li><button><span class=\"w\" lang=\"fr\">l'environnement</span><span class=\"it\">l'ambiente</span><span class=\"meta\"><span class=\"ds-ramp\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></span></span></button></li></ul>",
-      "css": ".ds-list{list-style:none;margin:0;padding:0;background:var(--paper,#F3F4F1)}.ds-list li{border-bottom:1px solid var(--paper-2,#E8EAE5)}.ds-list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer;color:var(--ink,#16191F)}.ds-list button:focus-visible{outline:2px solid var(--lang,#B0243A);outline-offset:3px}.ds-list .w{font:700 1.1875rem/1.25 \"Source Serif 4\",Georgia,serif}.ds-list .it{font:500 .9375rem/1.3 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;color:var(--ink-2,#4A505C)}.ds-list .meta{grid-row:1/span 2;grid-column:2;align-self:center}.ds-list li.due .w::after{content:\"\";display:inline-block;width:7px;height:7px;margin-left:8px;vertical-align:.2em;background:var(--lang,#B0243A)}.ds-ramp{display:inline-flex;gap:2px}.ds-ramp i{width:12px;height:6px;background:var(--lang-tint,#F1DADE)}.ds-ramp i.on{background:var(--lang,#B0243A)}"
+      "css": ".ds-list{list-style:none;margin:0;padding:0;background:var(--paper,#F3F4F1)}.ds-list li{border-bottom:1px solid var(--paper-2,#E8EAE5)}.ds-list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer;color:var(--ink,#16191F)}.ds-list button:focus-visible{outline:2px solid var(--lang,#0055A4);outline-offset:3px}.ds-list .w{font:700 1.1875rem/1.25 \"Source Serif 4\",Georgia,serif}.ds-list .it{font:500 .9375rem/1.3 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;color:var(--ink-2,#4A505C)}.ds-list .meta{grid-row:1/span 2;grid-column:2;align-self:center}.ds-list li.due .w::after{content:\"\";display:inline-block;width:7px;height:7px;margin-left:8px;vertical-align:.2em;background:var(--lang,#0055A4)}.ds-ramp{display:inline-flex;gap:2px}.ds-ramp i{width:12px;height:6px;background:var(--lang-tint,#D9E5F2)}.ds-ramp i.on{background:var(--lang,#0055A4)}"
     },
     {
       "name": "Quiz Verdict",
@@ -398,7 +398,7 @@
       "refersTo": "answer",
       "description": "Graded answer in pen colours: red for wrong, blue for accent-only.",
       "html": "<p class=\"ds-graded\" lang=\"fr\">l'<span class=\"acc\">e</span>lève</p><div class=\"ds-verdict acc\"><b>Errore di accento</b>Manca l'accento acuto sulla prima e. Conta come sbagliata.</div><p class=\"ds-graded\"><span class=\"bad\">le chois</span></p><div class=\"ds-verdict bad\"><b>Sbagliato</b>La risposta giusta è:<span class=\"right\">le choix</span></div>",
-      "css": ".ds-graded{margin:12px 0 0;font:400 1.75rem/1.25 \"Source Serif 4\",Georgia,serif;color:var(--ink,#16191F)}.ds-graded .bad{color:var(--pen-red,#C8231B);text-decoration:line-through;text-decoration-thickness:2px}.ds-graded .acc{color:var(--pen-blue,#2350C8);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.ds-verdict{margin:14px 0;padding:12px 14px;border:2px solid currentColor;font:400 1rem/1.45 \"Source Serif 4\",Georgia,serif}.ds-verdict b{display:block;margin-bottom:2px;font-family:\"Archivo Narrow\",\"Arial Narrow\",sans-serif;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase}.ds-verdict.ok{color:var(--es,#1F6B52)}.ds-verdict.bad{color:var(--pen-red,#C8231B)}.ds-verdict.acc{color:var(--pen-blue,#2350C8)}.ds-verdict .right{display:block;margin-top:4px;color:var(--ink,#16191F);font:700 1.25rem \"Source Serif 4\",Georgia,serif}"
+      "css": ".ds-graded{margin:12px 0 0;font:400 1.75rem/1.25 \"Source Serif 4\",Georgia,serif;color:var(--ink,#16191F)}.ds-graded .bad{color:var(--pen-red,#C8231B);text-decoration:line-through;text-decoration-thickness:2px}.ds-graded .acc{color:var(--pen-blue,#2350C8);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.ds-verdict{margin:14px 0;padding:12px 14px;border:2px solid currentColor;font:400 1rem/1.45 \"Source Serif 4\",Georgia,serif}.ds-verdict b{display:block;margin-bottom:2px;font-family:\"Archivo Narrow\",\"Arial Narrow\",sans-serif;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase}.ds-verdict.ok{color:var(--es,#F1BF00)}.ds-verdict.bad{color:var(--pen-red,#C8231B)}.ds-verdict.acc{color:var(--pen-blue,#2350C8)}.ds-verdict .right{display:block;margin-top:4px;color:var(--ink,#16191F);font:700 1.25rem \"Source Serif 4\",Georgia,serif}"
     }
   ],
   "narrative": {

@@ -7,15 +7,18 @@ colors:
   ink: "#16191F"
   ink-2: "#4A505C"
   ink-3: "#5F6574"
-  en: "#1D3C8C"
-  en-tint: "#DCE2F0"
-  en-ink: "#C9D3EE"
-  fr: "#B0243A"
-  fr-tint: "#F1DADE"
-  fr-ink: "#F3CBD2"
-  es: "#1F6B52"
-  es-tint: "#D8E8E1"
-  es-ink: "#C5E3D7"
+  en: "#C8102E"
+  en-tint: "#F6DADF"
+  en-ink: "#FBE3E7"
+  fr: "#0055A4"
+  fr-tint: "#D9E5F2"
+  fr-ink: "#DDE9F7"
+  es: "#F1BF00"
+  es-tint: "#FBEFC0"
+  es-ink: "#4F3D00"
+  es-on: "#16191F"
+  es-text: "#7A5A00"
+  ok: "#1F6B52"
   pen-red: "#C8231B"
   pen-blue: "#2350C8"
 typography:
@@ -141,7 +144,7 @@ The world explicitly rejects the category default of rounded flashcards on grey 
 
 **Key Characteristics:**
 - Cool paper ground, near-black ink, 1px ink rules.
-- One binding colour per language (EN indigo, FR carminio, ES verde bottiglia), applied flat; the active language drives `--lang`.
+- One binding colour per language, taken from its national flag (EN Union Jack red, FR French blue, ES Spanish yellow), applied flat; the active language drives `--lang`. A small flag sits on each thumb tab and before the language name in the header.
 - Square corners everywhere; zero shadows.
 - Serif for entries and content, narrow grotesk in tracked capitals for labels and controls.
 - Lexicographic marks as content: ≈ synonyms, ≠ antonyms, the headword set bold inside italic examples.
@@ -153,13 +156,14 @@ The world explicitly rejects the category default of rounded flashcards on grey 
 A neutral paper-and-ink book with three saturated binding cloths and two correction pens; colour carries meaning (which language, which kind of mistake), never decoration.
 
 ### Primary (one per language, one active at a time)
-- **Indigo Cloth** (en): English binding. Header fill, EN thumb tab, EN key badge, and every `--lang` role while English is active.
-- **Carminio Cloth** (fr): French binding, and the default language. Same roles as above; also the PWA theme colour.
-- **Bottle-Green Cloth** (es): Spanish binding. Same roles; also doubles as the "correct" colour in quiz verdicts, recap and the success note.
+- **Union Red Cloth** (en, #C8102E): English binding. Header fill, EN thumb tab, EN key badge, and every `--lang` role while English is active.
+- **Tricolore Blue Cloth** (fr, #0055A4): French binding, and the default language. Same roles as above; also the PWA theme colour.
+- **Rojigualda Yellow Cloth** (es, #F1BF00): Spanish binding. Same roles, but text on it is ink (`--es-on`), and wherever the language colour would be printed on paper (labels, nav, focus, ramp outline) it uses deep gold `--es-text` #7A5A00, because yellow is unreadable on paper.
+- **Correct Green** (ok, #1F6B52): quiz verdicts, recap and the success note.
 
 Each cloth has two companions:
 - **Tint** (en-tint, fr-tint, es-tint): the unfilled steps of the memory ramp and the unfinished segments of the quiz progress bar. Never used for text.
-- **Cloth Ink** (en-ink, fr-ink, es-ink): the pale secondary text colour printed on the cloth header (the word counts). Measured at 4.5 to 6.8:1 on its cloth.
+- **Cloth Ink** (en-ink, fr-ink, es-ink): the pale secondary text colour printed on the cloth header (the word counts). Measured at 4.5:1 or more on its cloth.
 
 ### Tertiary (correction pens)
 - **Red Pen** (pen-red): a wrong answer: struck-through typed answer, "Sbagliato" verdict border, red segment of the quiz bar, error notes.
@@ -171,7 +175,7 @@ Each cloth has two companions:
 - **Book Ink** (ink): body text, 1px rules, button and field borders, pressed chips, the toast.
 - **Second Ink** (ink-2): Italian glosses, secondary lines, field labels, inactive nav items.
 - **Pencil Grey** (ink-3): placeholders, hint text under fields, muted notes, the scrollbar thumb.
-- **White** (#FFFFFF, not a token): text on every cloth, and the fill of form fields, notes and accent keys so they read as paper slips laid on the page.
+- **White** (#FFFFFF, not a token): text on the red and blue cloths (ink on yellow), and the fill of form fields, notes and accent keys so they read as paper slips laid on the page.
 
 ### Named Rules
 **The One Binding Rule.** Only the active language's cloth appears in chrome. The other two cloths show only on their own thumb tabs, their own key badges in "Nelle altre lingue", and the per-language blocks of the add form.
@@ -243,14 +247,14 @@ Plain, typographic, square.
 - **Quiz answer:** borderless, 2px ink underline that turns to the language colour on focus, answer type.
 
 ### Notes and verdicts
-- **Note:** white slip with a 1px border; error notes in red pen, success notes bordered in bottle green.
+- **Note:** white slip with a 1px border; error notes in red pen, success notes bordered in correct green.
 - **Verdict:** 2px box in the verdict colour (green correct, red wrong, blue accent), label in tracked capitals, the correct answer in bold serif ink.
 
 ### Navigation
 - **Bottom nav:** paper background, 1px ink top rule, 4 equal columns, stroke icon above a tracked-capital label in ink-2. The current section takes the language colour and its label is underlined (2px, 5px offset).
 
 ### Thumb-Index Tabs (signature)
-Three vertical cloth rectangles fixed to the right edge at mid-height, 6px apart, each in its own language colour with vertical tracked capitals (EN, FR, ES). The active tab widens from 34px to 44px with a 0.3s ease-out. Switching tabs re-binds the app: the header and every `--lang` role change colour together (header fill eases over 0.35s).
+Three vertical cloth rectangles fixed to the right edge at mid-height, 6px apart, each in its own language colour with a 21 by 14px flag above vertical tracked capitals (EN, FR, ES). The active tab widens from 34px to 44px with a 0.3s ease-out. Switching tabs re-binds the app: the header and every `--lang` role change colour together (header fill eases over 0.35s).
 
 ### Word List Row
 Target word in bold serif, Italian gloss under it in label-meta ink-2, memory ramp right-aligned. A row due for review carries a 7px solid square in the language colour after the word; user-added words carry a small "mia" tag in the language colour.

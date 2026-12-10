@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verbum</title>
 <meta name="description" content="Vocaboli di inglese, francese e spagnolo con sinonimi, contrari, esempi e interrogazioni.">
-<meta name="theme-color" content="#B0243A">
+<meta name="theme-color" content="#0055A4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -31,19 +31,22 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 1 1 4 0"/></symbol>
   <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></symbol>
+  <symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="f-en-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#f-en-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+  <symbol id="f-fr" viewBox="0 0 3 2"><path fill="#0055A4" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#EF4135" d="M2 0h1v2H2z"/></symbol>
+  <symbol id="f-es" viewBox="0 0 3 2"><path fill="#AA151B" d="M0 0h3v2H0z"/><path fill="#F1BF00" d="M0 .5h3v1H0z"/></symbol>
 </svg>
 
 <header class="head">
   <div class="head-row">
-    <h1 id="lang-name">Français</h1>
+    <h1><svg class="flag" id="lang-flag" aria-hidden="true"><use href="#f-fr"/></svg><span id="lang-name">Français</span></h1>
     <span class="count" id="lang-count"></span>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Lingua">
-  <button class="tab" data-l="en" aria-pressed="false" aria-label="Inglese">EN</button>
-  <button class="tab" data-l="fr" aria-pressed="true" aria-label="Francese">FR</button>
-  <button class="tab" data-l="es" aria-pressed="false" aria-label="Spagnolo">ES</button>
+  <button class="tab" data-l="en" aria-pressed="false" aria-label="Inglese"><svg class="flag" aria-hidden="true"><use href="#f-en"/></svg><span>EN</span></button>
+  <button class="tab" data-l="fr" aria-pressed="true" aria-label="Francese"><svg class="flag" aria-hidden="true"><use href="#f-fr"/></svg><span>FR</span></button>
+  <button class="tab" data-l="es" aria-pressed="false" aria-label="Spagnolo"><svg class="flag" aria-hidden="true"><use href="#f-es"/></svg><span>ES</span></button>
 </nav>
 
 <main id="app">

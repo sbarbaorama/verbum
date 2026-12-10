@@ -48,6 +48,7 @@ function setLang(l) {
 }
 function updateHead() {
   $('#lang-name').textContent = LANG_NAMES[lang];
+  $('#lang-flag use').setAttribute('href', '#f-' + lang);
   const c = counts(lang);
   $('#lang-count').innerHTML = `${c.total} voci · ${c.due ? `<b>${c.due}</b> da ripassare` : 'nessun ripasso oggi'}`;
 }
