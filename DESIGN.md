@@ -230,7 +230,8 @@ Plain, typographic, square.
 - **Shape:** square corners (0px), 1px border, 50px minimum height, 20px horizontal padding.
 - **Default:** transparent fill, ink border and text, label-button type in tracked capitals.
 - **Numbered steps:** the copy-and-paste route in "Nuova parola" is a real three-step sequence, so its buttons carry 1, 2, 3 in the label face.
-- **Primary:** filled with the active language cloth, its `-on` text colour. After a quiz answer is graded the button turns ink ("Prossima parola"), and the quiz progress bar marks correct answers in ink, so red and blue on that screen belong only to the pens. Full-width (`block`) for the main action of a view.
+- **Study pages:** section headings are serif; lists, mistakes and false friends reuse the ruled dictionary rows, never cards. The daily goal is the quiz progress bar, filled in ink.
+- **Primary:** filled with the active language cloth, its `-on` text colour. After a quiz answer is graded the button turns ink ("Avanti"), and the quiz progress bar marks correct answers in ink, so red and blue on that screen belong only to the pens. Full-width (`block`) for the main action of a view.
 - **Disabled:** struck through and faded to 55%, not-allowed cursor.
 - **Busy:** progress cursor; the leading icon spins.
 - **Focus:** printed brackets [ ] drawn in the active language colour at the control's left and right edges (white on filled controls); no outline.

@@ -1,11 +1,12 @@
 // Verbum service worker.
 // The app always tries the network first and falls back to this cached copy when offline.
 // Bump VERSION when you publish changes: open apps then show "Nuova versione · Aggiorna".
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'verbum-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/store.js', 'js/grade.js', 'js/paste.js', 'js/sync.js',
+  'js/app.js', 'js/store.js', 'js/grade.js', 'js/paste.js', 'js/sync.js', 'js/ui.js', 'js/quiz.js', 'js/study.js', 'js/exercises.js',
+  'data/verbs.json', 'data/false-friends.json',
   'data/base-vocab.json',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'assets/fonts/source-serif-4-latin.woff2', 'assets/fonts/source-serif-4-latin-ext.woff2',

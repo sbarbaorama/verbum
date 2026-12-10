@@ -30,6 +30,7 @@ Used on a phone, often in short sessions (bus, before class), sometimes offline.
 
 - Base vocabulary bundled with the app, updatable later (from the private data repo).
 - Manual word entry. No API key and no paid API: the app writes a request the student pastes into the Claude chat of their own subscription, then fills the form from the pasted reply.
+- Word lists for school tests, bulk entry through the same chat route, six exercise types, daily goal and streak, mistake review, false friends, error reports on entries, automatic sync with the private repo.
 - Data stays on the phone; optional sync to a private GitHub repo with a personal access token.
 - Quiz modes: translation (Italian → target language, typed) and spelling (listen, then write).
 - Accents: a wrong or missing accent counts as wrong, but the app says the mistake is only in the accent.

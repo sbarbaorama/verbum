@@ -27,6 +27,7 @@
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M4 4v5h5M20 20v-5h-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 1 1 4 0"/></symbol>
   <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></symbol>
@@ -52,15 +53,18 @@
   <section class="view" id="v-list" aria-label="Voci"></section>
   <section class="view" id="v-entry" hidden aria-label="Voce"></section>
   <section class="view" id="v-quiz" hidden aria-label="Interroga"></section>
+  <section class="view" id="v-study" hidden aria-label="Studio"></section>
   <section class="view" id="v-add" hidden aria-label="Aggiungi"></section>
+  <section class="view" id="v-bulk" hidden aria-label="Molte parole"></section>
   <section class="view" id="v-settings" hidden aria-label="Impostazioni"></section>
 </main>
 
 <nav class="nav" aria-label="Sezioni">
   <a href="#/voci" data-v="list"><svg class="i"><use href="#i-list"/></svg><span>Voci</span></a>
   <a href="#/interroga" data-v="quiz"><svg class="i"><use href="#i-pen"/></svg><span>Interroga</span></a>
+  <a href="#/studio" data-v="study"><svg class="i"><use href="#i-book"/></svg><span>Studio</span></a>
   <a href="#/aggiungi" data-v="add"><svg class="i"><use href="#i-plus"/></svg><span>Aggiungi</span></a>
-  <a href="#/impostazioni" data-v="settings"><svg class="i"><use href="#i-gear"/></svg><span>Impostazioni</span></a>
+  <a href="#/impostazioni" data-v="settings"><svg class="i"><use href="#i-gear"/></svg><span>Opzioni</span></a>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button type="button" id="toast-act" hidden></button></div>

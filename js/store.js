@@ -1,4 +1,4 @@
-// Local data: base vocabulary, the student's own words, quiz progress, settings.
+// Local data: base vocabulary, the student's own words, quiz progress, word lists, reports, settings.
 // Everything lives in localStorage on the phone; sync.js copies it to a private GitHub repo.
 
 export const LANGS = ['en', 'fr', 'es'];
@@ -6,7 +6,7 @@ export const LANG_NAMES = { en: 'English', fr: 'Français', es: 'Español' };
 export const LANG_IT = { en: 'inglese', fr: 'francese', es: 'spagnolo' };
 export const SPEECH = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 
-const K = { base: 'voc.base', baseVer: 'voc.baseVer', user: 'voc.user', progress: 'voc.progress', settings: 'voc.settings', hidden: 'voc.hidden' };
+const K = { base: 'voc.base', baseVer: 'voc.baseVer', user: 'voc.user', progress: 'voc.progress', settings: 'voc.settings', hidden: 'voc.hidden', lists: 'voc.lists', flags: 'voc.flags', days: 'voc.days', dirty: 'voc.dirty' };
 
 const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -16,8 +16,11 @@ export const state = {
   baseVersion: read(K.baseVer, null),
   user: read(K.user, []),          // words added by the student (or edited copies of base words)
   hidden: read(K.hidden, []),      // ids of base words the student deleted
-  progress: read(K.progress, {}),  // "id|lang" -> {box, due, ok, ko, last}
-  settings: Object.assign({ lang: 'fr', ghOwner: 'sbarbaorama', ghRepo: 'verbum-data', ghToken: '', ghPath: 'vocabolario.json', ghBasePath: 'base-vocab.json', lastSync: null }, read(K.settings, {})),
+  progress: read(K.progress, {}),  // "id|lang" -> {box, due, ok, ko, acc, last}
+  lists: read(K.lists, []),        // [{id, name, date, ids, updated, deleted?}]
+  flags: read(K.flags, {}),        // entry id -> {on, note, updated}
+  days: read(K.days, {}),          // "YYYY-MM-DD" -> answers given that day
+  settings: Object.assign({ lang: 'fr', goal: 10, autoSync: true, ghOwner: 'sbarbaorama', ghRepo: 'verbum-data', ghToken: '', ghPath: 'vocabolario.json', ghBasePath: 'base-vocab.json', lastSync: null }, read(K.settings, {})),
 };
 // Earlier versions could store a Claude API key: the app no longer uses one, so erase it.
 if ('apiKey' in state.settings || 'model' in state.settings) {
@@ -25,9 +28,20 @@ if ('apiKey' in state.settings || 'model' in state.settings) {
   write(K.settings, state.settings);
 }
 
-export function saveUser() { write(K.user, state.user); }
-export function saveHidden() { write(K.hidden, state.hidden); }
-export function saveProgress() { write(K.progress, state.progress); }
+// Anything the student changes marks the data as not yet copied to GitHub; sync.js listens.
+const listeners = [];
+export const onChange = fn => listeners.push(fn);
+export const isDirty = () => localStorage.getItem(K.dirty) === '1';
+export const markClean = () => localStorage.removeItem(K.dirty);
+export const markDirty = () => localStorage.setItem(K.dirty, '1');
+const touch = () => { localStorage.setItem(K.dirty, '1'); listeners.forEach(fn => fn()); };
+
+export function saveUser() { write(K.user, state.user); touch(); }
+export function saveHidden() { write(K.hidden, state.hidden); touch(); }
+export function saveProgress() { write(K.progress, state.progress); touch(); }
+const saveLists = () => { write(K.lists, state.lists); touch(); };
+const saveFlags = () => { write(K.flags, state.flags); touch(); };
+const saveDays = () => { write(K.days, state.days); touch(); };
 export function saveSettings() { write(K.settings, state.settings); }
 // The base vocabulary (2000+ words, a few MB) is too big for localStorage:
 // the bundled copy comes from data/base-vocab.json (kept offline by the service worker),
@@ -80,22 +94,25 @@ export function newId(it) {
 const DAY = 86400000;
 const INTERVALS = [0, 1, 2, 4, 8, 16]; // days before the next review, by box
 
-export const prog = (id, lang) => state.progress[`${id}|${lang}`] || { box: 0, due: 0, ok: 0, ko: 0 };
+export const prog = (id, lang) => state.progress[`${id}|${lang}`] || { box: 0, due: 0, ok: 0, ko: 0, acc: 0 };
 export const isDue = (id, lang) => { const p = prog(id, lang); return p.box > 0 && p.due <= Date.now(); };
 
-export function record(id, lang, correct) {
-  const p = { ...prog(id, lang) };
-  if (correct) { p.box = Math.min(5, p.box + 1); p.ok++; }
-  else { p.box = 1; p.ko++; }
+/** status: 'ok' | 'acc' (accent only) | 'bad'. Updates the memory box and today's count. */
+export function record(id, lang, status) {
+  bumpDay();
+  const p = { acc: 0, ...prog(id, lang) };
+  if (status === 'ok') { p.box = Math.min(5, p.box + 1); p.ok++; }
+  else { p.box = 1; p.ko++; if (status === 'acc') p.acc++; }
   p.last = Date.now();
   p.due = Date.now() + INTERVALS[p.box] * DAY;
   state.progress[`${id}|${lang}`] = p;
   saveProgress();
 }
 
-/** Pick quiz words: due first, then new, then the weakest. */
-export function pickQuiz(lang, n = 10, topic = null) {
-  const pool = entries().filter(e => e[lang]?.w && (!topic || e.topic === topic));
+/** Pick quiz words: due first, then new, then the weakest. Optionally only some ids, a topic, a filter. */
+export function pickQuiz(lang, n = 10, { topic = '', ids = null, filter = null } = {}) {
+  const only = ids && new Set(ids);
+  const pool = entries().filter(e => e[lang]?.w && (!topic || e.topic === topic) && (!only || only.has(e.id)) && (!filter || filter(e)));
   const due = [], fresh = [], rest = [];
   for (const e of pool) {
     const p = prog(e.id, lang);
@@ -124,12 +141,72 @@ export async function loadBundledBase() {
   return data;
 }
 
+/* ── daily goal ─────────────────────────────────────────────── */
+export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export const todayCount = () => state.days[dayKey()] || 0;
+export function bumpDay() { state.days[dayKey()] = todayCount() + 1; saveDays(); }
+/** Days in a row that reached the goal. Today counts once reached and does not break the run before that. */
+export function streak() {
+  const goal = state.settings.goal || 10;
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  let n = (state.days[dayKey(d)] || 0) >= goal ? 1 : 0;
+  for (;;) {
+    d.setDate(d.getDate() - 1);
+    if ((state.days[dayKey(d)] || 0) < goal) return n;
+    n++;
+  }
+}
+
+/* ── mistakes ───────────────────────────────────────────────── */
+export function mistakes(lang) {
+  return entries().filter(e => e[lang]?.w && prog(e.id, lang).ko > 0)
+    .map(entry => ({ entry, p: { acc: 0, ...prog(entry.id, lang) } }))
+    .sort((a, b) => (b.p.ko - a.p.ko) || (a.p.box - b.p.box));
+}
+
+/* ── word lists (for a test) ────────────────────────────────── */
+export const lists = () => state.lists.filter(l => !l.deleted);
+export const getList = id => lists().find(l => l.id === id);
+export function saveList(list) {
+  const out = { ...list, id: list.id || `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, updated: Date.now() };
+  const i = state.lists.findIndex(l => l.id === out.id);
+  if (i >= 0) state.lists[i] = out; else state.lists.push(out);
+  saveLists();
+  return out;
+}
+export function addToList(id, ids) { const l = getList(id); if (l) saveList({ ...l, ids: [...new Set([...l.ids, ...ids])] }); }
+export function removeFromList(id, entryId) { const l = getList(id); if (l) saveList({ ...l, ids: l.ids.filter(x => x !== entryId) }); }
+export function deleteList(id) {
+  const i = state.lists.findIndex(l => l.id === id);
+  if (i >= 0) { state.lists[i] = { id, deleted: true, updated: Date.now() }; saveLists(); }
+}
+/** "18 sicure, 12 da ripassare": sure = box 3 or higher and not due. */
+export function listStatus(list, lang) {
+  const known = new Set(entries().filter(e => e[lang]?.w).map(e => e.id));
+  const ids = list.ids.filter(id => known.has(id));
+  const sure = ids.filter(id => prog(id, lang).box >= 3 && !isDue(id, lang)).length;
+  return { total: ids.length, sure, todo: ids.length - sure };
+}
+
+export const itKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’]/g, "'")
+  .replace(/^(il|lo|la|i|gli|le|un|uno|una)\s+|^(l|un)'/, '').replace(/\s+/g, ' ').trim();
+/** Looks a word up by its Italian form, ignoring article, case and accents. */
+export function findByItalian(it) {
+  const key = itKey(it);
+  return (key && entries().find(e => itKey(e.it) === key)) || null;
+}
+
+/* ── reported entries ───────────────────────────────────────── */
+export const flagOf = id => (state.flags[id]?.on ? state.flags[id] : null);
+export function setFlag(id, note) { state.flags[id] = { on: true, note, updated: Date.now() }; saveFlags(); }
+export function clearFlag(id) { if (state.flags[id]?.on) { state.flags[id] = { on: false, note: '', updated: Date.now() }; saveFlags(); } }
+
 export function exportAll() {
-  return { app: 'vocabolario', exported: new Date().toISOString(), user: state.user, hidden: state.hidden, progress: state.progress };
+  return { app: 'vocabolario', exported: new Date().toISOString(), user: state.user, hidden: state.hidden, progress: state.progress, lists: state.lists, flags: state.flags, days: state.days };
 }
 
 /** Merge a remote snapshot: newest `updated` wins per word; progress keeps the most recent answer. */
-export function mergeAll(remote) {
+export function mergeAll(remote, { silent = false } = {}) {
   if (!remote || remote.app !== 'vocabolario') throw new Error('File non riconosciuto');
   const byId = new Map(state.user.map(e => [e.id, e]));
   for (const r of remote.user || []) {
@@ -142,5 +219,16 @@ export function mergeAll(remote) {
     const l = state.progress[k];
     if (!l || (r.last || 0) > (l.last || 0)) state.progress[k] = r;
   }
-  saveUser(); saveHidden(); saveProgress();
+  const lById = new Map(state.lists.map(l => [l.id, l]));
+  for (const r of remote.lists || []) {
+    const l = lById.get(r.id);
+    if (!l || (r.updated || 0) > (l.updated || 0)) lById.set(r.id, r);
+  }
+  state.lists = [...lById.values()];
+  for (const [k, r] of Object.entries(remote.flags || {})) {
+    if (!state.flags[k] || (r.updated || 0) > (state.flags[k].updated || 0)) state.flags[k] = r;
+  }
+  for (const [k, n] of Object.entries(remote.days || {})) state.days[k] = Math.max(state.days[k] || 0, n);
+  for (const k of ['user', 'hidden', 'progress', 'lists', 'flags', 'days']) write(K[k], state[k]);
+  if (!silent) touch();
 }

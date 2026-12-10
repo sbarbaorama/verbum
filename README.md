@@ -5,6 +5,12 @@ App per il telefono (PWA) per studiare i vocaboli di inglese, francese e spagnol
 - **Voci**: 2448 parole di base tra le più usate (livello B1) in 20 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
 - **Aggiungi**: scrivi una parola italiana, premi **Copia richiesta**, incollala nella chat di Claude e riporta la risposta con **Incolla risposta**: tutti i campi si compilano da soli. Non serve una chiave API. Puoi anche scrivere a mano, e correggere tutto prima di salvare.
 - **Interroga**: «Come si dice?» (vedi l'italiano, scrivi la traduzione) e «Come si scrive?» (ascolti la parola e la scrivi). Un errore solo di accento conta come sbagliato, ma viene segnato in blu e spiegato; gli errori gravi sono in rosso. Le parole sbagliate tornano prima (ripasso a scatole di Leitner).
+- **Interrogazioni** in sei modi: come si dice, come si scrive (dettato), completa la frase, cosa vuol dire (verso l'italiano), sinonimi e contrari, verbi (paradigmi inglesi, présent e participe passé, presente e pretérito). Si può scegliere tutto il vocabolario, un argomento, una lista o i propri errori. «Cosa vuol dire» e «Sinonimi e contrari» contano per l'obiettivo del giorno ma non spostano la memoria.
+- **Liste per le verifiche**, con data e conteggio di parole sicure e da ripassare.
+- **Molte parole insieme**: si incolla l'elenco, quelle già nel vocabolario entrano subito nella lista, le altre si chiedono a Claude (20 per volta).
+- **Studio**: obiettivo giornaliero e giorni di fila, i propri errori, le voci segnalate, i falsi amici.
+- **Segnala errore** su ogni voce, per correggerla in seguito.
+- **Sincronizzazione automatica** con il repository privato (disattivabile in Opzioni).
 - **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne la chat di Claude e la sincronizzazione), avvisa quando esce una nuova versione.
 
 Quando pubblichi modifiche, aumenta `VERSION` in `sw.js`: sui telefoni comparirà «Nuova versione · Aggiorna».
@@ -65,6 +71,10 @@ Poi apri `http://localhost:8777`.
 | `js/store.js` | dati locali, ripasso Leitner, unione dei dati sincronizzati |
 | `js/grade.js` | correzione delle risposte (articoli, accenti, sinonimi) |
 | `js/paste.js` | richiesta da copiare in Claude e lettura della risposta |
+| `js/ui.js`, `js/quiz.js`, `js/study.js` | parti comuni, interrogazioni, pagine di studio |
+| `js/exercises.js` | come si costruiscono e si correggono gli esercizi |
+| `data/verbs.json`, `data/false-friends.json` | verbi e falsi amici (si rigenerano con `python tools/build_extra.py`) |
+| `tests/` | prove automatiche: `node --test tests/*.test.mjs` |
 | `js/sync.js` | sincronizzazione con il repository GitHub privato |
 | `sw.js`, `manifest.webmanifest`, `icons/` | installazione e funzionamento offline |
 | `data/base-vocab.json` | vocabolario base (generato da `tools/build_base.py` e `tools/vocab/`) |

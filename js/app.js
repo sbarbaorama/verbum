@@ -1,60 +1,35 @@
 import {
-  state, LANGS, LANG_NAMES, LANG_IT, SPEECH, entries, getEntry, upsertUser, removeEntry, newId,
-  prog, isDue, record, pickQuiz, counts, loadBundledBase, useBundledBase, saveSettings, saveProgress, exportAll, mergeAll,
+  state, LANGS, LANG_NAMES, LANG_IT, entries, getEntry, upsertUser, removeEntry, newId,
+  prog, isDue, counts, loadBundledBase, useBundledBase, saveSettings, saveProgress, exportAll, mergeAll,
+  lists, addToList, removeFromList, flagOf, setFlag, clearFlag, onChange,
 } from './store.js';
-import { grade, norm, splitArticle, SPECIAL } from './grade.js';
-import { syncNow, pullBase, pushBase } from './sync.js';
+import { norm, splitArticle } from './grade.js';
+import { syncNow, pullBase, pushBase, autoSync, scheduleSync } from './sync.js';
 import { buildPrompt, parseReply } from './paste.js';
-
-/* ── helpers ──────────────────────────────────────────────────── */
-const $ = (s, r = document) => r.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const ramp = (box, big = false) => `<span class="ramp${big ? ' big' : ''}" role="img" aria-label="Memoria ${box} su 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= box ? 'on' : ''}"></i>`).join('')}</span>`;
-const fold = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
-let lang = LANGS.includes(state.settings.lang) ? state.settings.lang : 'fr';
-
-function toast(msg, ms = 2800, action = null) {
-  const t = $('#toast'), b = $('#toast-act');
-  $('#toast-msg').textContent = msg;
-  b.hidden = !action;
-  if (action) { b.textContent = action.label; b.onclick = () => { t.classList.remove('show'); action.run(); }; }
-  t.classList.add('show');
-  clearTimeout(toast.t); if (ms) toast.t = setTimeout(() => t.classList.remove('show'), ms);
-}
-
-function speak(text, l = lang) {
-  if (!('speechSynthesis' in window)) { toast('Il telefono non supporta la lettura ad alta voce.'); return false; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = SPEECH[l];
-  const v = speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith(SPEECH[l].slice(0, 2)));
-  if (v) u.voice = v;
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
-  return true;
-}
-const hasVoice = l => 'speechSynthesis' in window && speechSynthesis.getVoices().some(v => v.lang?.toLowerCase().startsWith(SPEECH[l].slice(0, 2)));
-if ('speechSynthesis' in window) speechSynthesis.getVoices();
+import { falseFriendFor } from './exercises.js';
+import { $, esc, icon, ramp, fold, app, extra, loadExtra, toast, speak, claudeSteps, wireClaude } from './ui.js';
+import { openQuiz } from './quiz.js';
+import { renderStudy, renderWordList, renderBulk, renderFriends } from './study.js';
 
 /* ── language (thumb-index) ─────────────────────────────────── */
 function setLang(l) {
-  lang = l; state.settings.lang = l; saveSettings();
+  app.lang = l; state.settings.lang = l; saveSettings();
   document.body.dataset.lang = l;
   $('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--' + l).trim();
   for (const t of document.querySelectorAll('.tab')) t.setAttribute('aria-pressed', String(t.dataset.l === l));
-  updateHead();
   route();
 }
 function updateHead() {
-  $('#lang-name').textContent = LANG_NAMES[lang];
-  const c = counts(lang);
+  $('#lang-name').textContent = LANG_NAMES[app.lang];
+  const c = counts(app.lang);
   $('#lang-count').innerHTML = `${c.total} voci · ${c.due ? `<b>${c.due}</b> da ripassare` : 'nessun ripasso oggi'}`;
 }
+app.updateHead = updateHead;
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setLang(t.dataset.l)));
 
 /* ── router ──────────────────────────────────────────────────── */
-const views = ['list', 'entry', 'quiz', 'add', 'settings'];
+const views = ['list', 'entry', 'quiz', 'study', 'add', 'bulk', 'settings'];
+const NAV = { entry: 'list', bulk: 'add' };
 function show(v) {
   for (const id of views) {
     const el = $('#v-' + id);
@@ -62,17 +37,22 @@ function show(v) {
     if (on && el.hidden) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
     el.hidden = !on;
   }
-  const navKey = v === 'entry' ? 'list' : v;
+  const navKey = NAV[v] || v;
   document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.v === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function route() {
   const [, name, arg] = (location.hash || '#/voci').split('/');
+  const id = decodeURIComponent(arg || '');
   updateHead();
   switch (name) {
-    case 'voce': renderEntry(decodeURIComponent(arg || '')); show('entry'); break;
-    case 'interroga': if (!quiz.running) renderQuizSetup(); show('quiz'); break;
+    case 'voce': renderEntry(id); show('entry'); break;
+    case 'interroga': openQuiz(); show('quiz'); break;
+    case 'studio': renderStudy(); show('study'); break;
+    case 'lista': renderWordList(id); show('study'); break;
+    case 'falsi': renderFriends(); show('study'); break;
     case 'aggiungi': renderEditor(null); show('add'); break;
-    case 'modifica': renderEditor(decodeURIComponent(arg || '')); show('add'); break;
+    case 'molte': renderBulk(id); show('bulk'); break;
+    case 'modifica': renderEditor(id); show('add'); break;
     case 'impostazioni': renderSettings(); show('settings'); break;
     default: renderList(); show('list');
   }
@@ -83,7 +63,7 @@ window.addEventListener('hashchange', route);
 /* ── list ────────────────────────────────────────────────────── */
 const listState = { q: '', filter: 'tutte' };
 function renderList() {
-  const el = $('#v-list');
+  const el = $('#v-list'), lang = app.lang;
   const all = entries().filter(e => e[lang]?.w);
   const topics = [...new Set(all.map(e => e.topic).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'it'));
   el.innerHTML = `
@@ -139,11 +119,12 @@ function boldHead(sentence, word, l) {
   return esc(sentence).replace(re, '<span class="hw">$1</span>');
 }
 function renderEntry(id) {
-  const el = $('#v-entry');
+  const el = $('#v-entry'), lang = app.lang;
   const e = getEntry(id);
   if (!e) { el.innerHTML = `<button class="back" onclick="history.back()">${icon('back')} Indietro</button><p class="empty"><b>Voce non trovata.</b>Forse è stata eliminata.</p>`; return; }
   const d = e[lang] || { w: '', s: [], a: [], e: [] };
   const p = prog(e.id, lang);
+  const friends = falseFriendFor(extra.friends, lang, e), flag = flagOf(e.id), inLists = lists();
   el.innerHTML = `
     <button class="back" id="back">${icon('back')} Voci</button>
     <div class="lemma-row">
@@ -151,6 +132,7 @@ function renderEntry(id) {
       ${d.w ? `<button class="icon-btn" id="say" aria-label="Ascolta la pronuncia">${icon('sound')}</button>` : ''}
     </div>
     <p class="gloss">${esc(e.it)}${e.topic ? ` · ${esc(e.topic)}` : ''}</p>
+    ${friends.map(f => `<p class="note"><b>Falso amico.</b> <span lang="${lang}">${esc(f.w)}</span> vuol dire «${esc(f.means)}»; «${esc(f.it)}» si dice <span lang="${lang}">${esc(f.say)}</span>.</p>`).join('')}
     <hr class="rule">
     <span class="lab">≈ Sinonimi</span>
     <p class="syn" lang="${lang}">${d.s?.length ? d.s.map(esc).join(', ') : '<span class="muted">nessun sinonimo indicato</span>'}</p>
@@ -164,10 +146,27 @@ function renderEntry(id) {
     <hr class="rule">
     <span class="lab">Memoria</span>
     ${ramp(p.box, true)} <span class="muted" style="font-size:.9375rem;margin-left:8px">${p.box === 0 ? 'mai interrogata' : `${p.ok} giuste, ${p.ko} sbagliate${isDue(e.id, lang) ? ' · da ripassare oggi' : ''}`}</span>
+    <hr class="rule">
+    <span class="lab">Liste</span>
+    ${inLists.length ? `<div class="filters wrap" role="group" aria-label="Liste per le verifiche">${inLists.map(l => `<button class="chip" data-list="${l.id}" aria-pressed="${l.ids.includes(e.id)}">${esc(l.name)}</button>`).join('')}</div>` : '<p class="muted" style="margin:0">Crea una lista in <a href="#/studio">Studio</a> per raccogliere le parole di una verifica.</p>'}
+    ${flag ? `<div class="note err"><b>Segnalata:</b> ${esc(flag.note || 'da controllare')}</div>` : ''}
+    <form id="rep" hidden autocomplete="off" style="margin-top:14px">
+      <label class="field"><span>Che cosa non va?</span><input name="what" placeholder="es. il secondo esempio è sbagliato"></label>
+      <button class="btn block" type="submit">Salva la segnalazione</button>
+    </form>
     <div class="actions">
-      <a class="btn" href="#/modifica/${encodeURIComponent(e.id)}">${icon('pen')} Modifica</a>
+      <a class="btn" href="#/modifica/${encodeURIComponent(e.id)}">${icon('pen')} ${flag ? 'Correggi' : 'Modifica'}</a>
+      ${flag ? '<button class="btn" id="solved">Risolta</button>' : '<button class="btn" id="report">Segnala errore</button>'}
       <button class="btn" id="del">${icon('trash')} Elimina</button>
     </div>`;
+  el.querySelectorAll('[data-list]').forEach(b => b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    if (on) addToList(b.dataset.list, [e.id]); else removeFromList(b.dataset.list, e.id);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  $('#report', el)?.addEventListener('click', () => { const f = $('#rep', el); f.hidden = false; f.elements.what.focus(); });
+  $('#rep', el).onsubmit = ev => { ev.preventDefault(); setFlag(e.id, ev.target.elements.what.value.trim()); toast('Segnalazione salvata: la trovi in Studio.'); renderEntry(id); };
+  $('#solved', el)?.addEventListener('click', () => { clearFlag(e.id); renderEntry(id); });
   $('#back', el).onclick = () => { location.hash = '#/voci'; };
   $('#say', el)?.addEventListener('click', () => speak(d.w));
   el.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speak(b.dataset.say)));
@@ -207,17 +206,11 @@ function renderEditor(id) {
   el.innerHTML = `
     <h2 class="title">${existing ? 'Modifica voce' : 'Nuova parola'}</h2>
     <p class="lead">${existing ? 'Correggi o completa la voce.' : 'Scrivi la parola in italiano e fatti preparare la voce da Claude, oppure compila i campi a mano.'}</p>
+    ${existing ? '' : '<a class="btn block" href="#/molte" style="margin-bottom:18px">Molte parole insieme</a>'}
     <form id="ed" novalidate>
       <label class="field"><span>Parola italiana</span><input name="it" required autocapitalize="off" value="${esc(e.it)}" placeholder="es. la scelta"></label>
-      <label class="field"><span>Nota (facoltativa)</span><input name="note" placeholder="significato o contesto, es. «nel senso di decisione»"><small>Aiuta quando la parola ha più significati.</small></label>
-      <span class="lab" style="margin-top:22px">Con la chat di Claude</span>
-      <ol class="steps">
-        <li><button type="button" class="btn primary block" id="copy">Copia richiesta</button></li>
-        <li><a class="btn block" href="https://claude.ai/new" target="_blank" rel="noopener">Apri Claude</a><small>Incolla la richiesta, invia e copia la risposta.</small></li>
-        <li><button type="button" class="btn block" id="paste">Incolla risposta</button></li>
-      </ol>
-      <label class="field" id="box" hidden><span id="box-lab"></span><textarea id="box-text" autocapitalize="off" spellcheck="false"></textarea></label>
-      <div id="gen-msg" aria-live="polite"></div>
+      <label class="field"><span>Nota (facoltativa)</span><input name="note" value="${esc(existing ? flagOf(existing.id)?.note : '')}" placeholder="significato o contesto, es. «nel senso di decisione»"><small>Aiuta quando la parola ha più significati.</small></label>
+      <div id="claude"><span class="lab" style="margin-top:22px">Con la chat di Claude</span>${claudeSteps()}</div>
       <label class="field" style="margin-top:18px"><span>Argomento</span><input name="topic" value="${esc(e.topic)}" placeholder="es. ambiente" list="topics"></label>
       <datalist id="topics">${[...new Set(entries().map(x => x.topic).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>
       ${LANGS.map(block).join('')}
@@ -227,9 +220,8 @@ function renderEditor(id) {
   const val = n => f.elements[n].value.trim();
   if (draft) for (const [n, v] of Object.entries(draft)) if (f.elements[n]) f.elements[n].value = v;
   const keep = () => { if (!existing) localStorage.setItem(DRAFT, JSON.stringify(Object.fromEntries(new FormData(f)))); };
-  f.addEventListener('input', ev => { if (ev.target.id !== 'box-text') keep(); });
+  f.addEventListener('input', keep);
 
-  const say = (msg, kind = 'ok') => { $('#gen-msg', el).innerHTML = `<p class="note ${kind}">${esc(msg)}</p>`; };
   const fillForm = g => {
     if (g.it) f.elements.it.value = g.it;
     if (!val('topic')) f.elements.topic.value = g.topic || '';
@@ -239,37 +231,16 @@ function renderEditor(id) {
       f.elements[`${l}-a`].value = joinList(g[l].a); f.elements[`${l}-e`].value = joinEx(g[l].e);
     }
     keep();
-    say('Voce pronta. Controllala e premi «Salva la voce».');
   };
   const known = () => Object.fromEntries(LANGS.map(l => [l, existing ? '' : val(`${l}-w`)]));
-  // Fallback box, for browsers that do not let the app read or write the clipboard.
-  const box = (label, value) => {
-    const t = $('#box-text', el);
-    $('#box', el).hidden = false; $('#box-lab', el).textContent = label;
-    t.value = value; t.focus(); if (value) t.select();
-    return t;
-  };
-  const read = reply => {
-    try { fillForm(parseReply(reply)); $('#box', el).hidden = true; }
-    catch (err) { say(err.message, 'err'); }
-  };
-  $('#copy', el).onclick = async () => {
-    const it = val('it');
-    if (!it) { f.elements.it.focus(); toast('Scrivi prima la parola italiana.'); return; }
-    keep();
-    const request = buildPrompt(it, val('note'), known());
-    try { await navigator.clipboard.writeText(request); $('#box', el).hidden = true; say('Richiesta copiata. Ora apri Claude e incollala.'); }
-    catch { box('Richiesta da copiare', request); say('Copia il testo qui sopra e incollalo in Claude.'); }
-  };
-  $('#paste', el).onclick = async () => {
-    let reply = '';
-    try { reply = await navigator.clipboard.readText(); } catch { reply = ''; }
-    if (reply.includes('{')) { read(reply); return; }
-    box('Incolla qui la risposta di Claude', '');
-    $('#gen-msg', el).innerHTML = '';
-  };
-  $('#box-text', el).addEventListener('input', ev => {
-    if ($('#box-lab', el).textContent.startsWith('Incolla') && ev.target.value.includes('}')) read(ev.target.value);
+  wireClaude($('#claude', el), {
+    request: () => {
+      const it = val('it');
+      if (!it) { f.elements.it.focus(); toast('Scrivi prima la parola italiana.'); return null; }
+      keep();
+      return buildPrompt(it, val('note'), known());
+    },
+    read: reply => { fillForm(parseReply(reply)); return 'Voce pronta. Controllala e premi «Salva la voce».'; },
   });
   f.onsubmit = ev => {
     ev.preventDefault();
@@ -279,6 +250,7 @@ function renderEditor(id) {
     const out = { id: existing?.id || newId(it), src: existing?.src === 'base' ? 'base' : 'user', it, topic: val('topic') };
     for (const l of LANGS) out[l] = { w: val(`${l}-w`), s: splitList(val(`${l}-s`)), a: splitList(val(`${l}-a`)), e: splitEx(val(`${l}-e`)) };
     upsertUser(out);
+    clearFlag(out.id);
     if (!existing) localStorage.removeItem(DRAFT);
     toast(existing ? 'Voce aggiornata.' : 'Parola aggiunta al vocabolario.');
     location.hash = '#/voce/' + encodeURIComponent(out.id);
@@ -287,113 +259,9 @@ function renderEditor(id) {
 
 const DRAFT = 'voc.draft';
 
-/* ── quiz ────────────────────────────────────────────────────── */
-const quiz = { running: false, mode: 'dice', n: 10, topic: '', items: [], i: 0, results: [], answered: false };
-
-function renderQuizSetup() {
-  const el = $('#v-quiz');
-  const c = counts(lang);
-  const topics = [...new Set(entries().filter(e => e[lang]?.w).map(e => e.topic).filter(Boolean))].sort();
-  el.innerHTML = `
-    <h2 class="title">Interrogazione</h2>
-    <p class="lead">${c.due ? `${c.due} parole di ${LANG_IT[lang]} sono da ripassare oggi: partono per prime.` : `Nessun ripasso in scadenza: ti chiedo parole nuove di ${LANG_IT[lang]}.`}</p>
-    <div class="modes" role="group" aria-label="Tipo di interrogazione">
-      <button class="mode" data-m="dice" aria-pressed="${quiz.mode === 'dice'}">${icon('say')}<b>Come si dice?</b><span>Ti mostro la parola italiana, scrivi la traduzione.</span></button>
-      <button class="mode" data-m="scrive" aria-pressed="${quiz.mode === 'scrive'}">${icon('ear')}<b>Come si scrive?</b><span>Ascolti la parola in ${LANG_IT[lang]} e la scrivi.</span></button>
-    </div>
-    <label class="field"><span>Quante parole</span><select id="qn">${[5, 10, 20, 30].map(n => `<option ${n === quiz.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-    <label class="field"><span>Argomento</span><select id="qt"><option value="">Tutti gli argomenti</option>${topics.map(t => `<option ${t === quiz.topic ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-    <button class="btn primary block" id="start">Inizia</button>`;
-  el.querySelectorAll('.mode').forEach(m => m.onclick = () => { quiz.mode = m.dataset.m; el.querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', String(x === m))); });
-  $('#start', el).onclick = () => {
-    quiz.n = +$('#qn', el).value; quiz.topic = $('#qt', el).value;
-    if (quiz.mode === 'scrive' && !hasVoice(lang)) toast(`Nessuna voce ${LANG_IT[lang]} sul telefono: ti mostro anche la parola italiana.`, 4000);
-    startQuiz(pickQuiz(lang, quiz.n, quiz.topic || null));
-  };
-}
-
-function startQuiz(items) {
-  if (!items.length) { toast('Nessuna parola disponibile per questa scelta.'); return; }
-  Object.assign(quiz, { running: true, items, i: 0, results: [], lang });
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const el = $('#v-quiz');
-  const e = quiz.items[quiz.i], L = quiz.lang, d = e[L];
-  quiz.answered = false;
-  const dict = quiz.mode === 'scrive';
-  const bar = quiz.items.map((_, k) => { const r = quiz.results[k]; return `<i class="${r ? (r.status === 'ok' ? 'done' : r.status) : ''}"></i>`; }).join('');
-  el.innerHTML = `
-    <div class="q-top"><span>${LANG_NAMES[L]} · ${dict ? 'come si scrive' : 'come si dice'}</span><span>${quiz.i + 1} / ${quiz.items.length}</span></div>
-    <div class="q-bar">${bar}</div>
-    ${dict
-      ? `<p class="prompt" style="display:flex;align-items:center;gap:14px"><button class="icon-btn" id="replay" style="width:58px;height:58px" aria-label="Riascolta">${icon('sound')}</button><span style="font-size:1.25rem;font-weight:400">Ascolta e scrivi${hasVoice(L) ? '' : `: <b>${esc(e.it)}</b>`}</span></p>`
-      : `<p class="prompt">${esc(e.it)}</p><p class="muted" style="margin:0">${e.topic ? esc(e.topic) + ' · ' : ''}scrivi in ${LANG_IT[L]}${/^(il|lo|la|i|gli|le|l')\b/i.test(e.it) ? ', con l’articolo' : ''}</p>`}
-    <form id="qf" autocomplete="off" style="margin-top:22px">
-      <label class="sr" for="ans">La tua risposta</label>
-      <input class="answer" id="ans" lang="${L}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      ${SPECIAL[L].length ? `<div class="keys" aria-label="Lettere accentate">${SPECIAL[L].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>` : ''}
-      <div id="fb"></div>
-      <button class="btn primary block" id="go" style="margin-top:16px">Controlla</button>
-    </form>
-    <button class="back" id="stop" style="margin-top:22px">Interrompi</button>`;
-  const inp = $('#ans', el);
-  inp.focus();
-  if (dict) { setTimeout(() => speak(d.w, L), 250); $('#replay', el).onclick = () => { speak(d.w, L); inp.focus(); }; }
-  el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-    const s = inp.selectionStart ?? inp.value.length, t = inp.selectionEnd ?? s;
-    inp.value = inp.value.slice(0, s) + b.dataset.k + inp.value.slice(t); inp.focus(); inp.setSelectionRange(s + 1, s + 1);
-  });
-  $('#stop', el).onclick = () => { quiz.running = false; renderQuizSetup(); };
-  $('#qf', el).onsubmit = ev => {
-    ev.preventDefault();
-    if (quiz.answered) return next();
-    const r = grade(L, d.w, inp.value, dict ? [] : d.s);
-    quiz.results[quiz.i] = { ...r, id: e.id, answer: inp.value };
-    quiz.answered = true;
-    record(e.id, L, r.status === 'ok');
-    inp.readOnly = true;
-    $('#fb', el).innerHTML = feedback(r, d.w, inp.value, L);
-    $('#go', el).textContent = quiz.i + 1 < quiz.items.length ? 'Prossima parola' : 'Vedi il risultato';
-    $('#go', el).classList.add('next'); // ink, not the language colour: after grading, only the pens may be red or blue
-    el.querySelectorAll('.keys button').forEach(b => b.disabled = true);
-    $('.q-bar', el).children[quiz.i].className = r.status === 'ok' ? 'done' : r.status;
-    $('#go', el).focus();
-  };
-}
-
-function feedback(r, expected, answer, L) {
-  if (r.status === 'ok') return `<div class="verdict ok"><b>Giusto</b>${r.note ? esc(r.note) : ''}</div>`;
-  if (r.status === 'acc') {
-    const shown = [...expected.normalize('NFC')].map((c, k) => r.marks.includes(k) ? `<span class="acc">${esc(c)}</span>` : esc(c)).join('');
-    return `<p class="graded" lang="${L}">${shown}</p><div class="verdict acc"><b>Errore di accento</b>${esc(r.note)} Conta come sbagliata.</div>`;
-  }
-  return `<p class="graded" lang="${L}">${answer.trim() ? `<span class="bad">${esc(answer.trim())}</span>` : ''}</p><div class="verdict bad"><b>Sbagliato</b>${r.note && r.note !== 'Nessuna risposta.' ? esc(r.note) : 'La risposta giusta è:'}<span class="right" lang="${L}">${esc(expected)}</span></div>`;
-}
-
-function next() {
-  if (quiz.i + 1 < quiz.items.length) { quiz.i++; renderQuestion(); return; }
-  quiz.running = false;
-  const el = $('#v-quiz'), L = quiz.lang;
-  const ok = quiz.results.filter(r => r.status === 'ok').length;
-  const acc = quiz.results.filter(r => r.status === 'acc').length;
-  const wrong = quiz.items.filter((_, k) => quiz.results[k].status !== 'ok');
-  el.innerHTML = `
-    <h2 class="title">Risultato</h2>
-    <p class="result-n">${ok}<span class="muted" style="font-size:1.5rem;font-weight:400"> su ${quiz.items.length}</span></p>
-    <p class="lead">${acc ? `${acc} ${acc === 1 ? 'errore' : 'errori'} solo di accento, ` : ''}${quiz.items.length - ok - acc} ${quiz.items.length - ok - acc === 1 ? 'errore grave' : 'errori gravi'}.</p>
-    <ul class="recap">${quiz.items.map((e, k) => { const r = quiz.results[k]; return `<li><span>${esc(e.it)}</span><span class="s-${r.status}" lang="${L}">${esc(e[L].w)}</span></li>`; }).join('')}</ul>
-    ${wrong.length ? `<button class="btn primary block" id="again">Ripeti le ${wrong.length} sbagliate</button>` : ''}
-    <button class="btn block" id="new" style="margin-top:10px">Nuova interrogazione</button>`;
-  $('#again', el)?.addEventListener('click', () => startQuiz(wrong));
-  $('#new', el).onclick = renderQuizSetup;
-  updateHead();
-}
-
 /* ── settings ────────────────────────────────────────────────── */
 function renderSettings() {
-  const el = $('#v-settings'), s = state.settings;
+  const el = $('#v-settings'), s = state.settings, lang = app.lang;
   const last = s.lastSync ? new Date(s.lastSync).toLocaleString('it-IT') : 'mai';
   el.innerHTML = `
     <h2 class="title">Impostazioni</h2>
@@ -409,6 +277,8 @@ function renderSettings() {
     <hr class="rule">
     <span class="lab">Sincronizzazione</span>
     <p class="muted" style="margin:0 0 12px;font-size:.9375rem">Ultima sincronizzazione: ${esc(last)}</p>
+    ${s.syncError ? `<p class="note err">L’ultima sincronizzazione automatica non è riuscita: ${esc(s.syncError)}</p>` : ''}
+    <label class="check"><input type="checkbox" id="auto" ${s.autoSync ? 'checked' : ''}> Sincronizza da sola (serve il token)</label>
     <div class="actions" style="margin-top:0">
       <button class="btn block" id="sync">${icon('sync')} Sincronizza ora</button>
       <button class="btn block" id="pull">Aggiorna il vocabolario base dal repository</button>
@@ -428,11 +298,12 @@ function renderSettings() {
     <div id="install-box">${installHtml()}</div>
     <p class="muted" style="font-size:.875rem;margin-top:22px">Vocabolario base: ${state.base.length} voci · versione ${esc(state.baseVersion || '—')}</p>`;
   $('#install', el)?.addEventListener('click', install);
+  $('#auto', el).onchange = ev => { s.autoSync = ev.target.checked; saveSettings(); if (s.autoSync) autoSync(); };
   const f = $('#st', el);
   f.onsubmit = ev => {
     ev.preventDefault();
     for (const k of ['ghOwner', 'ghRepo', 'ghToken', 'ghPath', 'ghBasePath']) s[k] = f.elements[k].value.trim();
-    saveSettings(); toast('Impostazioni salvate.');
+    saveSettings(); toast('Impostazioni salvate.'); autoSync();
   };
   const run = async (btn, fn) => {
     const b = $(btn, el); b.setAttribute('aria-busy', 'true'); b.disabled = true;
@@ -489,7 +360,8 @@ window.addEventListener('beforeinstallprompt', e => {
 window.addEventListener('appinstalled', () => { installEvent = null; toast('Verbum è installata.'); });
 
 const setOnline = () => document.body.classList.toggle('offline', !navigator.onLine);
-window.addEventListener('online', () => { setOnline(); toast('Di nuovo online.'); });
+window.addEventListener('online', () => { setOnline(); toast('Di nuovo online.'); autoSync(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autoSync(true); });
 window.addEventListener('offline', () => { setOnline(); toast('Sei offline: puoi studiare e interrogarti, Claude e la sincronizzazione aspettano la connessione.', 5000); });
 
 async function registerSW() {
@@ -511,7 +383,10 @@ async function registerSW() {
   setOnline();
   try { await loadBundledBase(); }
   catch (err) { if (!state.base.length) toast('Vocabolario base non disponibile: ' + err.message, 5000); }
-  setLang(lang);
+  await loadExtra().catch(() => {});
+  setLang(app.lang);
+  onChange(scheduleSync);
+  autoSync();
   registerSW().catch(() => {});
   navigator.storage?.persist?.().catch(() => {});
 })();

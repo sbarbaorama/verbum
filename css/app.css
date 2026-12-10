@@ -157,8 +157,8 @@ a.btn{text-decoration:none;color:inherit}
 .steps small{display:block;margin-top:4px;color:var(--ink-3);font-size:.875rem;line-height:1.35}
 
 /* ── Quiz ───────────────────────────────────────────────────── */
-.modes{display:grid;gap:10px;margin:16px 0}
-.mode{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-align:left;width:100%;padding:16px;border:1px solid var(--ink);background:transparent;cursor:pointer}
+.modes{display:grid;gap:8px;margin:16px 0}
+.mode{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-align:left;width:100%;padding:11px 14px;border:1px solid var(--ink);background:transparent;cursor:pointer}
 .mode[aria-pressed=true]{background:var(--lang);border-color:var(--lang);color:var(--lang-on)}
 .mode b{font:700 1.1875rem/1.2 var(--serif)}
 .mode span{grid-column:2;font-size:.9375rem;color:inherit;opacity:.85}
@@ -183,8 +183,28 @@ a.btn{text-decoration:none;color:inherit}
 .recap li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--paper-2)}
 .recap .s-bad{color:var(--pen-red)} .recap .s-acc{color:var(--pen-blue)} .recap .s-ok{color:var(--ok)}
 
+.sentence{margin:30px 0 10px;font:400 1.625rem/1.4 var(--serif)}
+.blank{display:inline-block;width:4.5em;border-bottom:2px solid var(--ink)}
+.ask{margin:18px 0 0;font-size:1.25rem}
+
+/* ── Studio: goal, lists, mistakes ──────────────────────────── */
+h3.sec{margin:34px 0 6px;font:700 1.375rem/1.2 var(--serif)}
+.q-bar.goal i{height:8px}
+.list a.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 0;text-decoration:none}
+.list a.row>span:first-child{display:flex;flex-direction:column;min-width:0}
+.list .side{flex:none;max-width:45%;text-align:right;font:500 .875rem/1.3 var(--label);color:var(--ink-2)}
+.list li.removable{display:flex;align-items:center;gap:10px}
+.list li.removable a.row{flex:1}
+.list li.removable .icon-btn{display:inline-flex;width:44px;height:44px;padding:0;justify-content:center;border:1px solid var(--paper-2)}
+.list.friends li{display:flex;flex-direction:column;padding:11px 0}
+.list li.empty{padding:14px 0}
+.new-list{margin-top:18px}
+.filters.wrap{flex-wrap:wrap;overflow:visible;padding-top:4px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:8px}
+.check input{width:22px;height:22px;accent-color:var(--ink)}
+
 /* ── Bottom nav ─────────────────────────────────────────────── */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
   background:var(--paper);border-top:1px solid var(--ink)}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font:700 .6875rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .nav a[aria-current=page]{color:var(--lang-text)}

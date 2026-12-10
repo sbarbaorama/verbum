@@ -1,6 +1,6 @@
 // Sync with a PRIVATE GitHub repository through the GitHub REST "contents" API.
 // Needs a fine-grained personal access token limited to that one repo, permission "Contents: read and write".
-import { state, saveSettings, exportAll, mergeAll, setBase } from './store.js';
+import { state, saveSettings, exportAll, mergeAll, setBase, isDirty, markClean, markDirty } from './store.js';
 
 const API = 'https://api.github.com';
 
@@ -44,12 +44,34 @@ export async function syncNow() {
   if (!navigator.onLine) throw new Error('Sei offline: la sincronizzazione riprenderà con la connessione.');
   const s = cfg();
   const remote = await getFile(s, s.ghPath);
-  if (remote) mergeAll(JSON.parse(remote.text));
-  const text = JSON.stringify(exportAll(), null, 1);
-  await putFile(s, s.ghPath, text, remote?.sha, `Sincronizzazione ${new Date().toLocaleString('it-IT')}`);
-  state.settings.lastSync = Date.now(); saveSettings();
+  const theirs = remote && JSON.parse(remote.text);
+  if (theirs) mergeAll(theirs, { silent: true });
+  const mine = exportAll();
+  // Changes made while uploading mark the data dirty again and go with the next round.
+  const wasDirty = isDirty(); markClean();
+  const same = theirs && JSON.stringify({ ...theirs, exported: '' }) === JSON.stringify({ ...mine, exported: '' });
+  if (!same) {
+    try { await putFile(s, s.ghPath, JSON.stringify(mine, null, 1), remote?.sha, `Sincronizzazione ${new Date().toLocaleString('it-IT')}`); }
+    catch (err) { if (wasDirty) markDirty(); throw err; }
+  }
+  state.settings.lastSync = Date.now(); state.settings.syncError = ''; saveSettings();
   return { words: state.user.filter(e => !e.deleted).length };
 }
+
+/* ── automatic sync ─────────────────────────────────────────── */
+let running = false, timer = 0;
+/** Syncs quietly when it is switched on and a token is set. onlyIfDirty: skip when there is nothing to send. */
+export async function autoSync(onlyIfDirty = false) {
+  const s = state.settings;
+  if (!s.autoSync || !s.ghToken || !s.ghOwner || !s.ghRepo || !navigator.onLine || running) return;
+  if (onlyIfDirty && !isDirty()) return;
+  running = true; clearTimeout(timer);
+  try { await syncNow(); }
+  catch (err) { s.syncError = err.message; saveSettings(); }
+  finally { running = false; }
+}
+/** After a change, waits for the student to pause before syncing. */
+export function scheduleSync() { clearTimeout(timer); timer = setTimeout(() => autoSync(true), 20000); }
 
 /** Replace the base vocabulary with the one kept in the private repo (if present). */
 export async function pullBase() {
