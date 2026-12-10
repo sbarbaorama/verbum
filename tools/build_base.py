@@ -6,7 +6,7 @@ To update the base vocabulary later, edit this table (or the JSON in your privat
 """
 import json, re, unicodedata, pathlib
 
-VERSION = "2026-12-base-1"
+VERSION = "2026-12-base-2"
 
 W = [
 # ── ambiente ───────────────────────────────────────────────
@@ -445,6 +445,23 @@ for it, topic, en, fr, es in W:
     seen.add(i)
     entries.append({"id": i, "src": "base", "it": it, "topic": topic, "en": lang_block(en), "fr": lang_block(fr), "es": lang_block(es)})
 
+# Extra words (the 2000+ most used), one JSON entry per line in tools/vocab/*.jsonl.
+# To add or fix a word there, edit its line and bump VERSION.
+for f in sorted((pathlib.Path(__file__).resolve().parent / "vocab").glob("*.jsonl")):
+    for line in f.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)
+        base_id, i, n = "b-" + slug(e["it"]), "b-" + slug(e["it"]), 2
+        while i in seen:
+            i, n = f"{base_id}-{n}", n + 1
+        seen.add(i)
+        entries.append({"id": i, "src": "base", "it": e["it"], "topic": e["topic"], "en": e["en"], "fr": e["fr"], "es": e["es"]})
+
+# One entry per line: compact for the phone, still readable in a diff.
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "base-vocab.json"
-out.write_text(json.dumps({"version": VERSION, "level": "B1 · classe terza liceo linguistico", "entries": entries}, ensure_ascii=False, indent=1), encoding="utf-8")
+head = json.dumps({"version": VERSION, "level": "B1 · classe terza liceo linguistico"}, ensure_ascii=False)[:-1]
+NL = chr(10)
+body = ("," + NL).join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entries)
+out.write_text(head + ',"entries":[' + NL + body + NL + "]}" + NL, encoding="utf-8")
 print(len(entries), "voci ->", out)

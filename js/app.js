@@ -1,6 +1,6 @@
 import {
   state, LANGS, LANG_NAMES, LANG_IT, SPEECH, entries, getEntry, upsertUser, removeEntry, newId,
-  prog, isDue, record, pickQuiz, counts, loadBundledBase, saveSettings, saveProgress, exportAll, mergeAll,
+  prog, isDue, record, pickQuiz, counts, loadBundledBase, useBundledBase, saveSettings, saveProgress, exportAll, mergeAll,
 } from './store.js';
 import { grade, norm, splitArticle, SPECIAL } from './grade.js';
 import { generateEntry } from './claude.js';
@@ -100,17 +100,29 @@ function renderList() {
     else if (listState.filter === 'mie parole') rows = rows.filter(e => e.src === 'user');
     else if (listState.filter !== 'tutte') rows = rows.filter(e => e.topic === listState.filter);
     if (q) rows = rows.filter(e => [e.it, e[lang].w, ...(e[lang].s || [])].some(s => fold(s).includes(q)));
-    rows.sort((a, b) => (isDue(b.id, lang) - isDue(a.id, lang)) || splitArticle('it', fold(a.it)).core.localeCompare(splitArticle('it', fold(b.it)).core, 'it'));
-    $('#list').innerHTML = rows.length ? rows.map(e => `
+    const key = new Map(rows.map(e => [e, [isDue(e.id, lang) ? 0 : 1, splitArticle('it', fold(e.it)).core]]));
+    rows.sort((a, b) => { const ka = key.get(a), kb = key.get(b); return (ka[0] - kb[0]) || (ka[1] < kb[1] ? -1 : ka[1] > kb[1] ? 1 : 0); });
+    shown = rows; drawn = 0;
+    $('#list').innerHTML = rows.length ? '' : `<li class="empty"><b>Nessuna voce trovata.</b>${q ? `Vuoi aggiungere «${esc(listState.q)}»? <a href="#/aggiungi" id="add-q">Aggiungila</a>.` : 'Cambia filtro o aggiungi una parola.'}</li>`;
+    more();
+  };
+  // Long lists are drawn in pages of 80 rows as the student scrolls.
+  let shown = [], drawn = 0;
+  const sentinel = document.createElement('li'); sentinel.className = 'more'; sentinel.setAttribute('aria-hidden', 'true');
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) more(); }, { rootMargin: '600px' });
+  const more = () => {
+    const page = shown.slice(drawn, drawn + 80); drawn += page.length;
+    sentinel.remove();
+    $('#list').insertAdjacentHTML('beforeend', page.map(e => `
       <li class="${isDue(e.id, lang) ? 'due' : ''}"><button data-id="${esc(e.id)}">
         <span class="w" lang="${lang}">${esc(e[lang].w)}</span>
         <span class="meta">${ramp(prog(e.id, lang).box)}${e.src === 'user' ? '<span class="tag">mia</span>' : ''}</span>
         <span class="it">${esc(e.it)}</span>
-      </button></li>`).join('')
-      : `<li class="empty"><b>Nessuna voce trovata.</b>${q ? `Vuoi aggiungere «${esc(listState.q)}»? <a href="#/aggiungi" id="add-q">Aggiungila</a>.` : 'Cambia filtro o aggiungi una parola.'}</li>`;
+      </button></li>`).join(''));
+    if (drawn < shown.length) { $('#list').append(sentinel); io.observe(sentinel); }
   };
   fill();
-  $('#q', el).addEventListener('input', e => { listState.q = e.target.value; fill(); });
+  let qt; $('#q', el).addEventListener('input', e => { listState.q = e.target.value; clearTimeout(qt); qt = setTimeout(fill, 120); });
   el.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { listState.filter = c.dataset.f; el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); fill(); }));
   $('#list', el).addEventListener('click', e => {
     const b = e.target.closest('button[data-id]'); if (b) location.hash = '#/voce/' + encodeURIComponent(b.dataset.id);
@@ -363,6 +375,7 @@ function renderSettings() {
       <button class="btn block" id="sync">${icon('sync')} Sincronizza ora</button>
       <button class="btn block" id="pull">Aggiorna il vocabolario base dal repository</button>
       <button class="btn block" id="push">Copia il vocabolario base nel repository</button>
+      ${localStorage.getItem('voc.baseSrc') === 'repo' ? '<button class="btn block" id="bundled">Torna al vocabolario base dell’app</button>' : ''}
     </div>
     <div id="sync-msg"></div>
     <hr class="rule">
@@ -391,6 +404,7 @@ function renderSettings() {
   };
   $('#sync', el).onclick = () => run('#sync', async () => { const r = await syncNow(); return `Sincronizzato: ${r.words} parole tue salvate nel repository.`; });
   $('#pull', el).onclick = () => run('#pull', async () => `Vocabolario base aggiornato: ${await pullBase()} voci.`);
+  $('#bundled', el)?.addEventListener('click', () => run('#bundled', async () => { const d = await useBundledBase(); return `Ora usi il vocabolario base dell'app: ${d.entries.length} voci.`; }));
   $('#push', el).onclick = () => run('#push', async () => { await pushBase(); return `Copiato in ${s.ghBasePath}. Da ora puoi modificarlo lì e aggiornarlo dall'app.`; });
   $('#exp', el).onclick = () => {
     const blob = new Blob([JSON.stringify(exportAll(), null, 1)], { type: 'application/json' });

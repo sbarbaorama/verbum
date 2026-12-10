@@ -23,7 +23,11 @@ async function getFile(s, path) {
   if (r.status === 403) throw new Error('Il token non ha accesso a questo repository.');
   if (!r.ok) throw new Error(`GitHub ha risposto ${r.status}.`);
   const j = await r.json();
-  return { sha: j.sha, text: fromB64(j.content) };
+  if (j.content) return { sha: j.sha, text: fromB64(j.content) };
+  // Files over 1 MB come without content: fetch the raw bytes separately.
+  const raw = await fetch(url(s, path), { headers: { ...headers(s.ghToken), Accept: 'application/vnd.github.raw' }, cache: 'no-store' });
+  if (!raw.ok) throw new Error(`GitHub ha risposto ${raw.status}.`);
+  return { sha: j.sha, text: await raw.text() };
 }
 
 async function putFile(s, path, text, sha, message) {
@@ -54,7 +58,7 @@ export async function pullBase() {
   if (!f) throw new Error(`Nel repository non c'è ${s.ghBasePath}.`);
   const data = JSON.parse(f.text);
   if (!Array.isArray(data.entries)) throw new Error('Il file del vocabolario base non ha il formato atteso.');
-  setBase(data.entries, data.version || `repo-${Date.now()}`);
+  await setBase(data.entries, data.version || `repo-${Date.now()}`, true);
   return data.entries.length;
 }
 
@@ -62,6 +66,7 @@ export async function pullBase() {
 export async function pushBase() {
   const s = cfg();
   const f = await getFile(s, s.ghBasePath);
-  const text = JSON.stringify({ version: state.baseVersion, entries: state.base }, null, 1);
+  // One entry per line: small file, still easy to edit by hand on GitHub.
+  const text = `{"version":${JSON.stringify(state.baseVersion)},"entries":[\n${state.base.map(e => JSON.stringify(e)).join(',\n')}\n]}\n`;
   await putFile(s, s.ghBasePath, text, f?.sha, 'Vocabolario base');
 }

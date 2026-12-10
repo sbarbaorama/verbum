@@ -12,7 +12,7 @@ const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSO
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
 export const state = {
-  base: read(K.base, []),
+  base: [],
   baseVersion: read(K.baseVer, null),
   user: read(K.user, []),          // words added by the student (or edited copies of base words)
   hidden: read(K.hidden, []),      // ids of base words the student deleted
@@ -24,9 +24,24 @@ export function saveUser() { write(K.user, state.user); }
 export function saveHidden() { write(K.hidden, state.hidden); }
 export function saveProgress() { write(K.progress, state.progress); }
 export function saveSettings() { write(K.settings, state.settings); }
-export function setBase(entries, version) {
+// The base vocabulary (2000+ words, a few MB) is too big for localStorage:
+// the bundled copy comes from data/base-vocab.json (kept offline by the service worker),
+// a copy pulled from the private repo is kept in Cache Storage.
+const BASE_CACHE = 'verbum-base', BASE_KEY = 'repo-base-vocab.json';
+localStorage.removeItem(K.base); // old builds kept it here
+export async function setBase(entries, version, fromRepo = false) {
   state.base = entries; state.baseVersion = version;
-  write(K.base, entries); write(K.baseVer, version);
+  write(K.baseVer, version);
+  if (fromRepo && 'caches' in self) {
+    const c = await caches.open(BASE_CACHE);
+    await c.put(BASE_KEY, new Response(JSON.stringify({ version, entries }), { headers: { 'Content-Type': 'application/json' } }));
+    localStorage.setItem('voc.baseSrc', 'repo');
+  }
+}
+export async function useBundledBase() {
+  localStorage.removeItem('voc.baseSrc');
+  if ('caches' in self) await caches.delete(BASE_CACHE);
+  return loadBundledBase();
 }
 
 /** All visible entries: user copies override base entries with the same id. */
@@ -93,10 +108,14 @@ export function counts(lang) {
 
 /** Bundled base vocabulary: loaded on first run or when the app ships a newer version. */
 export async function loadBundledBase() {
+  if (localStorage.getItem('voc.baseSrc') === 'repo' && 'caches' in self) {
+    const hit = await (await caches.open(BASE_CACHE)).match(BASE_KEY);
+    if (hit) { const d = await hit.json(); state.base = d.entries; state.baseVersion = d.version; return d; }
+  }
   const res = await fetch('data/base-vocab.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('Vocabolario base non trovato');
   const data = await res.json();
-  if (data.version !== state.baseVersion) setBase(data.entries, data.version);
+  await setBase(data.entries, data.version);
   return data;
 }
 

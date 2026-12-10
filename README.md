@@ -2,7 +2,7 @@
 
 App per il telefono (PWA) per studiare i vocaboli di inglese, francese e spagnolo di una classe terza di liceo linguistico.
 
-- **Voci**: 101 parole di base (livello B1) in 15 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
+- **Voci**: 2448 parole di base tra le più usate (livello B1) in 20 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
 - **Aggiungi**: scrivi una parola italiana e premi «Completa con Claude»: l'app prepara traduzioni, sinonimi, contrari ed esempi. Puoi correggere tutto prima di salvare.
 - **Interroga**: «Come si dice?» (vedi l'italiano, scrivi la traduzione) e «Come si scrive?» (ascolti la parola e la scrivi). Un errore solo di accento conta come sbagliato, ma viene segnato in blu e spiegato; gli errori gravi sono in rosso. Le parole sbagliate tornano prima (ripasso a scatole di Leitner).
 - **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne generazione e sincronizzazione), avvisa quando esce una nuova versione.
@@ -40,7 +40,7 @@ Crea una chiave su [console.anthropic.com](https://console.anthropic.com) → AP
 
 ## Aggiornare il vocabolario base nel codice
 
-Il vocabolario è scritto in forma compatta in `tools/build_base.py`. Aggiungi o correggi le voci, cambia `VERSION` e rigenera il JSON:
+Il vocabolario ha due fonti: le prime 101 voci in forma compatta in `tools/build_base.py`, e le altre in `tools/vocab/*.jsonl` (una voce per riga, in JSON). La lista delle parole italiane di partenza è `tools/wordlist.txt`. Aggiungi o correggi le voci, cambia `VERSION` in `tools/build_base.py` e rigenera il JSON:
 
 ```powershell
 python tools/build_base.py
@@ -67,5 +67,5 @@ Poi apri `http://localhost:8777`.
 | `js/claude.js` | generazione delle voci con l'API di Claude |
 | `js/sync.js` | sincronizzazione con il repository GitHub privato |
 | `sw.js`, `manifest.webmanifest`, `icons/` | installazione e funzionamento offline |
-| `data/base-vocab.json` | vocabolario base (generato da `tools/build_base.py`) |
+| `data/base-vocab.json` | vocabolario base (generato da `tools/build_base.py` e `tools/vocab/`) |
 | `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | contesto di prodotto e design (Impeccable) |
