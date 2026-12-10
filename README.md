@@ -1,0 +1,71 @@
+# Verbum · vocaboli EN · FR · ES
+
+App per il telefono (PWA) per studiare i vocaboli di inglese, francese e spagnolo di una classe terza di liceo linguistico.
+
+- **Voci**: 101 parole di base (livello B1) in 15 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
+- **Aggiungi**: scrivi una parola italiana e premi «Completa con Claude»: l'app prepara traduzioni, sinonimi, contrari ed esempi. Puoi correggere tutto prima di salvare.
+- **Interroga**: «Come si dice?» (vedi l'italiano, scrivi la traduzione) e «Come si scrive?» (ascolti la parola e la scrivi). Un errore solo di accento conta come sbagliato, ma viene segnato in blu e spiegato; gli errori gravi sono in rosso. Le parole sbagliate tornano prima (ripasso a scatole di Leitner).
+- **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne generazione e sincronizzazione), avvisa quando esce una nuova versione.
+
+Quando pubblichi modifiche, aumenta `VERSION` in `sw.js`: sui telefoni comparirà «Nuova versione · Aggiorna».
+
+## Pubblicare su GitHub Pages
+
+1. Il codice va nel repository **pubblico** `sbarbaorama/verbum` (Pages gratuito richiede un repo pubblico; il codice non contiene dati personali).
+2. Dalla cartella del progetto:
+
+   ```powershell
+   git add -A
+   git commit -m "Prima versione"
+   git remote add origin https://github.com/sbarbaorama/verbum.git
+   git push -u origin main
+   ```
+
+3. Su GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root)**.
+4. Dopo un minuto l'app è su `https://sbarbaorama.github.io/verbum/`. Aprila dal telefono: su Android compare «Installa»; su iPhone, in Safari, tocca **Condividi → Aggiungi alla schermata Home**.
+
+## Repository privato per i dati
+
+1. I dati vanno nel repository **privato** `sbarbaorama/verbum-data` (già precompilato in Impostazioni).
+2. Crea un token: GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Repository access: *Only select repositories* → `verbum-data`. Permissions → Repository → **Contents: Read and write**. Scadenza a scelta.
+3. Nell'app, **Impostazioni**: incolla il token e premi **Salva**.
+4. **Sincronizza ora** salva le tue parole e i progressi in `vocabolario.json` nel repo privato (e unisce quello che c'è già, così puoi usare più dispositivi).
+5. **Copia il vocabolario base nel repository** crea `base-vocab.json` nel repo privato: da lì puoi modificarlo o ampliarlo e poi, sul telefono, premere **Aggiorna il vocabolario base dal repository**.
+
+Il token e la chiave API restano salvati solo nel browser del telefono (localStorage), mai nel codice.
+
+## Chiave Claude
+
+Crea una chiave su [console.anthropic.com](https://console.anthropic.com) → API Keys e incollala in **Impostazioni**. Il modello predefinito è Claude Opus 5.5 (il più accurato); per spendere meno puoi scegliere Sonnet 5.5 o Haiku 5.5. Ogni parola generata è una sola richiesta. La chiamata parte direttamente dal telefono verso l'API di Anthropic.
+
+## Aggiornare il vocabolario base nel codice
+
+Il vocabolario è scritto in forma compatta in `tools/build_base.py`. Aggiungi o correggi le voci, cambia `VERSION` e rigenera il JSON:
+
+```powershell
+python tools/build_base.py
+```
+
+Al prossimo avvio l'app vede la nuova versione e la carica. Le parole che hai aggiunto tu non vengono toccate.
+
+## Provare in locale
+
+```powershell
+python -m http.server 8777
+```
+
+Poi apri `http://localhost:8777`.
+
+## Struttura
+
+| File | Contenuto |
+|---|---|
+| `index.html`, `css/app.css` | interfaccia |
+| `js/app.js` | viste: voci, voce, interrogazione, aggiungi/modifica, impostazioni |
+| `js/store.js` | dati locali, ripasso Leitner, unione dei dati sincronizzati |
+| `js/grade.js` | correzione delle risposte (articoli, accenti, sinonimi) |
+| `js/claude.js` | generazione delle voci con l'API di Claude |
+| `js/sync.js` | sincronizzazione con il repository GitHub privato |
+| `sw.js`, `manifest.webmanifest`, `icons/` | installazione e funzionamento offline |
+| `data/base-vocab.json` | vocabolario base (generato da `tools/build_base.py`) |
+| `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | contesto di prodotto e design (Impeccable) |

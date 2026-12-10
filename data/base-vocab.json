@@ -1,0 +1,6401 @@
+{
+ "version": "2026-12-base-1",
+ "level": "B1 · classe terza liceo linguistico",
+ "entries": [
+  {
+   "id": "b-l-ambiente",
+   "src": "base",
+   "it": "l'ambiente",
+   "topic": "ambiente",
+   "en": {
+    "w": "the environment",
+    "s": [
+     "surroundings",
+     "nature"
+    ],
+    "a": [],
+    "e": [
+     [
+      "We must protect the environment.",
+      "Dobbiamo proteggere l'ambiente."
+     ],
+     [
+      "Plastic is harmful to the environment.",
+      "La plastica è dannosa per l'ambiente."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'environnement",
+    "s": [
+     "le milieu",
+     "la nature"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Il faut protéger l'environnement.",
+      "Bisogna proteggere l'ambiente."
+     ],
+     [
+      "Le plastique pollue l'environnement.",
+      "La plastica inquina l'ambiente."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el medio ambiente",
+    "s": [
+     "el entorno",
+     "la naturaleza"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Tenemos que cuidar el medio ambiente.",
+      "Dobbiamo avere cura dell'ambiente."
+     ],
+     [
+      "El plástico daña el medio ambiente.",
+      "La plastica danneggia l'ambiente."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-inquinamento",
+   "src": "base",
+   "it": "l'inquinamento",
+   "topic": "ambiente",
+   "en": {
+    "w": "pollution",
+    "s": [
+     "contamination"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Air pollution is a problem in big cities.",
+      "L'inquinamento dell'aria è un problema nelle grandi città."
+     ],
+     [
+      "Cars cause a lot of pollution.",
+      "Le auto causano molto inquinamento."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la pollution",
+    "s": [
+     "la contamination"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La pollution de l'air est grave à Paris.",
+      "L'inquinamento dell'aria è grave a Parigi."
+     ],
+     [
+      "Les usines augmentent la pollution.",
+      "Le fabbriche aumentano l'inquinamento."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la contaminación",
+    "s": [
+     "la polución"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La contaminación del aire afecta a la salud.",
+      "L'inquinamento dell'aria danneggia la salute."
+     ],
+     [
+      "Hay mucha contaminación en esta ciudad.",
+      "C'è molto inquinamento in questa città."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-riscaldamento-globale",
+   "src": "base",
+   "it": "il riscaldamento globale",
+   "topic": "ambiente",
+   "en": {
+    "w": "global warming",
+    "s": [
+     "climate change"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Global warming is melting the glaciers.",
+      "Il riscaldamento globale sta sciogliendo i ghiacciai."
+     ],
+     [
+      "Scientists study global warming.",
+      "Gli scienziati studiano il riscaldamento globale."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le réchauffement climatique",
+    "s": [
+     "le changement climatique"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Le réchauffement climatique menace les côtes.",
+      "Il riscaldamento globale minaccia le coste."
+     ],
+     [
+      "On parle beaucoup du réchauffement climatique.",
+      "Si parla molto del riscaldamento globale."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el calentamiento global",
+    "s": [
+     "el cambio climático"
+    ],
+    "a": [],
+    "e": [
+     [
+      "El calentamiento global derrite los glaciares.",
+      "Il riscaldamento globale scioglie i ghiacciai."
+     ],
+     [
+      "Debemos frenar el calentamiento global.",
+      "Dobbiamo frenare il riscaldamento globale."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-i-rifiuti",
+   "src": "base",
+   "it": "i rifiuti",
+   "topic": "ambiente",
+   "en": {
+    "w": "waste",
+    "s": [
+     "rubbish",
+     "litter"
+    ],
+    "a": [],
+    "e": [
+     [
+      "We separate our waste for recycling.",
+      "Separiamo i rifiuti per il riciclo."
+     ],
+     [
+      "There was rubbish on the beach.",
+      "C'erano rifiuti sulla spiaggia."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les déchets",
+    "s": [
+     "les ordures"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Je trie mes déchets chaque jour.",
+      "Faccio la raccolta differenziata ogni giorno."
+     ],
+     [
+      "Les déchets plastiques envahissent la mer.",
+      "I rifiuti di plastica invadono il mare."
+     ]
+    ]
+   },
+   "es": {
+    "w": "los residuos",
+    "s": [
+     "la basura",
+     "los desechos"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Separamos los residuos en casa.",
+      "Separiamo i rifiuti a casa."
+     ],
+     [
+      "No tires basura en la calle.",
+      "Non buttare rifiuti per strada."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-riciclare",
+   "src": "base",
+   "it": "riciclare",
+   "topic": "ambiente",
+   "en": {
+    "w": "to recycle",
+    "s": [
+     "to reuse"
+    ],
+    "a": [
+     "to waste",
+     "to throw away"
+    ],
+    "e": [
+     [
+      "We recycle paper and glass.",
+      "Ricicliamo carta e vetro."
+     ],
+     [
+      "This bottle can be recycled.",
+      "Questa bottiglia si può riciclare."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "recycler",
+    "s": [
+     "réutiliser"
+    ],
+    "a": [
+     "gaspiller",
+     "jeter"
+    ],
+    "e": [
+     [
+      "Nous recyclons le verre et le papier.",
+      "Ricicliamo il vetro e la carta."
+     ],
+     [
+      "Il est important de recycler.",
+      "È importante riciclare."
+     ]
+    ]
+   },
+   "es": {
+    "w": "reciclar",
+    "s": [
+     "reutilizar"
+    ],
+    "a": [
+     "desperdiciar",
+     "tirar"
+    ],
+    "e": [
+     [
+      "En mi casa reciclamos el plástico.",
+      "A casa mia ricicliamo la plastica."
+     ],
+     [
+      "Es fácil reciclar el vidrio.",
+      "È facile riciclare il vetro."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-sprecare",
+   "src": "base",
+   "it": "sprecare",
+   "topic": "ambiente",
+   "en": {
+    "w": "to waste",
+    "s": [
+     "to squander"
+    ],
+    "a": [
+     "to save"
+    ],
+    "e": [
+     [
+      "Don't waste water.",
+      "Non sprecare l'acqua."
+     ],
+     [
+      "He wasted his time on his phone.",
+      "Ha sprecato il suo tempo sul telefono."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "gaspiller",
+    "s": [
+     "gâcher"
+    ],
+    "a": [
+     "économiser"
+    ],
+    "e": [
+     [
+      "Il ne faut pas gaspiller la nourriture.",
+      "Non bisogna sprecare il cibo."
+     ],
+     [
+      "Tu gaspilles ton talent.",
+      "Stai sprecando il tuo talento."
+     ]
+    ]
+   },
+   "es": {
+    "w": "desperdiciar",
+    "s": [
+     "malgastar"
+    ],
+    "a": [
+     "ahorrar",
+     "aprovechar"
+    ],
+    "e": [
+     [
+      "No desperdicies el agua.",
+      "Non sprecare l'acqua."
+     ],
+     [
+      "Desperdiciamos mucha comida.",
+      "Sprechiamo molto cibo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-energia",
+   "src": "base",
+   "it": "l'energia",
+   "topic": "ambiente",
+   "en": {
+    "w": "energy",
+    "s": [
+     "power"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Solar energy is clean.",
+      "L'energia solare è pulita."
+     ],
+     [
+      "I have no energy today.",
+      "Oggi non ho energia."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'énergie",
+    "s": [
+     "la force",
+     "la puissance"
+    ],
+    "a": [
+     "la fatigue"
+    ],
+    "e": [
+     [
+      "L'énergie solaire est renouvelable.",
+      "L'energia solare è rinnovabile."
+     ],
+     [
+      "Il a beaucoup d'énergie le matin.",
+      "Ha molta energia al mattino."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la energía",
+    "s": [
+     "la fuerza",
+     "la potencia"
+    ],
+    "a": [
+     "el cansancio"
+    ],
+    "e": [
+     [
+      "La energía eólica no contamina.",
+      "L'energia eolica non inquina."
+     ],
+     [
+      "Hoy no tengo energía.",
+      "Oggi non ho energia."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-paesaggio",
+   "src": "base",
+   "it": "il paesaggio",
+   "topic": "ambiente",
+   "en": {
+    "w": "the landscape",
+    "s": [
+     "the scenery",
+     "the view"
+    ],
+    "a": [],
+    "e": [
+     [
+      "The landscape changes with the seasons.",
+      "Il paesaggio cambia con le stagioni."
+     ],
+     [
+      "We admired the landscape from the hill.",
+      "Abbiamo ammirato il paesaggio dalla collina."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le paysage",
+    "s": [
+     "le panorama",
+     "la vue"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Le paysage de la Provence change avec les saisons.",
+      "Il paesaggio della Provenza cambia con le stagioni."
+     ],
+     [
+      "On a photographié le paysage depuis le train.",
+      "Abbiamo fotografato il paesaggio dal treno."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el paisaje",
+    "s": [
+     "el panorama",
+     "la vista"
+    ],
+    "a": [],
+    "e": [
+     [
+      "El paisaje de Andalucía es precioso.",
+      "Il paesaggio dell'Andalusia è bellissimo."
+     ],
+     [
+      "Pintó un paisaje de montaña.",
+      "Ha dipinto un paesaggio di montagna."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-verifica",
+   "src": "base",
+   "it": "la verifica",
+   "topic": "scuola",
+   "en": {
+    "w": "the test",
+    "s": [
+     "the exam",
+     "the quiz"
+    ],
+    "a": [],
+    "e": [
+     [
+      "We have a French test on Monday.",
+      "Lunedì abbiamo una verifica di francese."
+     ],
+     [
+      "I studied hard for the test.",
+      "Ho studiato molto per la verifica."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le contrôle",
+    "s": [
+     "l'interrogation",
+     "l'examen"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Demain, on a un contrôle d'anglais.",
+      "Domani abbiamo una verifica d'inglese."
+     ],
+     [
+      "J'ai eu une bonne note au contrôle.",
+      "Ho preso un bel voto alla verifica."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el examen",
+    "s": [
+     "la prueba"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mañana tenemos un examen de español.",
+      "Domani abbiamo una verifica di spagnolo."
+     ],
+     [
+      "Aprobé el examen de historia.",
+      "Ho superato la verifica di storia."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-voto",
+   "src": "base",
+   "it": "il voto",
+   "topic": "scuola",
+   "en": {
+    "w": "the mark",
+    "s": [
+     "the grade",
+     "the score"
+    ],
+    "a": [],
+    "e": [
+     [
+      "She got a good mark in maths.",
+      "Ha preso un bel voto in matematica."
+     ],
+     [
+      "My marks have improved this term.",
+      "I miei voti sono migliorati questo quadrimestre."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la note",
+    "s": [
+     "le résultat"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai eu une mauvaise note en chimie.",
+      "Ho preso un brutto voto in chimica."
+     ],
+     [
+      "Les notes sortent vendredi.",
+      "I voti escono venerdì."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la nota",
+    "s": [
+     "la calificación"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Saqué una buena nota en inglés.",
+      "Ho preso un bel voto in inglese."
+     ],
+     [
+      "Mis notas han mejorado.",
+      "I miei voti sono migliorati."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-i-compiti",
+   "src": "base",
+   "it": "i compiti",
+   "topic": "scuola",
+   "en": {
+    "w": "homework",
+    "s": [
+     "assignments"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I do my homework after lunch.",
+      "Faccio i compiti dopo pranzo."
+     ],
+     [
+      "We have a lot of homework today.",
+      "Oggi abbiamo molti compiti."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les devoirs",
+    "s": [
+     "les exercices"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Je fais mes devoirs le soir.",
+      "Faccio i compiti la sera."
+     ],
+     [
+      "Le prof nous a donné trop de devoirs.",
+      "Il prof ci ha dato troppi compiti."
+     ]
+    ]
+   },
+   "es": {
+    "w": "los deberes",
+    "s": [
+     "las tareas"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Hago los deberes por la tarde.",
+      "Faccio i compiti il pomeriggio."
+     ],
+     [
+      "¿Has terminado los deberes?",
+      "Hai finito i compiti?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-imparare",
+   "src": "base",
+   "it": "imparare",
+   "topic": "scuola",
+   "en": {
+    "w": "to learn",
+    "s": [
+     "to study",
+     "to pick up"
+    ],
+    "a": [
+     "to forget"
+    ],
+    "e": [
+     [
+      "I'm learning three languages.",
+      "Sto imparando tre lingue."
+     ],
+     [
+      "She learnt to swim at six.",
+      "Ha imparato a nuotare a sei anni."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "apprendre",
+    "s": [
+     "étudier"
+    ],
+    "a": [
+     "oublier"
+    ],
+    "e": [
+     [
+      "J'apprends l'espagnol depuis deux ans.",
+      "Imparo lo spagnolo da due anni."
+     ],
+     [
+      "On apprend de ses erreurs.",
+      "Si impara dai propri errori."
+     ]
+    ]
+   },
+   "es": {
+    "w": "aprender",
+    "s": [
+     "estudiar"
+    ],
+    "a": [
+     "olvidar"
+    ],
+    "e": [
+     [
+      "Aprendo francés en el instituto.",
+      "Imparo il francese al liceo."
+     ],
+     [
+      "Aprendí mucho en el viaje.",
+      "Ho imparato molto durante il viaggio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-insegnare",
+   "src": "base",
+   "it": "insegnare",
+   "topic": "scuola",
+   "en": {
+    "w": "to teach",
+    "s": [
+     "to instruct",
+     "to educate"
+    ],
+    "a": [
+     "to learn"
+    ],
+    "e": [
+     [
+      "My mother teaches history.",
+      "Mia madre insegna storia."
+     ],
+     [
+      "Can you teach me this game?",
+      "Mi insegni questo gioco?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "enseigner",
+    "s": [
+     "apprendre à",
+     "instruire"
+    ],
+    "a": [
+     "apprendre"
+    ],
+    "e": [
+     [
+      "Elle enseigne le français à Milan.",
+      "Insegna francese a Milano."
+     ],
+     [
+      "Il m'a enseigné la patience.",
+      "Mi ha insegnato la pazienza."
+     ]
+    ]
+   },
+   "es": {
+    "w": "enseñar",
+    "s": [
+     "instruir",
+     "educar"
+    ],
+    "a": [
+     "aprender"
+    ],
+    "e": [
+     [
+      "Mi tío enseña matemáticas.",
+      "Mio zio insegna matematica."
+     ],
+     [
+      "¿Me enseñas a bailar?",
+      "Mi insegni a ballare?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-sforzo",
+   "src": "base",
+   "it": "lo sforzo",
+   "topic": "scuola",
+   "en": {
+    "w": "the effort",
+    "s": [
+     "the attempt",
+     "the struggle"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Learning a language takes effort.",
+      "Imparare una lingua richiede sforzo."
+     ],
+     [
+      "Thanks for the effort!",
+      "Grazie per lo sforzo!"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'effort",
+    "s": [
+     "la peine"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Il a fait un gros effort en maths.",
+      "Ha fatto un grosso sforzo in matematica."
+     ],
+     [
+      "Ça vaut l'effort.",
+      "Ne vale lo sforzo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el esfuerzo",
+    "s": [
+     "el empeño"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Con esfuerzo, todo es posible.",
+      "Con lo sforzo tutto è possibile."
+     ],
+     [
+      "Valoro tu esfuerzo.",
+      "Apprezzo il tuo sforzo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-materia",
+   "src": "base",
+   "it": "la materia",
+   "topic": "scuola",
+   "en": {
+    "w": "the subject",
+    "s": [
+     "the discipline"
+    ],
+    "a": [],
+    "e": [
+     [
+      "My favourite subject is English.",
+      "La mia materia preferita è l'inglese."
+     ],
+     [
+      "How many subjects do you study?",
+      "Quante materie studi?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la matière",
+    "s": [
+     "la discipline"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Ma matière préférée, c'est l'histoire.",
+      "La mia materia preferita è la storia."
+     ],
+     [
+      "On a dix matières cette année.",
+      "Abbiamo dieci materie quest'anno."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la asignatura",
+    "s": [
+     "la materia"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mi asignatura favorita es el arte.",
+      "La mia materia preferita è arte."
+     ],
+     [
+      "Tengo nueve asignaturas.",
+      "Ho nove materie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-superare-un-esame",
+   "src": "base",
+   "it": "superare (un esame)",
+   "topic": "scuola",
+   "en": {
+    "w": "to pass",
+    "s": [
+     "to get through"
+    ],
+    "a": [
+     "to fail"
+    ],
+    "e": [
+     [
+      "I passed my driving test!",
+      "Ho superato l'esame di guida!"
+     ],
+     [
+      "Did you pass the exam?",
+      "Hai superato l'esame?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "réussir",
+    "s": [
+     "être reçu à"
+    ],
+    "a": [
+     "échouer",
+     "rater"
+    ],
+    "e": [
+     [
+      "Elle a réussi son examen.",
+      "Ha superato l'esame."
+     ],
+     [
+      "J'espère réussir le bac.",
+      "Spero di superare la maturità."
+     ]
+    ]
+   },
+   "es": {
+    "w": "aprobar",
+    "s": [
+     "superar"
+    ],
+    "a": [
+     "suspender"
+    ],
+    "e": [
+     [
+      "He aprobado todas las asignaturas.",
+      "Ho superato tutte le materie."
+     ],
+     [
+      "Necesito aprobar este examen.",
+      "Devo superare questo esame."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-lavoro",
+   "src": "base",
+   "it": "il lavoro",
+   "topic": "lavoro",
+   "en": {
+    "w": "the job",
+    "s": [
+     "the work",
+     "the occupation"
+    ],
+    "a": [
+     "unemployment"
+    ],
+    "e": [
+     [
+      "She found a job in London.",
+      "Ha trovato lavoro a Londra."
+     ],
+     [
+      "My summer job was in a café.",
+      "Il mio lavoro estivo era in un bar."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le travail",
+    "s": [
+     "l'emploi",
+     "le boulot"
+    ],
+    "a": [
+     "le chômage"
+    ],
+    "e": [
+     [
+      "Il cherche du travail.",
+      "Cerca lavoro."
+     ],
+     [
+      "Mon père aime son travail.",
+      "Mio padre ama il suo lavoro."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el trabajo",
+    "s": [
+     "el empleo",
+     "el puesto"
+    ],
+    "a": [
+     "el paro",
+     "el desempleo"
+    ],
+    "e": [
+     [
+      "Busco trabajo para el verano.",
+      "Cerco lavoro per l'estate."
+     ],
+     [
+      "Mi madre está en el trabajo.",
+      "Mia madre è al lavoro."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-stipendio",
+   "src": "base",
+   "it": "lo stipendio",
+   "topic": "lavoro",
+   "en": {
+    "w": "the salary",
+    "s": [
+     "the wage",
+     "the pay"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Her salary is quite high.",
+      "Il suo stipendio è piuttosto alto."
+     ],
+     [
+      "They get paid a weekly wage.",
+      "Ricevono uno stipendio settimanale."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le salaire",
+    "s": [
+     "la paie",
+     "la rémunération"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Son salaire a augmenté.",
+      "Il suo stipendio è aumentato."
+     ],
+     [
+      "Le salaire minimum est bas.",
+      "Lo stipendio minimo è basso."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el sueldo",
+    "s": [
+     "el salario"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Gana un buen sueldo.",
+      "Guadagna un buono stipendio."
+     ],
+     [
+      "El sueldo llega a fin de mes.",
+      "Lo stipendio arriva a fine mese."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-colloquio-di-lavoro",
+   "src": "base",
+   "it": "il colloquio di lavoro",
+   "topic": "lavoro",
+   "en": {
+    "w": "the job interview",
+    "s": [
+     "the interview"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I'm nervous about my job interview.",
+      "Sono nervoso per il colloquio di lavoro."
+     ],
+     [
+      "Dress well for the interview.",
+      "Vestiti bene per il colloquio."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'entretien d'embauche",
+    "s": [
+     "l'entretien"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai un entretien d'embauche demain.",
+      "Domani ho un colloquio di lavoro."
+     ],
+     [
+      "L'entretien s'est bien passé.",
+      "Il colloquio è andato bene."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la entrevista de trabajo",
+    "s": [
+     "la entrevista"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Tengo una entrevista de trabajo el lunes.",
+      "Lunedì ho un colloquio di lavoro."
+     ],
+     [
+      "Prepara bien la entrevista.",
+      "Prepara bene il colloquio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-assumere",
+   "src": "base",
+   "it": "assumere",
+   "topic": "lavoro",
+   "en": {
+    "w": "to hire",
+    "s": [
+     "to employ",
+     "to take on"
+    ],
+    "a": [
+     "to fire",
+     "to dismiss"
+    ],
+    "e": [
+     [
+      "The shop is hiring students.",
+      "Il negozio assume studenti."
+     ],
+     [
+      "They hired a new teacher.",
+      "Hanno assunto una nuova insegnante."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "embaucher",
+    "s": [
+     "engager",
+     "recruter"
+    ],
+    "a": [
+     "licencier"
+    ],
+    "e": [
+     [
+      "Cette entreprise embauche des jeunes.",
+      "Questa azienda assume giovani."
+     ],
+     [
+      "Ils ont embauché trois serveurs.",
+      "Hanno assunto tre camerieri."
+     ]
+    ]
+   },
+   "es": {
+    "w": "contratar",
+    "s": [
+     "emplear"
+    ],
+    "a": [
+     "despedir"
+    ],
+    "e": [
+     [
+      "La empresa contrató a diez personas.",
+      "L'azienda ha assunto dieci persone."
+     ],
+     [
+      "Me han contratado para el verano.",
+      "Mi hanno assunto per l'estate."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-disoccupazione",
+   "src": "base",
+   "it": "la disoccupazione",
+   "topic": "lavoro",
+   "en": {
+    "w": "unemployment",
+    "s": [
+     "joblessness"
+    ],
+    "a": [
+     "employment"
+    ],
+    "e": [
+     [
+      "Youth unemployment is high.",
+      "La disoccupazione giovanile è alta."
+     ],
+     [
+      "Unemployment fell last year.",
+      "La disoccupazione è calata l'anno scorso."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le chômage",
+    "s": [
+     "l'inactivité"
+    ],
+    "a": [
+     "l'emploi"
+    ],
+    "e": [
+     [
+      "Le chômage des jeunes augmente.",
+      "La disoccupazione giovanile aumenta."
+     ],
+     [
+      "Il est au chômage depuis mars.",
+      "È disoccupato da marzo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el desempleo",
+    "s": [
+     "el paro"
+    ],
+    "a": [
+     "el empleo"
+    ],
+    "e": [
+     [
+      "El desempleo juvenil es alto en España.",
+      "La disoccupazione giovanile è alta in Spagna."
+     ],
+     [
+      "Está en el paro.",
+      "È disoccupato."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-azienda",
+   "src": "base",
+   "it": "l'azienda",
+   "topic": "lavoro",
+   "en": {
+    "w": "the company",
+    "s": [
+     "the firm",
+     "the business"
+    ],
+    "a": [],
+    "e": [
+     [
+      "He works for a tech company.",
+      "Lavora per un'azienda tecnologica."
+     ],
+     [
+      "The company has 200 employees.",
+      "L'azienda ha 200 dipendenti."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'entreprise",
+    "s": [
+     "la société",
+     "la firme"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Elle a créé son entreprise.",
+      "Ha fondato la sua azienda."
+     ],
+     [
+      "L'entreprise exporte en Italie.",
+      "L'azienda esporta in Italia."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la empresa",
+    "s": [
+     "la compañía",
+     "la firma"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Trabaja en una empresa italiana.",
+      "Lavora in un'azienda italiana."
+     ],
+     [
+      "La empresa busca ingenieros.",
+      "L'azienda cerca ingegneri."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-schermo",
+   "src": "base",
+   "it": "lo schermo",
+   "topic": "tecnologia",
+   "en": {
+    "w": "the screen",
+    "s": [
+     "the display",
+     "the monitor"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I spend too long in front of a screen.",
+      "Passo troppo tempo davanti a uno schermo."
+     ],
+     [
+      "The screen of my phone is broken.",
+      "Lo schermo del mio telefono è rotto."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'écran",
+    "s": [
+     "le moniteur"
+    ],
+    "a": [],
+    "e": [
+     [
+      "L'écran de mon portable est cassé.",
+      "Lo schermo del mio cellulare è rotto."
+     ],
+     [
+      "Évite les écrans avant de dormir.",
+      "Evita gli schermi prima di dormire."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la pantalla",
+    "s": [
+     "el monitor"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La pantalla de mi móvil está rota.",
+      "Lo schermo del mio cellulare è rotto."
+     ],
+     [
+      "Pasamos horas delante de la pantalla.",
+      "Passiamo ore davanti allo schermo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-scaricare",
+   "src": "base",
+   "it": "scaricare",
+   "topic": "tecnologia",
+   "en": {
+    "w": "to download",
+    "s": [
+     "to get"
+    ],
+    "a": [
+     "to upload"
+    ],
+    "e": [
+     [
+      "I downloaded the new app.",
+      "Ho scaricato la nuova app."
+     ],
+     [
+      "Download the file before class.",
+      "Scarica il file prima della lezione."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "télécharger",
+    "s": [
+     "récupérer"
+    ],
+    "a": [
+     "mettre en ligne"
+    ],
+    "e": [
+     [
+      "J'ai téléchargé l'application.",
+      "Ho scaricato l'applicazione."
+     ],
+     [
+      "Télécharge le document, s'il te plaît.",
+      "Scarica il documento, per favore."
+     ]
+    ]
+   },
+   "es": {
+    "w": "descargar",
+    "s": [
+     "bajar"
+    ],
+    "a": [
+     "subir"
+    ],
+    "e": [
+     [
+      "Descargué la aplicación ayer.",
+      "Ho scaricato l'applicazione ieri."
+     ],
+     [
+      "Descarga el archivo aquí.",
+      "Scarica il file qui."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-rete-sociale",
+   "src": "base",
+   "it": "la rete sociale",
+   "topic": "tecnologia",
+   "en": {
+    "w": "the social network",
+    "s": [
+     "social media"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Teenagers use social networks every day.",
+      "Gli adolescenti usano i social ogni giorno."
+     ],
+     [
+      "She shared the photo on social media.",
+      "Ha condiviso la foto sui social."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le réseau social",
+    "s": [
+     "les médias sociaux"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Il passe des heures sur les réseaux sociaux.",
+      "Passa ore sui social."
+     ],
+     [
+      "Les réseaux sociaux influencent les jeunes.",
+      "I social influenzano i giovani."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la red social",
+    "s": [
+     "las redes"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Subió el vídeo a las redes sociales.",
+      "Ha caricato il video sui social."
+     ],
+     [
+      "Las redes sociales crean adicción.",
+      "I social creano dipendenza."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-password",
+   "src": "base",
+   "it": "la password",
+   "topic": "tecnologia",
+   "en": {
+    "w": "the password",
+    "s": [
+     "the passcode",
+     "the PIN"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Never share your password.",
+      "Non condividere mai la tua password."
+     ],
+     [
+      "I forgot my password again.",
+      "Ho dimenticato di nuovo la password."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le mot de passe",
+    "s": [
+     "le code"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai oublié mon mot de passe.",
+      "Ho dimenticato la password."
+     ],
+     [
+      "Change ton mot de passe souvent.",
+      "Cambia spesso la password."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la contraseña",
+    "s": [
+     "la clave"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Olvidé mi contraseña.",
+      "Ho dimenticato la password."
+     ],
+     [
+      "Usa una contraseña segura.",
+      "Usa una password sicura."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-condividere",
+   "src": "base",
+   "it": "condividere",
+   "topic": "tecnologia",
+   "en": {
+    "w": "to share",
+    "s": [
+     "to post",
+     "to split"
+    ],
+    "a": [
+     "to keep"
+    ],
+    "e": [
+     [
+      "She shares everything online.",
+      "Condivide tutto online."
+     ],
+     [
+      "Let's share the pizza.",
+      "Dividiamoci la pizza."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "partager",
+    "s": [
+     "diviser",
+     "publier"
+    ],
+    "a": [
+     "garder"
+    ],
+    "e": [
+     [
+      "J'ai partagé la vidéo avec mes amis.",
+      "Ho condiviso il video con i miei amici."
+     ],
+     [
+      "On partage un appartement.",
+      "Condividiamo un appartamento."
+     ]
+    ]
+   },
+   "es": {
+    "w": "compartir",
+    "s": [
+     "dividir",
+     "publicar"
+    ],
+    "a": [
+     "guardar"
+    ],
+    "e": [
+     [
+      "Compartí la foto en las redes.",
+      "Ho condiviso la foto sui social."
+     ],
+     [
+      "Compartimos habitación.",
+      "Condividiamo la camera."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-dispositivo",
+   "src": "base",
+   "it": "il dispositivo",
+   "topic": "tecnologia",
+   "en": {
+    "w": "the device",
+    "s": [
+     "the gadget",
+     "the appliance"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Turn off your devices during the test.",
+      "Spegnete i dispositivi durante la verifica."
+     ],
+     [
+      "This device charges in an hour.",
+      "Questo dispositivo si carica in un'ora."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'appareil",
+    "s": [
+     "le dispositif",
+     "le gadget"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Éteignez vos appareils, s'il vous plaît.",
+      "Spegnete i dispositivi, per favore."
+     ],
+     [
+      "Cet appareil est très pratique.",
+      "Questo dispositivo è molto pratico."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el dispositivo",
+    "s": [
+     "el aparato"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Apaga tus dispositivos en clase.",
+      "Spegni i dispositivi in classe."
+     ],
+     [
+      "Este aparato no funciona.",
+      "Questo dispositivo non funziona."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-disuguaglianza",
+   "src": "base",
+   "it": "la disuguaglianza",
+   "topic": "società",
+   "en": {
+    "w": "inequality",
+    "s": [
+     "disparity",
+     "injustice"
+    ],
+    "a": [
+     "equality"
+    ],
+    "e": [
+     [
+      "Inequality between rich and poor is growing.",
+      "La disuguaglianza tra ricchi e poveri cresce."
+     ],
+     [
+      "We discussed gender inequality.",
+      "Abbiamo discusso della disuguaglianza di genere."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'inégalité",
+    "s": [
+     "la disparité",
+     "l'injustice"
+    ],
+    "a": [
+     "l'égalité"
+    ],
+    "e": [
+     [
+      "Les inégalités sociales augmentent.",
+      "Le disuguaglianze sociali aumentano."
+     ],
+     [
+      "Il lutte contre l'inégalité.",
+      "Lotta contro la disuguaglianza."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la desigualdad",
+    "s": [
+     "la disparidad",
+     "la injusticia"
+    ],
+    "a": [
+     "la igualdad"
+    ],
+    "e": [
+     [
+      "La desigualdad es un problema global.",
+      "La disuguaglianza è un problema globale."
+     ],
+     [
+      "Hay desigualdad de oportunidades.",
+      "C'è disuguaglianza di opportunità."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-diritto",
+   "src": "base",
+   "it": "il diritto",
+   "topic": "società",
+   "en": {
+    "w": "the right",
+    "s": [
+     "the entitlement"
+    ],
+    "a": [
+     "the duty"
+    ],
+    "e": [
+     [
+      "Education is a basic right.",
+      "L'istruzione è un diritto fondamentale."
+     ],
+     [
+      "You have the right to vote at 18.",
+      "Hai diritto di voto a 18 anni."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le droit",
+    "s": [
+     "la liberté"
+    ],
+    "a": [
+     "le devoir"
+    ],
+    "e": [
+     [
+      "Chacun a le droit de s'exprimer.",
+      "Ognuno ha il diritto di esprimersi."
+     ],
+     [
+      "Les droits de l'homme sont universels.",
+      "I diritti umani sono universali."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el derecho",
+    "s": [
+     "la libertad"
+    ],
+    "a": [
+     "el deber"
+    ],
+    "e": [
+     [
+      "Todos tienen derecho a la educación.",
+      "Tutti hanno diritto all'istruzione."
+     ],
+     [
+      "Defendemos nuestros derechos.",
+      "Difendiamo i nostri diritti."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-dovere",
+   "src": "base",
+   "it": "il dovere",
+   "topic": "società",
+   "en": {
+    "w": "the duty",
+    "s": [
+     "the obligation",
+     "the responsibility"
+    ],
+    "a": [
+     "the right"
+    ],
+    "e": [
+     [
+      "It's our duty to help.",
+      "È nostro dovere aiutare."
+     ],
+     [
+      "Voting is a civic duty.",
+      "Votare è un dovere civico."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le devoir",
+    "s": [
+     "l'obligation",
+     "la responsabilité"
+    ],
+    "a": [
+     "le droit"
+    ],
+    "e": [
+     [
+      "C'est mon devoir de t'aider.",
+      "È mio dovere aiutarti."
+     ],
+     [
+      "Il a fait son devoir.",
+      "Ha fatto il suo dovere."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el deber",
+    "s": [
+     "la obligación",
+     "la responsabilidad"
+    ],
+    "a": [
+     "el derecho"
+    ],
+    "e": [
+     [
+      "Es nuestro deber cuidar el planeta.",
+      "È nostro dovere curare il pianeta."
+     ],
+     [
+      "Cumplió con su deber.",
+      "Ha fatto il suo dovere."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-volontariato",
+   "src": "base",
+   "it": "il volontariato",
+   "topic": "società",
+   "en": {
+    "w": "volunteering",
+    "s": [
+     "voluntary work",
+     "charity work"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I do volunteering at a food bank.",
+      "Faccio volontariato in un banco alimentare."
+     ],
+     [
+      "Volunteering teaches responsibility.",
+      "Il volontariato insegna la responsabilità."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le bénévolat",
+    "s": [
+     "le volontariat"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Elle fait du bénévolat le samedi.",
+      "Fa volontariato il sabato."
+     ],
+     [
+      "Le bénévolat aide les plus pauvres.",
+      "Il volontariato aiuta i più poveri."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el voluntariado",
+    "s": [
+     "la labor social"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Hago voluntariado en una ONG.",
+      "Faccio volontariato in una ONG."
+     ],
+     [
+      "El voluntariado me cambió la vida.",
+      "Il volontariato mi ha cambiato la vita."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-straniero",
+   "src": "base",
+   "it": "lo straniero",
+   "topic": "società",
+   "en": {
+    "w": "the foreigner",
+    "s": [
+     "the stranger",
+     "the outsider"
+    ],
+    "a": [
+     "the native"
+    ],
+    "e": [
+     [
+      "Many foreigners live in this area.",
+      "Molti stranieri vivono in questa zona."
+     ],
+     [
+      "I felt like a foreigner in my own town.",
+      "Mi sentivo uno straniero nella mia città."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'étranger",
+    "s": [
+     "l'inconnu"
+    ],
+    "a": [
+     "l'autochtone"
+    ],
+    "e": [
+     [
+      "Beaucoup d'étrangers visitent Paris.",
+      "Molti stranieri visitano Parigi."
+     ],
+     [
+      "Il veut travailler à l'étranger.",
+      "Vuole lavorare all'estero."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el extranjero",
+    "s": [
+     "el forastero"
+    ],
+    "a": [
+     "el nativo"
+    ],
+    "e": [
+     [
+      "Hay muchos extranjeros en Barcelona.",
+      "Ci sono molti stranieri a Barcellona."
+     ],
+     [
+      "Quiero estudiar en el extranjero.",
+      "Voglio studiare all'estero."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-legge",
+   "src": "base",
+   "it": "la legge",
+   "topic": "società",
+   "en": {
+    "w": "the law",
+    "s": [
+     "the rule",
+     "the legislation"
+    ],
+    "a": [],
+    "e": [
+     [
+      "The new law bans plastic bags.",
+      "La nuova legge vieta i sacchetti di plastica."
+     ],
+     [
+      "Everyone is equal before the law.",
+      "Tutti sono uguali davanti alla legge."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la loi",
+    "s": [
+     "la règle",
+     "la législation"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La loi interdit de fumer ici.",
+      "La legge vieta di fumare qui."
+     ],
+     [
+      "Nul n'est censé ignorer la loi.",
+      "La legge non ammette ignoranza."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la ley",
+    "s": [
+     "la norma",
+     "la legislación"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La ley prohíbe fumar en los bares.",
+      "La legge vieta di fumare nei bar."
+     ],
+     [
+      "Todos somos iguales ante la ley.",
+      "Siamo tutti uguali davanti alla legge."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-salute",
+   "src": "base",
+   "it": "la salute",
+   "topic": "salute",
+   "en": {
+    "w": "health",
+    "s": [
+     "wellbeing",
+     "fitness"
+    ],
+    "a": [
+     "illness"
+    ],
+    "e": [
+     [
+      "Sleep is important for your health.",
+      "Il sonno è importante per la salute."
+     ],
+     [
+      "Smoking damages your health.",
+      "Fumare danneggia la salute."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la santé",
+    "s": [
+     "le bien-être",
+     "la forme"
+    ],
+    "a": [
+     "la maladie"
+    ],
+    "e": [
+     [
+      "Le sport est bon pour la santé.",
+      "Lo sport fa bene alla salute."
+     ],
+     [
+      "À ta santé !",
+      "Alla salute!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "la salud",
+    "s": [
+     "el bienestar"
+    ],
+    "a": [
+     "la enfermedad"
+    ],
+    "e": [
+     [
+      "Comer fruta es bueno para la salud.",
+      "Mangiare frutta fa bene alla salute."
+     ],
+     [
+      "¡Salud!",
+      "Salute!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-malattia",
+   "src": "base",
+   "it": "la malattia",
+   "topic": "salute",
+   "en": {
+    "w": "the illness",
+    "s": [
+     "the disease",
+     "the sickness"
+    ],
+    "a": [
+     "health"
+    ],
+    "e": [
+     [
+      "Flu is a common illness in winter.",
+      "L'influenza è una malattia comune d'inverno."
+     ],
+     [
+      "The disease spread quickly.",
+      "La malattia si è diffusa in fretta."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la maladie",
+    "s": [
+     "l'affection"
+    ],
+    "a": [
+     "la santé"
+    ],
+    "e": [
+     [
+      "C'est une maladie très rare.",
+      "È una malattia molto rara."
+     ],
+     [
+      "Il a guéri de sa maladie.",
+      "È guarito dalla sua malattia."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la enfermedad",
+    "s": [
+     "el mal",
+     "la dolencia"
+    ],
+    "a": [
+     "la salud"
+    ],
+    "e": [
+     [
+      "Es una enfermedad contagiosa.",
+      "È una malattia contagiosa."
+     ],
+     [
+      "Se curó de la enfermedad.",
+      "È guarito dalla malattia."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-guarire",
+   "src": "base",
+   "it": "guarire",
+   "topic": "salute",
+   "en": {
+    "w": "to recover",
+    "s": [
+     "to heal",
+     "to get better"
+    ],
+    "a": [
+     "to get worse",
+     "to fall ill"
+    ],
+    "e": [
+     [
+      "She recovered quickly after the flu.",
+      "È guarita in fretta dopo l'influenza."
+     ],
+     [
+      "The wound healed in a week.",
+      "La ferita è guarita in una settimana."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "guérir",
+    "s": [
+     "se rétablir"
+    ],
+    "a": [
+     "tomber malade",
+     "empirer"
+    ],
+    "e": [
+     [
+      "Il a guéri en trois jours.",
+      "È guarito in tre giorni."
+     ],
+     [
+      "J'espère que tu vas vite guérir.",
+      "Spero che tu guarisca presto."
+     ]
+    ]
+   },
+   "es": {
+    "w": "curarse",
+    "s": [
+     "recuperarse",
+     "sanar"
+    ],
+    "a": [
+     "enfermar",
+     "empeorar"
+    ],
+    "e": [
+     [
+      "Me curé en una semana.",
+      "Sono guarito in una settimana."
+     ],
+     [
+      "¡Que te cures pronto!",
+      "Guarisci presto!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-stress",
+   "src": "base",
+   "it": "lo stress",
+   "topic": "salute",
+   "en": {
+    "w": "stress",
+    "s": [
+     "pressure",
+     "strain"
+    ],
+    "a": [
+     "relaxation"
+    ],
+    "e": [
+     [
+      "Exams cause a lot of stress.",
+      "Gli esami causano molto stress."
+     ],
+     [
+      "Sport helps me reduce stress.",
+      "Lo sport mi aiuta a ridurre lo stress."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le stress",
+    "s": [
+     "la pression",
+     "la tension"
+    ],
+    "a": [
+     "la détente"
+    ],
+    "e": [
+     [
+      "Le stress des examens m'empêche de dormir.",
+      "Lo stress degli esami mi impedisce di dormire."
+     ],
+     [
+      "Il gère bien le stress.",
+      "Gestisce bene lo stress."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el estrés",
+    "s": [
+     "la presión",
+     "la tensión"
+    ],
+    "a": [
+     "la relajación"
+    ],
+    "e": [
+     [
+      "Tengo mucho estrés por los exámenes.",
+      "Ho molto stress per gli esami."
+     ],
+     [
+      "El yoga reduce el estrés.",
+      "Lo yoga riduce lo stress."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-sonno",
+   "src": "base",
+   "it": "il sonno",
+   "topic": "salute",
+   "en": {
+    "w": "sleep",
+    "s": [
+     "rest"
+    ],
+    "a": [
+     "wakefulness"
+    ],
+    "e": [
+     [
+      "Teenagers need eight hours of sleep.",
+      "Gli adolescenti hanno bisogno di otto ore di sonno."
+     ],
+     [
+      "I didn't get much sleep last night.",
+      "Ho dormito poco stanotte."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le sommeil",
+    "s": [
+     "le repos"
+    ],
+    "a": [
+     "l'éveil",
+     "l'insomnie"
+    ],
+    "e": [
+     [
+      "Le sommeil est essentiel.",
+      "Il sonno è essenziale."
+     ],
+     [
+      "J'ai sommeil.",
+      "Ho sonno."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el sueño",
+    "s": [
+     "el descanso"
+    ],
+    "a": [
+     "la vigilia",
+     "el insomnio"
+    ],
+    "e": [
+     [
+      "Tengo sueño.",
+      "Ho sonno."
+     ],
+     [
+      "El sueño ayuda a la memoria.",
+      "Il sonno aiuta la memoria."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-viaggio",
+   "src": "base",
+   "it": "il viaggio",
+   "topic": "viaggi",
+   "en": {
+    "w": "the journey",
+    "s": [
+     "the trip",
+     "the travel"
+    ],
+    "a": [],
+    "e": [
+     [
+      "The journey to Paris took ten hours.",
+      "Il viaggio fino a Parigi è durato dieci ore."
+     ],
+     [
+      "We went on a school trip to Madrid.",
+      "Siamo andati in gita scolastica a Madrid."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le voyage",
+    "s": [
+     "le trajet",
+     "le séjour"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Bon voyage !",
+      "Buon viaggio!"
+     ],
+     [
+      "Le voyage en train était long.",
+      "Il viaggio in treno è stato lungo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el viaje",
+    "s": [
+     "el trayecto",
+     "la excursión"
+    ],
+    "a": [],
+    "e": [
+     [
+      "¡Buen viaje!",
+      "Buon viaggio!"
+     ],
+     [
+      "El viaje a Sevilla fue increíble.",
+      "Il viaggio a Siviglia è stato incredibile."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-biglietto",
+   "src": "base",
+   "it": "il biglietto",
+   "topic": "viaggi",
+   "en": {
+    "w": "the ticket",
+    "s": [
+     "the pass",
+     "the fare"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I bought a return ticket.",
+      "Ho comprato un biglietto di andata e ritorno."
+     ],
+     [
+      "Show your ticket, please.",
+      "Mostri il biglietto, per favore."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le billet",
+    "s": [
+     "le ticket",
+     "le titre de transport"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai acheté un billet aller-retour.",
+      "Ho comprato un biglietto di andata e ritorno."
+     ],
+     [
+      "Votre billet, s'il vous plaît.",
+      "Il suo biglietto, per favore."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el billete",
+    "s": [
+     "el pasaje",
+     "la entrada"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Compré un billete de ida y vuelta.",
+      "Ho comprato un biglietto di andata e ritorno."
+     ],
+     [
+      "Enseñe su billete, por favor.",
+      "Mostri il biglietto, per favore."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-bagaglio",
+   "src": "base",
+   "it": "il bagaglio",
+   "topic": "viaggi",
+   "en": {
+    "w": "the luggage",
+    "s": [
+     "the baggage",
+     "the suitcase"
+    ],
+    "a": [],
+    "e": [
+     [
+      "My luggage got lost at the airport.",
+      "Il mio bagaglio si è perso in aeroporto."
+     ],
+     [
+      "You can take one piece of luggage.",
+      "Puoi portare un solo bagaglio."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les bagages",
+    "s": [
+     "la valise"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai perdu mes bagages à l'aéroport.",
+      "Ho perso i bagagli in aeroporto."
+     ],
+     [
+      "Fais tes bagages, on part !",
+      "Fai i bagagli, si parte!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "el equipaje",
+    "s": [
+     "la maleta"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Perdieron mi equipaje.",
+      "Hanno perso il mio bagaglio."
+     ],
+     [
+      "Haz la maleta esta noche.",
+      "Fai la valigia stasera."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-prenotare",
+   "src": "base",
+   "it": "prenotare",
+   "topic": "viaggi",
+   "en": {
+    "w": "to book",
+    "s": [
+     "to reserve"
+    ],
+    "a": [
+     "to cancel"
+    ],
+    "e": [
+     [
+      "We booked a hotel near the beach.",
+      "Abbiamo prenotato un hotel vicino alla spiaggia."
+     ],
+     [
+      "Book your tickets online.",
+      "Prenota i biglietti online."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "réserver",
+    "s": [
+     "louer"
+    ],
+    "a": [
+     "annuler"
+    ],
+    "e": [
+     [
+      "J'ai réservé une table pour quatre.",
+      "Ho prenotato un tavolo per quattro."
+     ],
+     [
+      "Il faut réserver à l'avance.",
+      "Bisogna prenotare in anticipo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "reservar",
+    "s": [
+     "apartar"
+    ],
+    "a": [
+     "cancelar",
+     "anular"
+    ],
+    "e": [
+     [
+      "Reservamos una habitación doble.",
+      "Abbiamo prenotato una camera doppia."
+     ],
+     [
+      "¿Has reservado el vuelo?",
+      "Hai prenotato il volo?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lo-scambio-culturale",
+   "src": "base",
+   "it": "lo scambio culturale",
+   "topic": "viaggi",
+   "en": {
+    "w": "the cultural exchange",
+    "s": [
+     "the student exchange"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I did a cultural exchange in Dublin.",
+      "Ho fatto uno scambio culturale a Dublino."
+     ],
+     [
+      "The exchange lasted two weeks.",
+      "Lo scambio è durato due settimane."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'échange culturel",
+    "s": [
+     "l'échange scolaire"
+    ],
+    "a": [],
+    "e": [
+     [
+      "On part en échange culturel à Lyon.",
+      "Partiamo per uno scambio culturale a Lione."
+     ],
+     [
+      "Mon correspondant vient en mars.",
+      "Il mio corrispondente arriva a marzo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el intercambio cultural",
+    "s": [
+     "el intercambio escolar"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Hice un intercambio en Valencia.",
+      "Ho fatto uno scambio a Valencia."
+     ],
+     [
+      "El intercambio fue muy divertido.",
+      "Lo scambio è stato molto divertente."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-partenza",
+   "src": "base",
+   "it": "la partenza",
+   "topic": "viaggi",
+   "en": {
+    "w": "the departure",
+    "s": [
+     "the leaving"
+    ],
+    "a": [
+     "the arrival"
+    ],
+    "e": [
+     [
+      "Departure is at 7 a.m.",
+      "La partenza è alle 7."
+     ],
+     [
+      "Check the departures board.",
+      "Controlla il tabellone delle partenze."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le départ",
+    "s": [
+     "la sortie"
+    ],
+    "a": [
+     "l'arrivée"
+    ],
+    "e": [
+     [
+      "Le départ est prévu à midi.",
+      "La partenza è prevista a mezzogiorno."
+     ],
+     [
+      "Au départ, j'avais peur.",
+      "All'inizio avevo paura."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la salida",
+    "s": [
+     "la partida"
+    ],
+    "a": [
+     "la llegada"
+    ],
+    "e": [
+     [
+      "La salida es a las ocho.",
+      "La partenza è alle otto."
+     ],
+     [
+      "Nos vemos en la salida.",
+      "Ci vediamo all'uscita."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-felice",
+   "src": "base",
+   "it": "felice",
+   "topic": "emozioni",
+   "en": {
+    "w": "happy",
+    "s": [
+     "glad",
+     "cheerful"
+    ],
+    "a": [
+     "sad",
+     "unhappy"
+    ],
+    "e": [
+     [
+      "I'm happy to see you.",
+      "Sono felice di vederti."
+     ],
+     [
+      "She looks happy today.",
+      "Oggi sembra felice."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "heureux",
+    "s": [
+     "content",
+     "joyeux"
+    ],
+    "a": [
+     "triste",
+     "malheureux"
+    ],
+    "e": [
+     [
+      "Je suis heureux de te voir.",
+      "Sono felice di vederti."
+     ],
+     [
+      "Elle est heureuse à Lyon.",
+      "È felice a Lione."
+     ]
+    ]
+   },
+   "es": {
+    "w": "feliz",
+    "s": [
+     "contento",
+     "alegre"
+    ],
+    "a": [
+     "triste",
+     "infeliz"
+    ],
+    "e": [
+     [
+      "Estoy feliz de verte.",
+      "Sono felice di vederti."
+     ],
+     [
+      "Fue el día más feliz de mi vida.",
+      "È stato il giorno più felice della mia vita."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-triste",
+   "src": "base",
+   "it": "triste",
+   "topic": "emozioni",
+   "en": {
+    "w": "sad",
+    "s": [
+     "unhappy",
+     "upset"
+    ],
+    "a": [
+     "happy",
+     "cheerful"
+    ],
+    "e": [
+     [
+      "Why are you so sad?",
+      "Perché sei così triste?"
+     ],
+     [
+      "It's a sad film.",
+      "È un film triste."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "triste",
+    "s": [
+     "malheureux",
+     "déprimé"
+    ],
+    "a": [
+     "heureux",
+     "joyeux"
+    ],
+    "e": [
+     [
+      "Il est triste depuis hier.",
+      "È triste da ieri."
+     ],
+     [
+      "C'est une histoire triste.",
+      "È una storia triste."
+     ]
+    ]
+   },
+   "es": {
+    "w": "triste",
+    "s": [
+     "apenado",
+     "deprimido"
+    ],
+    "a": [
+     "alegre",
+     "feliz"
+    ],
+    "e": [
+     [
+      "Estoy triste porque te vas.",
+      "Sono triste perché te ne vai."
+     ],
+     [
+      "Es una canción muy triste.",
+      "È una canzone molto triste."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-paura",
+   "src": "base",
+   "it": "la paura",
+   "topic": "emozioni",
+   "en": {
+    "w": "fear",
+    "s": [
+     "fright",
+     "terror"
+    ],
+    "a": [
+     "courage"
+    ],
+    "e": [
+     [
+      "She has a fear of flying.",
+      "Ha paura di volare."
+     ],
+     [
+      "I was shaking with fear.",
+      "Tremavo di paura."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la peur",
+    "s": [
+     "la crainte",
+     "l'effroi"
+    ],
+    "a": [
+     "le courage"
+    ],
+    "e": [
+     [
+      "J'ai peur des araignées.",
+      "Ho paura dei ragni."
+     ],
+     [
+      "N'aie pas peur !",
+      "Non aver paura!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "el miedo",
+    "s": [
+     "el temor",
+     "el terror"
+    ],
+    "a": [
+     "el valor"
+    ],
+    "e": [
+     [
+      "Tengo miedo a la oscuridad.",
+      "Ho paura del buio."
+     ],
+     [
+      "¡No tengas miedo!",
+      "Non aver paura!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-arrabbiato",
+   "src": "base",
+   "it": "arrabbiato",
+   "topic": "emozioni",
+   "en": {
+    "w": "angry",
+    "s": [
+     "furious",
+     "cross"
+    ],
+    "a": [
+     "calm"
+    ],
+    "e": [
+     [
+      "Mum was angry with me.",
+      "La mamma era arrabbiata con me."
+     ],
+     [
+      "Don't get angry!",
+      "Non arrabbiarti!"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "en colère",
+    "s": [
+     "fâché",
+     "furieux"
+    ],
+    "a": [
+     "calme"
+    ],
+    "e": [
+     [
+      "Mon père est en colère.",
+      "Mio padre è arrabbiato."
+     ],
+     [
+      "Elle est fâchée contre moi.",
+      "È arrabbiata con me."
+     ]
+    ]
+   },
+   "es": {
+    "w": "enfadado",
+    "s": [
+     "enojado",
+     "furioso"
+    ],
+    "a": [
+     "tranquilo"
+    ],
+    "e": [
+     [
+      "Está enfadado conmigo.",
+      "È arrabbiato con me."
+     ],
+     [
+      "No te enfades.",
+      "Non arrabbiarti."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-fiducia",
+   "src": "base",
+   "it": "la fiducia",
+   "topic": "emozioni",
+   "en": {
+    "w": "trust",
+    "s": [
+     "confidence",
+     "faith"
+    ],
+    "a": [
+     "distrust"
+    ],
+    "e": [
+     [
+      "Trust is the basis of friendship.",
+      "La fiducia è la base dell'amicizia."
+     ],
+     [
+      "I have confidence in you.",
+      "Ho fiducia in te."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la confiance",
+    "s": [
+     "la foi"
+    ],
+    "a": [
+     "la méfiance"
+    ],
+    "e": [
+     [
+      "J'ai confiance en toi.",
+      "Ho fiducia in te."
+     ],
+     [
+      "Il a perdu ma confiance.",
+      "Ha perso la mia fiducia."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la confianza",
+    "s": [
+     "la fe"
+    ],
+    "a": [
+     "la desconfianza"
+    ],
+    "e": [
+     [
+      "Tengo confianza en ti.",
+      "Ho fiducia in te."
+     ],
+     [
+      "La confianza se gana.",
+      "La fiducia si conquista."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-timido",
+   "src": "base",
+   "it": "timido",
+   "topic": "emozioni",
+   "en": {
+    "w": "shy",
+    "s": [
+     "timid",
+     "reserved"
+    ],
+    "a": [
+     "outgoing",
+     "confident"
+    ],
+    "e": [
+     [
+      "He's too shy to speak in class.",
+      "È troppo timido per parlare in classe."
+     ],
+     [
+      "Don't be shy!",
+      "Non essere timido!"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "timide",
+    "s": [
+     "réservé",
+     "introverti"
+    ],
+    "a": [
+     "extraverti",
+     "sûr de soi"
+    ],
+    "e": [
+     [
+      "Elle est timide avec les inconnus.",
+      "È timida con gli sconosciuti."
+     ],
+     [
+      "J'étais timide quand j'étais petit.",
+      "Ero timido da piccolo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "tímido",
+    "s": [
+     "reservado",
+     "introvertido"
+    ],
+    "a": [
+     "extrovertido",
+     "atrevido"
+    ],
+    "e": [
+     [
+      "Mi hermano es muy tímido.",
+      "Mio fratello è molto timido."
+     ],
+     [
+      "No seas tímida.",
+      "Non essere timida."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-gelosia",
+   "src": "base",
+   "it": "la gelosia",
+   "topic": "emozioni",
+   "en": {
+    "w": "jealousy",
+    "s": [
+     "envy"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Jealousy can ruin a relationship.",
+      "La gelosia può rovinare una relazione."
+     ],
+     [
+      "He felt a twinge of jealousy.",
+      "Ha provato una punta di gelosia."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la jalousie",
+    "s": [
+     "l'envie"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La jalousie détruit l'amitié.",
+      "La gelosia distrugge l'amicizia."
+     ],
+     [
+      "Il est malade de jalousie.",
+      "È roso dalla gelosia."
+     ]
+    ]
+   },
+   "es": {
+    "w": "los celos",
+    "s": [
+     "la envidia"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Los celos son un problema.",
+      "La gelosia è un problema."
+     ],
+     [
+      "Tiene celos de su hermana.",
+      "È gelosa di sua sorella."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-amicizia",
+   "src": "base",
+   "it": "l'amicizia",
+   "topic": "relazioni",
+   "en": {
+    "w": "friendship",
+    "s": [
+     "companionship"
+    ],
+    "a": [
+     "enmity",
+     "hostility"
+    ],
+    "e": [
+     [
+      "Our friendship started at school.",
+      "La nostra amicizia è nata a scuola."
+     ],
+     [
+      "True friendship lasts forever.",
+      "La vera amicizia dura per sempre."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'amitié",
+    "s": [
+     "la camaraderie"
+    ],
+    "a": [
+     "l'inimitié",
+     "l'hostilité"
+    ],
+    "e": [
+     [
+      "Notre amitié est très forte.",
+      "La nostra amicizia è molto forte."
+     ],
+     [
+      "Avec toute mon amitié.",
+      "Con affetto."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la amistad",
+    "s": [
+     "el compañerismo"
+    ],
+    "a": [
+     "la enemistad"
+    ],
+    "e": [
+     [
+      "Nuestra amistad es muy importante.",
+      "La nostra amicizia è molto importante."
+     ],
+     [
+      "La amistad no tiene precio.",
+      "L'amicizia non ha prezzo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-litigare",
+   "src": "base",
+   "it": "litigare",
+   "topic": "relazioni",
+   "en": {
+    "w": "to argue",
+    "s": [
+     "to quarrel",
+     "to fight"
+    ],
+    "a": [
+     "to agree",
+     "to make up"
+    ],
+    "e": [
+     [
+      "My brother and I argue a lot.",
+      "Io e mio fratello litighiamo molto."
+     ],
+     [
+      "They argued about money.",
+      "Hanno litigato per soldi."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "se disputer",
+    "s": [
+     "se quereller",
+     "se battre"
+    ],
+    "a": [
+     "se réconcilier"
+    ],
+    "e": [
+     [
+      "Ils se disputent tout le temps.",
+      "Litigano sempre."
+     ],
+     [
+      "Je me suis disputé avec ma sœur.",
+      "Ho litigato con mia sorella."
+     ]
+    ]
+   },
+   "es": {
+    "w": "discutir",
+    "s": [
+     "pelearse",
+     "reñir"
+    ],
+    "a": [
+     "reconciliarse"
+    ],
+    "e": [
+     [
+      "Siempre discuto con mi hermano.",
+      "Litigo sempre con mio fratello."
+     ],
+     [
+      "Se pelearon por una tontería.",
+      "Hanno litigato per una sciocchezza."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-rapporto",
+   "src": "base",
+   "it": "il rapporto",
+   "topic": "relazioni",
+   "en": {
+    "w": "the relationship",
+    "s": [
+     "the bond",
+     "the connection"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I have a good relationship with my parents.",
+      "Ho un buon rapporto con i miei genitori."
+     ],
+     [
+      "Their relationship ended last year.",
+      "La loro relazione è finita l'anno scorso."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la relation",
+    "s": [
+     "le rapport",
+     "le lien"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai une bonne relation avec mes profs.",
+      "Ho un buon rapporto con i miei prof."
+     ],
+     [
+      "Leurs rapports sont tendus.",
+      "I loro rapporti sono tesi."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la relación",
+    "s": [
+     "el vínculo",
+     "el trato"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Tengo buena relación con mis padres.",
+      "Ho un buon rapporto con i miei genitori."
+     ],
+     [
+      "Su relación es complicada.",
+      "Il loro rapporto è complicato."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-i-genitori",
+   "src": "base",
+   "it": "i genitori",
+   "topic": "relazioni",
+   "en": {
+    "w": "the parents",
+    "s": [
+     "mum and dad"
+    ],
+    "a": [],
+    "e": [
+     [
+      "My parents are both teachers.",
+      "I miei genitori sono entrambi insegnanti."
+     ],
+     [
+      "Ask your parents for permission.",
+      "Chiedi il permesso ai tuoi genitori."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les parents",
+    "s": [
+     "le père et la mère"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mes parents sont divorcés.",
+      "I miei genitori sono divorziati."
+     ],
+     [
+      "J'habite chez mes parents.",
+      "Abito dai miei genitori."
+     ]
+    ]
+   },
+   "es": {
+    "w": "los padres",
+    "s": [
+     "papá y mamá"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mis padres viven en Roma.",
+      "I miei genitori vivono a Roma."
+     ],
+     [
+      "Hablé con mis padres.",
+      "Ho parlato con i miei genitori."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-fidarsi",
+   "src": "base",
+   "it": "fidarsi",
+   "topic": "relazioni",
+   "en": {
+    "w": "to trust",
+    "s": [
+     "to rely on",
+     "to count on"
+    ],
+    "a": [
+     "to distrust",
+     "to doubt"
+    ],
+    "e": [
+     [
+      "You can trust me.",
+      "Puoi fidarti di me."
+     ],
+     [
+      "I don't trust him.",
+      "Non mi fido di lui."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "faire confiance",
+    "s": [
+     "compter sur",
+     "se fier à"
+    ],
+    "a": [
+     "se méfier"
+    ],
+    "e": [
+     [
+      "Tu peux me faire confiance.",
+      "Puoi fidarti di me."
+     ],
+     [
+      "Je ne me fie pas à lui.",
+      "Non mi fido di lui."
+     ]
+    ]
+   },
+   "es": {
+    "w": "fiarse",
+    "s": [
+     "confiar",
+     "contar con"
+    ],
+    "a": [
+     "desconfiar"
+    ],
+    "e": [
+     [
+      "No me fío de él.",
+      "Non mi fido di lui."
+     ],
+     [
+      "Puedes confiar en mí.",
+      "Puoi fidarti di me."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-raggiungere",
+   "src": "base",
+   "it": "raggiungere",
+   "topic": "verbi",
+   "en": {
+    "w": "to reach",
+    "s": [
+     "to achieve",
+     "to attain"
+    ],
+    "a": [
+     "to miss"
+    ],
+    "e": [
+     [
+      "We reached the top in two hours.",
+      "Abbiamo raggiunto la cima in due ore."
+     ],
+     [
+      "She achieved her goal.",
+      "Ha raggiunto il suo obiettivo."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "atteindre",
+    "s": [
+     "parvenir à",
+     "rejoindre"
+    ],
+    "a": [
+     "manquer"
+    ],
+    "e": [
+     [
+      "Il a atteint son objectif.",
+      "Ha raggiunto il suo obiettivo."
+     ],
+     [
+      "Je te rejoins au café.",
+      "Ti raggiungo al bar."
+     ]
+    ]
+   },
+   "es": {
+    "w": "alcanzar",
+    "s": [
+     "lograr",
+     "conseguir"
+    ],
+    "a": [
+     "fallar"
+    ],
+    "e": [
+     [
+      "Alcanzamos la cima al amanecer.",
+      "Abbiamo raggiunto la cima all'alba."
+     ],
+     [
+      "Logró su sueño.",
+      "Ha realizzato il suo sogno."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-migliorare",
+   "src": "base",
+   "it": "migliorare",
+   "topic": "verbi",
+   "en": {
+    "w": "to improve",
+    "s": [
+     "to get better",
+     "to enhance"
+    ],
+    "a": [
+     "to worsen",
+     "to get worse"
+    ],
+    "e": [
+     [
+      "My English has improved a lot.",
+      "Il mio inglese è migliorato molto."
+     ],
+     [
+      "How can I improve my writing?",
+      "Come posso migliorare la mia scrittura?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "améliorer",
+    "s": [
+     "perfectionner"
+    ],
+    "a": [
+     "aggraver",
+     "empirer"
+    ],
+    "e": [
+     [
+      "Je veux améliorer mon accent.",
+      "Voglio migliorare il mio accento."
+     ],
+     [
+      "Son français s'est amélioré.",
+      "Il suo francese è migliorato."
+     ]
+    ]
+   },
+   "es": {
+    "w": "mejorar",
+    "s": [
+     "perfeccionar"
+    ],
+    "a": [
+     "empeorar"
+    ],
+    "e": [
+     [
+      "Quiero mejorar mi español.",
+      "Voglio migliorare il mio spagnolo."
+     ],
+     [
+      "El tiempo ha mejorado.",
+      "Il tempo è migliorato."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-scegliere",
+   "src": "base",
+   "it": "scegliere",
+   "topic": "verbi",
+   "en": {
+    "w": "to choose",
+    "s": [
+     "to pick",
+     "to select"
+    ],
+    "a": [
+     "to reject"
+    ],
+    "e": [
+     [
+      "I chose the language high school.",
+      "Ho scelto il liceo linguistico."
+     ],
+     [
+      "Choose one answer.",
+      "Scegli una risposta."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "choisir",
+    "s": [
+     "sélectionner",
+     "opter pour"
+    ],
+    "a": [
+     "rejeter"
+    ],
+    "e": [
+     [
+      "J'ai choisi d'étudier les langues.",
+      "Ho scelto di studiare le lingue."
+     ],
+     [
+      "Choisis une couleur.",
+      "Scegli un colore."
+     ]
+    ]
+   },
+   "es": {
+    "w": "elegir",
+    "s": [
+     "escoger",
+     "seleccionar"
+    ],
+    "a": [
+     "rechazar"
+    ],
+    "e": [
+     [
+      "Elegí estudiar idiomas.",
+      "Ho scelto di studiare le lingue."
+     ],
+     [
+      "Elige una respuesta.",
+      "Scegli una risposta."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-scelta",
+   "src": "base",
+   "it": "la scelta",
+   "topic": "parole utili",
+   "en": {
+    "w": "the choice",
+    "s": [
+     "the option",
+     "the decision"
+    ],
+    "a": [],
+    "e": [
+     [
+      "It was a difficult choice.",
+      "È stata una scelta difficile."
+     ],
+     [
+      "You have no choice.",
+      "Non hai scelta."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le choix",
+    "s": [
+     "l'option",
+     "la décision"
+    ],
+    "a": [],
+    "e": [
+     [
+      "C'est un choix difficile.",
+      "È una scelta difficile."
+     ],
+     [
+      "Tu n'as pas le choix.",
+      "Non hai scelta."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la elección",
+    "s": [
+     "la opción",
+     "la decisión"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Fue una elección difícil.",
+      "È stata una scelta difficile."
+     ],
+     [
+      "No tienes elección.",
+      "Non hai scelta."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-evitare",
+   "src": "base",
+   "it": "evitare",
+   "topic": "verbi",
+   "en": {
+    "w": "to avoid",
+    "s": [
+     "to prevent",
+     "to dodge"
+    ],
+    "a": [
+     "to face"
+    ],
+    "e": [
+     [
+      "Avoid sugary drinks.",
+      "Evita le bevande zuccherate."
+     ],
+     [
+      "He avoided my question.",
+      "Ha evitato la mia domanda."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "éviter",
+    "s": [
+     "esquiver",
+     "empêcher"
+    ],
+    "a": [
+     "affronter"
+    ],
+    "e": [
+     [
+      "Évite de manger trop de sucre.",
+      "Evita di mangiare troppo zucchero."
+     ],
+     [
+      "Il m'évite depuis lundi.",
+      "Mi evita da lunedì."
+     ]
+    ]
+   },
+   "es": {
+    "w": "evitar",
+    "s": [
+     "esquivar",
+     "prevenir"
+    ],
+    "a": [
+     "afrontar"
+    ],
+    "e": [
+     [
+      "Evita el azúcar.",
+      "Evita lo zucchero."
+     ],
+     [
+      "Quería evitar problemas.",
+      "Volevo evitare problemi."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-risparmiare",
+   "src": "base",
+   "it": "risparmiare",
+   "topic": "verbi",
+   "en": {
+    "w": "to save",
+    "s": [
+     "to put aside"
+    ],
+    "a": [
+     "to spend",
+     "to waste"
+    ],
+    "e": [
+     [
+      "I'm saving money for a trip.",
+      "Sto risparmiando per un viaggio."
+     ],
+     [
+      "Save energy: turn off the lights.",
+      "Risparmia energia: spegni le luci."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "économiser",
+    "s": [
+     "épargner"
+    ],
+    "a": [
+     "dépenser",
+     "gaspiller"
+    ],
+    "e": [
+     [
+      "J'économise pour acheter un vélo.",
+      "Risparmio per comprare una bici."
+     ],
+     [
+      "Il faut économiser l'eau.",
+      "Bisogna risparmiare l'acqua."
+     ]
+    ]
+   },
+   "es": {
+    "w": "ahorrar",
+    "s": [
+     "economizar"
+    ],
+    "a": [
+     "gastar",
+     "derrochar"
+    ],
+    "e": [
+     [
+      "Ahorro para el viaje.",
+      "Risparmio per il viaggio."
+     ],
+     [
+      "Hay que ahorrar energía.",
+      "Bisogna risparmiare energia."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-dimenticare",
+   "src": "base",
+   "it": "dimenticare",
+   "topic": "verbi",
+   "en": {
+    "w": "to forget",
+    "s": [
+     "to overlook"
+    ],
+    "a": [
+     "to remember"
+    ],
+    "e": [
+     [
+      "I forgot my keys at home.",
+      "Ho dimenticato le chiavi a casa."
+     ],
+     [
+      "Don't forget to call me.",
+      "Non dimenticare di chiamarmi."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "oublier",
+    "s": [
+     "négliger"
+    ],
+    "a": [
+     "se souvenir",
+     "se rappeler"
+    ],
+    "e": [
+     [
+      "J'ai oublié mon livre.",
+      "Ho dimenticato il libro."
+     ],
+     [
+      "N'oublie pas ton parapluie.",
+      "Non dimenticare l'ombrello."
+     ]
+    ]
+   },
+   "es": {
+    "w": "olvidar",
+    "s": [
+     "olvidarse de"
+    ],
+    "a": [
+     "recordar",
+     "acordarse"
+    ],
+    "e": [
+     [
+      "Olvidé las llaves.",
+      "Ho dimenticato le chiavi."
+     ],
+     [
+      "No te olvides de llamarme.",
+      "Non dimenticarti di chiamarmi."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-ricordare",
+   "src": "base",
+   "it": "ricordare",
+   "topic": "verbi",
+   "en": {
+    "w": "to remember",
+    "s": [
+     "to recall",
+     "to recollect"
+    ],
+    "a": [
+     "to forget"
+    ],
+    "e": [
+     [
+      "I remember my first day at school.",
+      "Ricordo il mio primo giorno di scuola."
+     ],
+     [
+      "Remember to bring your passport.",
+      "Ricordati di portare il passaporto."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "se souvenir",
+    "s": [
+     "se rappeler"
+    ],
+    "a": [
+     "oublier"
+    ],
+    "e": [
+     [
+      "Je me souviens de cette chanson.",
+      "Mi ricordo di questa canzone."
+     ],
+     [
+      "Rappelle-toi notre voyage.",
+      "Ricordati del nostro viaggio."
+     ]
+    ]
+   },
+   "es": {
+    "w": "recordar",
+    "s": [
+     "acordarse"
+    ],
+    "a": [
+     "olvidar"
+    ],
+    "e": [
+     [
+      "Recuerdo aquel verano.",
+      "Ricordo quell'estate."
+     ],
+     [
+      "Acuérdate de comprar pan.",
+      "Ricordati di comprare il pane."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-riuscire",
+   "src": "base",
+   "it": "riuscire",
+   "topic": "verbi",
+   "en": {
+    "w": "to manage",
+    "s": [
+     "to succeed",
+     "to be able to"
+    ],
+    "a": [
+     "to fail"
+    ],
+    "e": [
+     [
+      "I managed to finish on time.",
+      "Sono riuscito a finire in tempo."
+     ],
+     [
+      "She succeeded in convincing him.",
+      "È riuscita a convincerlo."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "réussir",
+    "s": [
+     "arriver à",
+     "parvenir à"
+    ],
+    "a": [
+     "échouer"
+    ],
+    "e": [
+     [
+      "J'ai réussi à le convaincre.",
+      "Sono riuscito a convincerlo."
+     ],
+     [
+      "Tu vas réussir !",
+      "Ce la farai!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "lograr",
+    "s": [
+     "conseguir"
+    ],
+    "a": [
+     "fracasar"
+    ],
+    "e": [
+     [
+      "Logré terminar el trabajo.",
+      "Sono riuscito a finire il lavoro."
+     ],
+     [
+      "¿Conseguiste las entradas?",
+      "Sei riuscito a prendere i biglietti?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-aumentare",
+   "src": "base",
+   "it": "aumentare",
+   "topic": "verbi",
+   "en": {
+    "w": "to increase",
+    "s": [
+     "to rise",
+     "to grow"
+    ],
+    "a": [
+     "to decrease",
+     "to fall"
+    ],
+    "e": [
+     [
+      "Prices increased last year.",
+      "I prezzi sono aumentati l'anno scorso."
+     ],
+     [
+      "The number of students has risen.",
+      "Il numero di studenti è aumentato."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "augmenter",
+    "s": [
+     "croître",
+     "monter"
+    ],
+    "a": [
+     "diminuer",
+     "baisser"
+    ],
+    "e": [
+     [
+      "Les prix ont augmenté.",
+      "I prezzi sono aumentati."
+     ],
+     [
+      "La température augmente.",
+      "La temperatura aumenta."
+     ]
+    ]
+   },
+   "es": {
+    "w": "aumentar",
+    "s": [
+     "crecer",
+     "subir"
+    ],
+    "a": [
+     "disminuir",
+     "bajar"
+    ],
+    "e": [
+     [
+      "Los precios han aumentado.",
+      "I prezzi sono aumentati."
+     ],
+     [
+      "Aumenta el volumen, por favor.",
+      "Alza il volume, per favore."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-diminuire",
+   "src": "base",
+   "it": "diminuire",
+   "topic": "verbi",
+   "en": {
+    "w": "to decrease",
+    "s": [
+     "to reduce",
+     "to fall"
+    ],
+    "a": [
+     "to increase",
+     "to rise"
+    ],
+    "e": [
+     [
+      "Unemployment has decreased.",
+      "La disoccupazione è diminuita."
+     ],
+     [
+      "We must reduce waste.",
+      "Dobbiamo ridurre i rifiuti."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "diminuer",
+    "s": [
+     "baisser",
+     "réduire"
+    ],
+    "a": [
+     "augmenter"
+    ],
+    "e": [
+     [
+      "Le chômage diminue.",
+      "La disoccupazione diminuisce."
+     ],
+     [
+      "Il faut diminuer le bruit.",
+      "Bisogna diminuire il rumore."
+     ]
+    ]
+   },
+   "es": {
+    "w": "disminuir",
+    "s": [
+     "reducir",
+     "bajar"
+    ],
+    "a": [
+     "aumentar"
+    ],
+    "e": [
+     [
+      "El paro ha disminuido.",
+      "La disoccupazione è diminuita."
+     ],
+     [
+      "Disminuye la velocidad.",
+      "Diminuisci la velocità."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-credere",
+   "src": "base",
+   "it": "credere",
+   "topic": "verbi",
+   "en": {
+    "w": "to believe",
+    "s": [
+     "to think",
+     "to trust"
+    ],
+    "a": [
+     "to doubt"
+    ],
+    "e": [
+     [
+      "I believe you.",
+      "Ti credo."
+     ],
+     [
+      "Do you believe in luck?",
+      "Credi nella fortuna?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "croire",
+    "s": [
+     "penser",
+     "estimer"
+    ],
+    "a": [
+     "douter"
+    ],
+    "e": [
+     [
+      "Je te crois.",
+      "Ti credo."
+     ],
+     [
+      "Je crois qu'il va pleuvoir.",
+      "Credo che pioverà."
+     ]
+    ]
+   },
+   "es": {
+    "w": "creer",
+    "s": [
+     "pensar",
+     "opinar"
+    ],
+    "a": [
+     "dudar"
+    ],
+    "e": [
+     [
+      "Te creo.",
+      "Ti credo."
+     ],
+     [
+      "Creo que tienes razón.",
+      "Credo che tu abbia ragione."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-cercare",
+   "src": "base",
+   "it": "cercare",
+   "topic": "verbi",
+   "en": {
+    "w": "to look for",
+    "s": [
+     "to search for",
+     "to seek"
+    ],
+    "a": [
+     "to find"
+    ],
+    "e": [
+     [
+      "I'm looking for my glasses.",
+      "Sto cercando gli occhiali."
+     ],
+     [
+      "They are searching for a flat.",
+      "Stanno cercando un appartamento."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "chercher",
+    "s": [
+     "rechercher"
+    ],
+    "a": [
+     "trouver"
+    ],
+    "e": [
+     [
+      "Je cherche mes lunettes.",
+      "Cerco i miei occhiali."
+     ],
+     [
+      "Il cherche un stage.",
+      "Cerca uno stage."
+     ]
+    ]
+   },
+   "es": {
+    "w": "buscar",
+    "s": [
+     "rebuscar"
+    ],
+    "a": [
+     "encontrar",
+     "hallar"
+    ],
+    "e": [
+     [
+      "Busco mis gafas.",
+      "Cerco i miei occhiali."
+     ],
+     [
+      "Estamos buscando piso.",
+      "Stiamo cercando casa."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-spiegare",
+   "src": "base",
+   "it": "spiegare",
+   "topic": "verbi",
+   "en": {
+    "w": "to explain",
+    "s": [
+     "to clarify",
+     "to make clear"
+    ],
+    "a": [
+     "to confuse"
+    ],
+    "e": [
+     [
+      "Can you explain the rule again?",
+      "Puoi spiegare di nuovo la regola?"
+     ],
+     [
+      "He explained why he was late.",
+      "Ha spiegato perché era in ritardo."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "expliquer",
+    "s": [
+     "éclaircir",
+     "clarifier"
+    ],
+    "a": [
+     "embrouiller"
+    ],
+    "e": [
+     [
+      "Le prof explique la leçon.",
+      "Il prof spiega la lezione."
+     ],
+     [
+      "Explique-moi ce mot.",
+      "Spiegami questa parola."
+     ]
+    ]
+   },
+   "es": {
+    "w": "explicar",
+    "s": [
+     "aclarar"
+    ],
+    "a": [
+     "confundir"
+    ],
+    "e": [
+     [
+      "¿Me explicas el ejercicio?",
+      "Mi spieghi l'esercizio?"
+     ],
+     [
+      "Explicó el problema muy bien.",
+      "Ha spiegato il problema molto bene."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-vincere",
+   "src": "base",
+   "it": "vincere",
+   "topic": "verbi",
+   "en": {
+    "w": "to win",
+    "s": [
+     "to beat",
+     "to triumph"
+    ],
+    "a": [
+     "to lose"
+    ],
+    "e": [
+     [
+      "Our team won the match.",
+      "La nostra squadra ha vinto la partita."
+     ],
+     [
+      "She won first prize.",
+      "Ha vinto il primo premio."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "gagner",
+    "s": [
+     "battre",
+     "l'emporter"
+    ],
+    "a": [
+     "perdre"
+    ],
+    "e": [
+     [
+      "On a gagné le match !",
+      "Abbiamo vinto la partita!"
+     ],
+     [
+      "Il a gagné un prix.",
+      "Ha vinto un premio."
+     ]
+    ]
+   },
+   "es": {
+    "w": "ganar",
+    "s": [
+     "vencer",
+     "triunfar"
+    ],
+    "a": [
+     "perder"
+    ],
+    "e": [
+     [
+      "Ganamos el partido.",
+      "Abbiamo vinto la partita."
+     ],
+     [
+      "Ganó el primer premio.",
+      "Ha vinto il primo premio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-perdere",
+   "src": "base",
+   "it": "perdere",
+   "topic": "verbi",
+   "en": {
+    "w": "to lose",
+    "s": [
+     "to mislay"
+    ],
+    "a": [
+     "to win",
+     "to find"
+    ],
+    "e": [
+     [
+      "I lost my phone on the bus.",
+      "Ho perso il telefono sull'autobus."
+     ],
+     [
+      "We lost the final.",
+      "Abbiamo perso la finale."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "perdre",
+    "s": [
+     "égarer"
+    ],
+    "a": [
+     "gagner",
+     "trouver"
+    ],
+    "e": [
+     [
+      "J'ai perdu mon portable.",
+      "Ho perso il cellulare."
+     ],
+     [
+      "Ne perds pas de temps.",
+      "Non perdere tempo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "perder",
+    "s": [
+     "extraviar"
+    ],
+    "a": [
+     "ganar",
+     "encontrar"
+    ],
+    "e": [
+     [
+      "Perdí el autobús.",
+      "Ho perso l'autobus."
+     ],
+     [
+      "No pierdas la esperanza.",
+      "Non perdere la speranza."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-facile",
+   "src": "base",
+   "it": "facile",
+   "topic": "aggettivi",
+   "en": {
+    "w": "easy",
+    "s": [
+     "simple",
+     "effortless"
+    ],
+    "a": [
+     "difficult",
+     "hard"
+    ],
+    "e": [
+     [
+      "The test was easy.",
+      "La verifica era facile."
+     ],
+     [
+      "It's not easy to learn Chinese.",
+      "Non è facile imparare il cinese."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "facile",
+    "s": [
+     "simple",
+     "aisé"
+    ],
+    "a": [
+     "difficile",
+     "dur"
+    ],
+    "e": [
+     [
+      "L'exercice est facile.",
+      "L'esercizio è facile."
+     ],
+     [
+      "Ce n'est pas facile de partir.",
+      "Non è facile partire."
+     ]
+    ]
+   },
+   "es": {
+    "w": "fácil",
+    "s": [
+     "sencillo",
+     "simple"
+    ],
+    "a": [
+     "difícil"
+    ],
+    "e": [
+     [
+      "El examen fue fácil.",
+      "L'esame è stato facile."
+     ],
+     [
+      "No es fácil decir adiós.",
+      "Non è facile dire addio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-difficile",
+   "src": "base",
+   "it": "difficile",
+   "topic": "aggettivi",
+   "en": {
+    "w": "difficult",
+    "s": [
+     "hard",
+     "tough"
+    ],
+    "a": [
+     "easy",
+     "simple"
+    ],
+    "e": [
+     [
+      "French grammar is difficult.",
+      "La grammatica francese è difficile."
+     ],
+     [
+      "It was a tough decision.",
+      "È stata una decisione difficile."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "difficile",
+    "s": [
+     "dur",
+     "compliqué"
+    ],
+    "a": [
+     "facile",
+     "simple"
+    ],
+    "e": [
+     [
+      "C'est une question difficile.",
+      "È una domanda difficile."
+     ],
+     [
+      "La vie n'est pas toujours facile.",
+      "La vita non è sempre facile."
+     ]
+    ]
+   },
+   "es": {
+    "w": "difícil",
+    "s": [
+     "duro",
+     "complicado"
+    ],
+    "a": [
+     "fácil",
+     "sencillo"
+    ],
+    "e": [
+     [
+      "Es una pregunta difícil.",
+      "È una domanda difficile."
+     ],
+     [
+      "Fue un año difícil.",
+      "È stato un anno difficile."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-utile",
+   "src": "base",
+   "it": "utile",
+   "topic": "aggettivi",
+   "en": {
+    "w": "useful",
+    "s": [
+     "helpful",
+     "handy"
+    ],
+    "a": [
+     "useless"
+    ],
+    "e": [
+     [
+      "This dictionary is very useful.",
+      "Questo dizionario è molto utile."
+     ],
+     [
+      "Thanks for the useful advice.",
+      "Grazie per l'utile consiglio."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "utile",
+    "s": [
+     "pratique",
+     "précieux"
+    ],
+    "a": [
+     "inutile"
+    ],
+    "e": [
+     [
+      "Cette application est très utile.",
+      "Questa applicazione è molto utile."
+     ],
+     [
+      "Rends-toi utile !",
+      "Renditi utile!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "útil",
+    "s": [
+     "práctico",
+     "provechoso"
+    ],
+    "a": [
+     "inútil"
+    ],
+    "e": [
+     [
+      "Este libro es muy útil.",
+      "Questo libro è molto utile."
+     ],
+     [
+      "Me dio un consejo útil.",
+      "Mi ha dato un consiglio utile."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-pericoloso",
+   "src": "base",
+   "it": "pericoloso",
+   "topic": "aggettivi",
+   "en": {
+    "w": "dangerous",
+    "s": [
+     "risky",
+     "unsafe"
+    ],
+    "a": [
+     "safe"
+    ],
+    "e": [
+     [
+      "Swimming here is dangerous.",
+      "Nuotare qui è pericoloso."
+     ],
+     [
+      "It's a dangerous road.",
+      "È una strada pericolosa."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "dangereux",
+    "s": [
+     "risqué",
+     "périlleux"
+    ],
+    "a": [
+     "sûr"
+    ],
+    "e": [
+     [
+      "C'est dangereux de rouler vite.",
+      "È pericoloso andare veloce."
+     ],
+     [
+      "Ce quartier n'est pas dangereux.",
+      "Questo quartiere non è pericoloso."
+     ]
+    ]
+   },
+   "es": {
+    "w": "peligroso",
+    "s": [
+     "arriesgado"
+    ],
+    "a": [
+     "seguro"
+    ],
+    "e": [
+     [
+      "Es peligroso nadar aquí.",
+      "È pericoloso nuotare qui."
+     ],
+     [
+      "Es un deporte peligroso.",
+      "È uno sport pericoloso."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-stanco",
+   "src": "base",
+   "it": "stanco",
+   "topic": "aggettivi",
+   "en": {
+    "w": "tired",
+    "s": [
+     "exhausted",
+     "worn out"
+    ],
+    "a": [
+     "rested",
+     "energetic"
+    ],
+    "e": [
+     [
+      "I'm tired after the trip.",
+      "Sono stanco dopo il viaggio."
+     ],
+     [
+      "She was too tired to go out.",
+      "Era troppo stanca per uscire."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "fatigué",
+    "s": [
+     "épuisé",
+     "crevé"
+    ],
+    "a": [
+     "reposé",
+     "en forme"
+    ],
+    "e": [
+     [
+      "Je suis fatigué ce soir.",
+      "Sono stanco stasera."
+     ],
+     [
+      "Elle a l'air fatiguée.",
+      "Sembra stanca."
+     ]
+    ]
+   },
+   "es": {
+    "w": "cansado",
+    "s": [
+     "agotado",
+     "rendido"
+    ],
+    "a": [
+     "descansado"
+    ],
+    "e": [
+     [
+      "Estoy muy cansado.",
+      "Sono molto stanco."
+     ],
+     [
+      "Llegó cansada del trabajo.",
+      "È arrivata stanca dal lavoro."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-gentile",
+   "src": "base",
+   "it": "gentile",
+   "topic": "aggettivi",
+   "en": {
+    "w": "kind",
+    "s": [
+     "nice",
+     "friendly"
+    ],
+    "a": [
+     "rude",
+     "unkind"
+    ],
+    "e": [
+     [
+      "It's very kind of you.",
+      "È molto gentile da parte tua."
+     ],
+     [
+      "Our neighbours are kind.",
+      "I nostri vicini sono gentili."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "gentil",
+    "s": [
+     "aimable",
+     "sympathique"
+    ],
+    "a": [
+     "méchant",
+     "impoli"
+    ],
+    "e": [
+     [
+      "Tu es très gentil.",
+      "Sei molto gentile."
+     ],
+     [
+      "C'est gentil de ta part.",
+      "È gentile da parte tua."
+     ]
+    ]
+   },
+   "es": {
+    "w": "amable",
+    "s": [
+     "simpático",
+     "atento"
+    ],
+    "a": [
+     "maleducado",
+     "antipático"
+    ],
+    "e": [
+     [
+      "Eres muy amable.",
+      "Sei molto gentile."
+     ],
+     [
+      "Fue muy amable conmigo.",
+      "È stato molto gentile con me."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-pigro",
+   "src": "base",
+   "it": "pigro",
+   "topic": "aggettivi",
+   "en": {
+    "w": "lazy",
+    "s": [
+     "idle"
+    ],
+    "a": [
+     "hard-working",
+     "active"
+    ],
+    "e": [
+     [
+      "Don't be lazy, help me!",
+      "Non essere pigro, aiutami!"
+     ],
+     [
+      "I feel lazy on Sundays.",
+      "La domenica mi sento pigro."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "paresseux",
+    "s": [
+     "fainéant"
+    ],
+    "a": [
+     "travailleur",
+     "actif"
+    ],
+    "e": [
+     [
+      "Il est trop paresseux.",
+      "È troppo pigro."
+     ],
+     [
+      "Ne sois pas paresseuse !",
+      "Non essere pigra!"
+     ]
+    ]
+   },
+   "es": {
+    "w": "perezoso",
+    "s": [
+     "vago"
+    ],
+    "a": [
+     "trabajador",
+     "activo"
+    ],
+    "e": [
+     [
+      "Mi gato es muy perezoso.",
+      "Il mio gatto è molto pigro."
+     ],
+     [
+      "No seas perezoso.",
+      "Non essere pigro."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-forte",
+   "src": "base",
+   "it": "forte",
+   "topic": "aggettivi",
+   "en": {
+    "w": "strong",
+    "s": [
+     "powerful",
+     "tough"
+    ],
+    "a": [
+     "weak"
+    ],
+    "e": [
+     [
+      "She is a strong person.",
+      "È una persona forte."
+     ],
+     [
+      "The coffee is too strong.",
+      "Il caffè è troppo forte."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "fort",
+    "s": [
+     "puissant",
+     "solide"
+    ],
+    "a": [
+     "faible"
+    ],
+    "e": [
+     [
+      "Il est fort en maths.",
+      "È forte in matematica."
+     ],
+     [
+      "Le vent est très fort.",
+      "Il vento è molto forte."
+     ]
+    ]
+   },
+   "es": {
+    "w": "fuerte",
+    "s": [
+     "potente",
+     "resistente"
+    ],
+    "a": [
+     "débil"
+    ],
+    "e": [
+     [
+      "Es una chica muy fuerte.",
+      "È una ragazza molto forte."
+     ],
+     [
+      "Hace un viento fuerte.",
+      "C'è un vento forte."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-lento",
+   "src": "base",
+   "it": "lento",
+   "topic": "aggettivi",
+   "en": {
+    "w": "slow",
+    "s": [
+     "unhurried"
+    ],
+    "a": [
+     "fast",
+     "quick"
+    ],
+    "e": [
+     [
+      "The internet is slow today.",
+      "Oggi internet è lento."
+     ],
+     [
+      "He's a slow reader.",
+      "Legge lentamente."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "lent",
+    "s": [
+     "tranquille"
+    ],
+    "a": [
+     "rapide"
+    ],
+    "e": [
+     [
+      "Ce train est très lent.",
+      "Questo treno è molto lento."
+     ],
+     [
+      "Parle plus lentement, s'il te plaît.",
+      "Parla più lentamente, per favore."
+     ]
+    ]
+   },
+   "es": {
+    "w": "lento",
+    "s": [
+     "pausado"
+    ],
+    "a": [
+     "rápido"
+    ],
+    "e": [
+     [
+      "El tráfico es lento.",
+      "Il traffico è lento."
+     ],
+     [
+      "Habla más despacio.",
+      "Parla più lentamente."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-vero",
+   "src": "base",
+   "it": "vero",
+   "topic": "aggettivi",
+   "en": {
+    "w": "true",
+    "s": [
+     "real",
+     "genuine"
+    ],
+    "a": [
+     "false",
+     "fake"
+    ],
+    "e": [
+     [
+      "Is it true?",
+      "È vero?"
+     ],
+     [
+      "It's a true story.",
+      "È una storia vera."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "vrai",
+    "s": [
+     "réel",
+     "authentique"
+    ],
+    "a": [
+     "faux"
+    ],
+    "e": [
+     [
+      "C'est vrai ?",
+      "Davvero?"
+     ],
+     [
+      "C'est une histoire vraie.",
+      "È una storia vera."
+     ]
+    ]
+   },
+   "es": {
+    "w": "verdadero",
+    "s": [
+     "real",
+     "auténtico"
+    ],
+    "a": [
+     "falso"
+    ],
+    "e": [
+     [
+      "Es una historia verdadera.",
+      "È una storia vera."
+     ],
+     [
+      "¿Es verdad?",
+      "È vero?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-importante",
+   "src": "base",
+   "it": "importante",
+   "topic": "aggettivi",
+   "en": {
+    "w": "important",
+    "s": [
+     "essential",
+     "significant"
+    ],
+    "a": [
+     "unimportant",
+     "trivial"
+    ],
+    "e": [
+     [
+      "It's important to sleep well.",
+      "È importante dormire bene."
+     ],
+     [
+      "This is an important day.",
+      "Questo è un giorno importante."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "important",
+    "s": [
+     "essentiel",
+     "capital"
+    ],
+    "a": [
+     "insignifiant",
+     "secondaire"
+    ],
+    "e": [
+     [
+      "C'est important pour moi.",
+      "È importante per me."
+     ],
+     [
+      "Il a un rôle important.",
+      "Ha un ruolo importante."
+     ]
+    ]
+   },
+   "es": {
+    "w": "importante",
+    "s": [
+     "esencial",
+     "fundamental"
+    ],
+    "a": [
+     "insignificante",
+     "secundario"
+    ],
+    "e": [
+     [
+      "Es importante estudiar.",
+      "È importante studiare."
+     ],
+     [
+      "Tengo una reunión importante.",
+      "Ho una riunione importante."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-sicuro",
+   "src": "base",
+   "it": "sicuro",
+   "topic": "aggettivi",
+   "en": {
+    "w": "safe",
+    "s": [
+     "secure",
+     "protected"
+    ],
+    "a": [
+     "dangerous",
+     "unsafe"
+    ],
+    "e": [
+     [
+      "This neighbourhood is safe.",
+      "Questo quartiere è sicuro."
+     ],
+     [
+      "Keep your passport in a safe place.",
+      "Tieni il passaporto in un posto sicuro."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "sûr",
+    "s": [
+     "sécurisé",
+     "protégé"
+    ],
+    "a": [
+     "dangereux"
+    ],
+    "e": [
+     [
+      "Ce quartier est sûr.",
+      "Questo quartiere è sicuro."
+     ],
+     [
+      "Tu es sûr ?",
+      "Sei sicuro?"
+     ]
+    ]
+   },
+   "es": {
+    "w": "seguro",
+    "s": [
+     "protegido"
+    ],
+    "a": [
+     "peligroso",
+     "inseguro"
+    ],
+    "e": [
+     [
+      "Este barrio es seguro.",
+      "Questo quartiere è sicuro."
+     ],
+     [
+      "¿Estás seguro?",
+      "Sei sicuro?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-tempo-libero",
+   "src": "base",
+   "it": "il tempo libero",
+   "topic": "tempo libero",
+   "en": {
+    "w": "free time",
+    "s": [
+     "spare time",
+     "leisure"
+    ],
+    "a": [
+     "work"
+    ],
+    "e": [
+     [
+      "What do you do in your free time?",
+      "Cosa fai nel tempo libero?"
+     ],
+     [
+      "I play guitar in my spare time.",
+      "Suono la chitarra nel tempo libero."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le temps libre",
+    "s": [
+     "les loisirs"
+    ],
+    "a": [
+     "le travail"
+    ],
+    "e": [
+     [
+      "Que fais-tu pendant ton temps libre ?",
+      "Cosa fai nel tempo libero?"
+     ],
+     [
+      "Je lis beaucoup pendant mes loisirs.",
+      "Leggo molto nel tempo libero."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el tiempo libre",
+    "s": [
+     "el ocio"
+    ],
+    "a": [
+     "el trabajo"
+    ],
+    "e": [
+     [
+      "¿Qué haces en tu tiempo libre?",
+      "Cosa fai nel tempo libero?"
+     ],
+     [
+      "En mi tiempo libre toco la guitarra.",
+      "Nel tempo libero suono la chitarra."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-romanzo",
+   "src": "base",
+   "it": "il romanzo",
+   "topic": "tempo libero",
+   "en": {
+    "w": "the novel",
+    "s": [
+     "the book",
+     "the story"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I'm reading a novel by Jane Austen.",
+      "Sto leggendo un romanzo di Jane Austen."
+     ],
+     [
+      "The novel was made into a film.",
+      "Dal romanzo è stato tratto un film."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le roman",
+    "s": [
+     "le livre",
+     "le récit"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Ce roman de Camus est célèbre.",
+      "Questo romanzo di Camus è famoso."
+     ],
+     [
+      "J'ai fini le roman hier soir.",
+      "Ho finito il romanzo ieri sera."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la novela",
+    "s": [
+     "el libro",
+     "el relato"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Leo una novela de García Márquez.",
+      "Leggo un romanzo di García Márquez."
+     ],
+     [
+      "La novela tiene trescientas páginas.",
+      "Il romanzo ha trecento pagine."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-canzone",
+   "src": "base",
+   "it": "la canzone",
+   "topic": "tempo libero",
+   "en": {
+    "w": "the song",
+    "s": [
+     "the tune",
+     "the track"
+    ],
+    "a": [],
+    "e": [
+     [
+      "This song is always on the radio.",
+      "Questa canzone passa sempre alla radio."
+     ],
+     [
+      "She wrote a song for her mum.",
+      "Ha scritto una canzone per sua mamma."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la chanson",
+    "s": [
+     "le morceau",
+     "l'air"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'adore cette chanson.",
+      "Adoro questa canzone."
+     ],
+     [
+      "On a chanté une chanson française.",
+      "Abbiamo cantato una canzone francese."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la canción",
+    "s": [
+     "el tema",
+     "la melodía"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Me encanta esta canción.",
+      "Adoro questa canzone."
+     ],
+     [
+      "Es la canción del verano.",
+      "È il tormentone dell'estate."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-mostra",
+   "src": "base",
+   "it": "la mostra",
+   "topic": "tempo libero",
+   "en": {
+    "w": "the exhibition",
+    "s": [
+     "the show",
+     "the display"
+    ],
+    "a": [],
+    "e": [
+     [
+      "We visited an art exhibition.",
+      "Abbiamo visitato una mostra d'arte."
+     ],
+     [
+      "The exhibition opens on Friday.",
+      "La mostra apre venerdì."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'exposition",
+    "s": [
+     "le salon"
+    ],
+    "a": [],
+    "e": [
+     [
+      "On a vu une exposition sur Monet.",
+      "Abbiamo visto una mostra su Monet."
+     ],
+     [
+      "L'exposition est gratuite.",
+      "La mostra è gratuita."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la exposición",
+    "s": [
+     "la muestra"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Fuimos a una exposición de Picasso.",
+      "Siamo andati a una mostra di Picasso."
+     ],
+     [
+      "La exposición cierra en mayo.",
+      "La mostra chiude a maggio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-allenamento",
+   "src": "base",
+   "it": "l'allenamento",
+   "topic": "tempo libero",
+   "en": {
+    "w": "the training",
+    "s": [
+     "the practice",
+     "the workout"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Football training is on Tuesdays.",
+      "L'allenamento di calcio è il martedì."
+     ],
+     [
+      "I missed training yesterday.",
+      "Ieri ho saltato l'allenamento."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'entraînement",
+    "s": [
+     "l'exercice"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'ai entraînement de basket ce soir.",
+      "Stasera ho allenamento di basket."
+     ],
+     [
+      "L'entraînement était dur.",
+      "L'allenamento è stato duro."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el entrenamiento",
+    "s": [
+     "la práctica"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Tengo entrenamiento a las seis.",
+      "Ho allenamento alle sei."
+     ],
+     [
+      "El entrenamiento fue agotador.",
+      "L'allenamento è stato sfiancante."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-divertente",
+   "src": "base",
+   "it": "divertente",
+   "topic": "tempo libero",
+   "en": {
+    "w": "funny",
+    "s": [
+     "fun",
+     "amusing"
+    ],
+    "a": [
+     "boring",
+     "serious"
+    ],
+    "e": [
+     [
+      "The film was really funny.",
+      "Il film era davvero divertente."
+     ],
+     [
+      "The party was fun.",
+      "La festa è stata divertente."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "drôle",
+    "s": [
+     "amusant",
+     "marrant"
+    ],
+    "a": [
+     "ennuyeux",
+     "sérieux"
+    ],
+    "e": [
+     [
+      "Ton frère est très drôle.",
+      "Tuo fratello è molto divertente."
+     ],
+     [
+      "C'était une soirée amusante.",
+      "È stata una serata divertente."
+     ]
+    ]
+   },
+   "es": {
+    "w": "divertido",
+    "s": [
+     "gracioso",
+     "entretenido"
+    ],
+    "a": [
+     "aburrido",
+     "serio"
+    ],
+    "e": [
+     [
+      "La película es muy divertida.",
+      "Il film è molto divertente."
+     ],
+     [
+      "Mi abuelo es muy gracioso.",
+      "Mio nonno è molto divertente."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-noioso",
+   "src": "base",
+   "it": "noioso",
+   "topic": "tempo libero",
+   "en": {
+    "w": "boring",
+    "s": [
+     "dull",
+     "tedious"
+    ],
+    "a": [
+     "interesting",
+     "exciting"
+    ],
+    "e": [
+     [
+      "The lesson was boring.",
+      "La lezione era noiosa."
+     ],
+     [
+      "What a boring weekend!",
+      "Che weekend noioso!"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "ennuyeux",
+    "s": [
+     "monotone",
+     "lassant"
+    ],
+    "a": [
+     "intéressant",
+     "passionnant"
+    ],
+    "e": [
+     [
+      "Ce film est ennuyeux.",
+      "Questo film è noioso."
+     ],
+     [
+      "Le cours était ennuyeux.",
+      "La lezione era noiosa."
+     ]
+    ]
+   },
+   "es": {
+    "w": "aburrido",
+    "s": [
+     "pesado",
+     "monótono"
+    ],
+    "a": [
+     "interesante",
+     "emocionante"
+    ],
+    "e": [
+     [
+      "La clase fue aburrida.",
+      "La lezione è stata noiosa."
+     ],
+     [
+      "Estoy aburrido.",
+      "Mi annoio."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-le-faccende-di-casa",
+   "src": "base",
+   "it": "le faccende di casa",
+   "topic": "vita quotidiana",
+   "en": {
+    "w": "the housework",
+    "s": [
+     "the chores"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I help with the housework at weekends.",
+      "Aiuto nelle faccende di casa nel fine settimana."
+     ],
+     [
+      "We share the chores.",
+      "Ci dividiamo le faccende."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les tâches ménagères",
+    "s": [
+     "le ménage"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Je fais le ménage le samedi.",
+      "Faccio le pulizie il sabato."
+     ],
+     [
+      "On partage les tâches ménagères.",
+      "Ci dividiamo le faccende di casa."
+     ]
+    ]
+   },
+   "es": {
+    "w": "las tareas domésticas",
+    "s": [
+     "la limpieza"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Ayudo con las tareas domésticas.",
+      "Aiuto nelle faccende di casa."
+     ],
+     [
+      "Odio hacer la limpieza.",
+      "Odio fare le pulizie."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-affittare",
+   "src": "base",
+   "it": "affittare",
+   "topic": "vita quotidiana",
+   "en": {
+    "w": "to rent",
+    "s": [
+     "to let",
+     "to hire"
+    ],
+    "a": [
+     "to buy"
+    ],
+    "e": [
+     [
+      "They rent a flat in the centre.",
+      "Affittano un appartamento in centro."
+     ],
+     [
+      "We rented bikes for the day.",
+      "Abbiamo noleggiato delle bici per la giornata."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "louer",
+    "s": [
+     "prendre en location"
+    ],
+    "a": [
+     "acheter"
+    ],
+    "e": [
+     [
+      "Ils louent un appartement à Paris.",
+      "Affittano un appartamento a Parigi."
+     ],
+     [
+      "On a loué une voiture.",
+      "Abbiamo noleggiato un'auto."
+     ]
+    ]
+   },
+   "es": {
+    "w": "alquilar",
+    "s": [
+     "arrendar"
+    ],
+    "a": [
+     "comprar"
+    ],
+    "e": [
+     [
+      "Alquilamos un piso en Madrid.",
+      "Affittiamo un appartamento a Madrid."
+     ],
+     [
+      "Alquilamos bicis en la playa.",
+      "Abbiamo noleggiato bici al mare."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-quartiere",
+   "src": "base",
+   "it": "il quartiere",
+   "topic": "vita quotidiana",
+   "en": {
+    "w": "the neighbourhood",
+    "s": [
+     "the district",
+     "the area"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I live in a quiet neighbourhood.",
+      "Vivo in un quartiere tranquillo."
+     ],
+     [
+      "It's the oldest district of the city.",
+      "È il quartiere più antico della città."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le quartier",
+    "s": [
+     "l'arrondissement",
+     "le secteur"
+    ],
+    "a": [],
+    "e": [
+     [
+      "J'habite dans un quartier calme.",
+      "Abito in un quartiere tranquillo."
+     ],
+     [
+      "Le Marais est un quartier célèbre.",
+      "Il Marais è un quartiere famoso."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el barrio",
+    "s": [
+     "el distrito",
+     "la zona"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Vivo en un barrio tranquilo.",
+      "Vivo in un quartiere tranquillo."
+     ],
+     [
+      "El barrio gótico es precioso.",
+      "Il quartiere gotico è bellissimo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-la-spesa",
+   "src": "base",
+   "it": "la spesa",
+   "topic": "vita quotidiana",
+   "en": {
+    "w": "the shopping",
+    "s": [
+     "the groceries"
+    ],
+    "a": [],
+    "e": [
+     [
+      "I do the shopping on Saturdays.",
+      "Faccio la spesa il sabato."
+     ],
+     [
+      "Can you help me carry the groceries?",
+      "Mi aiuti a portare la spesa?"
+     ]
+    ]
+   },
+   "fr": {
+    "w": "les courses",
+    "s": [
+     "les provisions"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Je fais les courses au marché.",
+      "Faccio la spesa al mercato."
+     ],
+     [
+      "Il a oublié la liste de courses.",
+      "Ha dimenticato la lista della spesa."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la compra",
+    "s": [
+     "las compras"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Hago la compra en el mercado.",
+      "Faccio la spesa al mercato."
+     ],
+     [
+      "Ayúdame con la compra.",
+      "Aiutami con la spesa."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-cibo",
+   "src": "base",
+   "it": "il cibo",
+   "topic": "vita quotidiana",
+   "en": {
+    "w": "food",
+    "s": [
+     "meals",
+     "nourishment"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Italian food is famous everywhere.",
+      "Il cibo italiano è famoso ovunque."
+     ],
+     [
+      "Don't waste food.",
+      "Non sprecare il cibo."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "la nourriture",
+    "s": [
+     "les aliments",
+     "la cuisine"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La nourriture est délicieuse ici.",
+      "Qui il cibo è delizioso."
+     ],
+     [
+      "On ne gaspille pas la nourriture.",
+      "Non si spreca il cibo."
+     ]
+    ]
+   },
+   "es": {
+    "w": "la comida",
+    "s": [
+     "los alimentos",
+     "la cocina"
+    ],
+    "a": [],
+    "e": [
+     [
+      "La comida española me encanta.",
+      "Adoro il cibo spagnolo."
+     ],
+     [
+      "No tires la comida.",
+      "Non buttare il cibo."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-cambiamento",
+   "src": "base",
+   "it": "il cambiamento",
+   "topic": "società",
+   "en": {
+    "w": "the change",
+    "s": [
+     "the shift",
+     "the transformation"
+    ],
+    "a": [
+     "stability"
+    ],
+    "e": [
+     [
+      "Climate change affects us all.",
+      "Il cambiamento climatico riguarda tutti."
+     ],
+     [
+      "I need a change.",
+      "Ho bisogno di un cambiamento."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le changement",
+    "s": [
+     "la transformation",
+     "l'évolution"
+    ],
+    "a": [
+     "la stabilité"
+    ],
+    "e": [
+     [
+      "Le changement fait peur.",
+      "Il cambiamento fa paura."
+     ],
+     [
+      "C'est un grand changement.",
+      "È un grande cambiamento."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el cambio",
+    "s": [
+     "la transformación",
+     "la evolución"
+    ],
+    "a": [
+     "la estabilidad"
+    ],
+    "e": [
+     [
+      "El cambio es necesario.",
+      "Il cambiamento è necessario."
+     ],
+     [
+      "Ha sido un gran cambio.",
+      "È stato un grande cambiamento."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-futuro",
+   "src": "base",
+   "it": "il futuro",
+   "topic": "società",
+   "en": {
+    "w": "the future",
+    "s": [
+     "tomorrow",
+     "the years ahead"
+    ],
+    "a": [
+     "the past"
+    ],
+    "e": [
+     [
+      "What are your plans for the future?",
+      "Quali sono i tuoi progetti per il futuro?"
+     ],
+     [
+      "The future is uncertain.",
+      "Il futuro è incerto."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "l'avenir",
+    "s": [
+     "le futur",
+     "demain"
+    ],
+    "a": [
+     "le passé"
+    ],
+    "e": [
+     [
+      "Je pense à mon avenir.",
+      "Penso al mio futuro."
+     ],
+     [
+      "L'avenir appartient aux jeunes.",
+      "Il futuro appartiene ai giovani."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el futuro",
+    "s": [
+     "el porvenir",
+     "el mañana"
+    ],
+    "a": [
+     "el pasado"
+    ],
+    "e": [
+     [
+      "Pienso en mi futuro.",
+      "Penso al mio futuro."
+     ],
+     [
+      "El futuro es nuestro.",
+      "Il futuro è nostro."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-il-sogno",
+   "src": "base",
+   "it": "il sogno",
+   "topic": "emozioni",
+   "en": {
+    "w": "the dream",
+    "s": [
+     "the ambition",
+     "the hope"
+    ],
+    "a": [
+     "reality",
+     "nightmare"
+    ],
+    "e": [
+     [
+      "My dream is to live in London.",
+      "Il mio sogno è vivere a Londra."
+     ],
+     [
+      "I had a strange dream last night.",
+      "Stanotte ho fatto un sogno strano."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le rêve",
+    "s": [
+     "l'ambition",
+     "le désir"
+    ],
+    "a": [
+     "le cauchemar",
+     "la réalité"
+    ],
+    "e": [
+     [
+      "Mon rêve est de voyager.",
+      "Il mio sogno è viaggiare."
+     ],
+     [
+      "J'ai fait un rêve bizarre.",
+      "Ho fatto un sogno strano."
+     ]
+    ]
+   },
+   "es": {
+    "w": "el sueño",
+    "s": [
+     "la ilusión",
+     "la meta"
+    ],
+    "a": [
+     "la pesadilla",
+     "la realidad"
+    ],
+    "e": [
+     [
+      "Mi sueño es ser periodista.",
+      "Il mio sogno è fare la giornalista."
+     ],
+     [
+      "Tuve un sueño raro.",
+      "Ho fatto un sogno strano."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-l-obiettivo",
+   "src": "base",
+   "it": "l'obiettivo",
+   "topic": "lavoro",
+   "en": {
+    "w": "the goal",
+    "s": [
+     "the aim",
+     "the target"
+    ],
+    "a": [],
+    "e": [
+     [
+      "My goal is to speak fluent Spanish.",
+      "Il mio obiettivo è parlare spagnolo fluentemente."
+     ],
+     [
+      "We reached our target.",
+      "Abbiamo raggiunto l'obiettivo."
+     ]
+    ]
+   },
+   "fr": {
+    "w": "le but",
+    "s": [
+     "l'objectif",
+     "la cible"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mon but est de devenir traductrice.",
+      "Il mio obiettivo è diventare traduttrice."
+     ],
+     [
+      "Quel est ton objectif ?",
+      "Qual è il tuo obiettivo?"
+     ]
+    ]
+   },
+   "es": {
+    "w": "el objetivo",
+    "s": [
+     "la meta",
+     "el propósito"
+    ],
+    "a": [],
+    "e": [
+     [
+      "Mi objetivo es aprobar.",
+      "Il mio obiettivo è essere promosso."
+     ],
+     [
+      "Alcanzamos nuestra meta.",
+      "Abbiamo raggiunto il nostro obiettivo."
+     ]
+    ]
+   }
+  }
+ ]
+}

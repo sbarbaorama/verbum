@@ -1,0 +1,7 @@
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+
+# local tooling (Claude Code, Impeccable skills, dev server config)
+.claude/
