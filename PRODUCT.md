@@ -29,7 +29,7 @@ Used on a phone, often in short sessions (bus, before class), sometimes offline.
 ## Capabilities and Constraints
 
 - Base vocabulary bundled with the app, updatable later (from the private data repo).
-- Manual word entry; synonyms/antonyms/examples generated via the Claude API with the student's own API key, stored only on the device.
+- Manual word entry. The app must work with no API key: it writes a request the student pastes into the Claude chat of their own subscription, then fills the form from the pasted reply. An API key (paid separately, stored only on the device) is optional and adds one-tap completion.
 - Data stays on the phone; optional sync to a private GitHub repo with a personal access token.
 - Quiz modes: translation (Italian → target language, typed) and spelling (listen, then write).
 - Accents: a wrong or missing accent counts as wrong, but the app says the mistake is only in the accent.

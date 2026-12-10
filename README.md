@@ -3,7 +3,7 @@
 App per il telefono (PWA) per studiare i vocaboli di inglese, francese e spagnolo di una classe terza di liceo linguistico.
 
 - **Voci**: 2448 parole di base tra le più usate (livello B1) in 20 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
-- **Aggiungi**: scrivi una parola italiana e premi «Completa con Claude»: l'app prepara traduzioni, sinonimi, contrari ed esempi. Puoi correggere tutto prima di salvare.
+- **Aggiungi**: scrivi una parola italiana, premi **Copia richiesta**, incollala nella chat di Claude e riporta la risposta con **Incolla risposta**: tutti i campi si compilano da soli. Non serve una chiave API. Puoi anche scrivere a mano, e correggere tutto prima di salvare.
 - **Interroga**: «Come si dice?» (vedi l'italiano, scrivi la traduzione) e «Come si scrive?» (ascolti la parola e la scrivi). Un errore solo di accento conta come sbagliato, ma viene segnato in blu e spiegato; gli errori gravi sono in rosso. Le parole sbagliate tornano prima (ripasso a scatole di Leitner).
 - **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne generazione e sincronizzazione), avvisa quando esce una nuova versione.
 
@@ -34,9 +34,9 @@ Quando pubblichi modifiche, aumenta `VERSION` in `sw.js`: sui telefoni comparir�
 
 Il token e la chiave API restano salvati solo nel browser del telefono (localStorage), mai nel codice.
 
-## Chiave Claude
+## Chiave API (facoltativa)
 
-Crea una chiave su [console.anthropic.com](https://console.anthropic.com) → API Keys e incollala in **Impostazioni**. Il modello predefinito è Claude Opus 5.5 (il più accurato); per spendere meno puoi scegliere Sonnet 5.5 o Haiku 5.5. Ogni parola generata è una sola richiesta. La chiamata parte direttamente dal telefono verso l'API di Anthropic.
+L'app non ne ha bisogno. Serve solo se vuoi il pulsante «Completa con Claude», che compila la voce senza passare dalla chat; si paga a consumo, a parte rispetto all'abbonamento Claude. Crea la chiave su [platform.claude.com](https://platform.claude.com) → API keys e incollala in **Impostazioni → Chiave API**. Il modello predefinito è Claude Opus 5.5 (il più accurato); per spendere meno puoi scegliere Sonnet 5.5 o Haiku 5.5. Ogni parola generata è una sola richiesta. La chiamata parte direttamente dal telefono verso l'API di Anthropic.
 
 ## Aggiornare il vocabolario base nel codice
 
@@ -64,6 +64,7 @@ Poi apri `http://localhost:8777`.
 | `js/app.js` | viste: voci, voce, interrogazione, aggiungi/modifica, impostazioni |
 | `js/store.js` | dati locali, ripasso Leitner, unione dei dati sincronizzati |
 | `js/grade.js` | correzione delle risposte (articoli, accenti, sinonimi) |
+| `js/paste.js` | richiesta da copiare in Claude e lettura della risposta |
 | `js/claude.js` | generazione delle voci con l'API di Claude |
 | `js/sync.js` | sincronizzazione con il repository GitHub privato |
 | `sw.js`, `manifest.webmanifest`, `icons/` | installazione e funzionamento offline |

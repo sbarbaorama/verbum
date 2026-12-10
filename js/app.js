@@ -5,6 +5,7 @@ import {
 import { grade, norm, splitArticle, SPECIAL } from './grade.js';
 import { generateEntry } from './claude.js';
 import { syncNow, pullBase, pushBase } from './sync.js';
+import { buildPrompt, parseReply } from './paste.js';
 
 /* ── helpers ──────────────────────────────────────────────────── */
 const $ = (s, r = document) => r.querySelector(s);
@@ -189,7 +190,14 @@ function renderEditor(id) {
   const el = $('#v-add');
   const existing = id ? getEntry(id) : null;
   const e = existing ? structuredClone(existing) : { it: editorPrefill || '', topic: '', en: {}, fr: {}, es: {} };
+  // A new word is kept as a draft: the student leaves the app to ask Claude and must find it again.
+  let draft = null;
+  if (!existing) {
+    try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch { draft = null; }
+    if (editorPrefill && draft?.it !== editorPrefill) draft = null;
+  }
   editorPrefill = '';
+  const hasKey = !!state.settings.apiKey;
   const block = l => `
     <fieldset class="lang-block" style="--c:var(--${l});border-left:0;border-right:0;border-bottom:0;padding-left:0;padding-right:0">
       <h3>${LANG_NAMES[l]}</h3>
@@ -200,12 +208,19 @@ function renderEditor(id) {
     </fieldset>`;
   el.innerHTML = `
     <h2 class="title">${existing ? 'Modifica voce' : 'Nuova parola'}</h2>
-    <p class="lead">${existing ? 'Correggi o completa la voce.' : 'Scrivi la parola in italiano: Claude prepara traduzioni, sinonimi, contrari ed esempi nelle tre lingue. Puoi correggere tutto prima di salvare.'}</p>
+    <p class="lead">${existing ? 'Correggi o completa la voce.' : 'Scrivi la parola in italiano e fatti preparare la voce da Claude, oppure compila i campi a mano.'}</p>
     <form id="ed" novalidate>
       <label class="field"><span>Parola italiana</span><input name="it" required autocapitalize="off" value="${esc(e.it)}" placeholder="es. la scelta"></label>
       <label class="field"><span>Nota (facoltativa)</span><input name="note" placeholder="significato o contesto, es. «nel senso di decisione»"><small>Aiuta quando la parola ha più significati.</small></label>
-      <button type="button" class="btn primary block" id="gen">${icon('spark')} ${existing ? 'Rigenera con Claude' : 'Completa con Claude'}</button>
-      <div id="gen-msg"></div>
+      ${hasKey ? `<button type="button" class="btn primary block" id="gen">${icon('spark')} ${existing ? 'Rigenera con Claude' : 'Completa con Claude'}</button>` : ''}
+      <span class="lab" style="margin-top:22px">${hasKey ? 'Oppure con la chat di Claude' : 'Con la chat di Claude'}</span>
+      <ol class="steps">
+        <li><button type="button" class="btn ${hasKey ? '' : 'primary '}block" id="copy">Copia richiesta</button></li>
+        <li><a class="btn block" href="https://claude.ai/new" target="_blank" rel="noopener">Apri Claude</a><small>Incolla la richiesta, invia e copia la risposta.</small></li>
+        <li><button type="button" class="btn block" id="paste">Incolla risposta</button></li>
+      </ol>
+      <label class="field" id="box" hidden><span id="box-lab"></span><textarea id="box-text" autocapitalize="off" spellcheck="false"></textarea></label>
+      <div id="gen-msg" aria-live="polite"></div>
       <label class="field" style="margin-top:18px"><span>Argomento</span><input name="topic" value="${esc(e.topic)}" placeholder="es. ambiente" list="topics"></label>
       <datalist id="topics">${[...new Set(entries().map(x => x.topic).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>
       ${LANGS.map(block).join('')}
@@ -213,37 +228,79 @@ function renderEditor(id) {
     </form>`;
   const f = $('#ed', el);
   const val = n => f.elements[n].value.trim();
-  $('#gen', el).onclick = async () => {
+  if (draft) for (const [n, v] of Object.entries(draft)) if (f.elements[n]) f.elements[n].value = v;
+  const keep = () => { if (!existing) localStorage.setItem(DRAFT, JSON.stringify(Object.fromEntries(new FormData(f)))); };
+  f.addEventListener('input', ev => { if (ev.target.id !== 'box-text') keep(); });
+
+  const say = (msg, kind = 'ok') => { $('#gen-msg', el).innerHTML = `<p class="note ${kind}">${esc(msg)}</p>`; };
+  const fillForm = g => {
+    if (g.it) f.elements.it.value = g.it;
+    if (!val('topic')) f.elements.topic.value = g.topic || '';
+    for (const l of LANGS) {
+      if (!g[l]?.w) continue;
+      f.elements[`${l}-w`].value = g[l].w; f.elements[`${l}-s`].value = joinList(g[l].s);
+      f.elements[`${l}-a`].value = joinList(g[l].a); f.elements[`${l}-e`].value = joinEx(g[l].e);
+    }
+    keep();
+    say('Voce pronta. Controllala e premi «Salva la voce».');
+  };
+  const known = () => Object.fromEntries(LANGS.map(l => [l, existing ? '' : val(`${l}-w`)]));
+  // Fallback box, for browsers that do not let the app read or write the clipboard.
+  const box = (label, value) => {
+    const t = $('#box-text', el);
+    $('#box', el).hidden = false; $('#box-lab', el).textContent = label;
+    t.value = value; t.focus(); if (value) t.select();
+    return t;
+  };
+  const read = reply => {
+    try { fillForm(parseReply(reply)); $('#box', el).hidden = true; }
+    catch (err) { say(err.message, 'err'); }
+  };
+  $('#copy', el).onclick = async () => {
+    const it = val('it');
+    if (!it) { f.elements.it.focus(); toast('Scrivi prima la parola italiana.'); return; }
+    keep();
+    const request = buildPrompt(it, val('note'), known());
+    try { await navigator.clipboard.writeText(request); $('#box', el).hidden = true; say('Richiesta copiata. Ora apri Claude e incollala.'); }
+    catch { box('Richiesta da copiare', request); say('Copia il testo qui sopra e incollalo in Claude.'); }
+  };
+  $('#paste', el).onclick = async () => {
+    let reply = '';
+    try { reply = await navigator.clipboard.readText(); } catch { reply = ''; }
+    if (reply.includes('{')) { read(reply); return; }
+    box('Incolla qui la risposta di Claude', '');
+    $('#gen-msg', el).innerHTML = '';
+  };
+  $('#box-text', el).addEventListener('input', ev => {
+    if ($('#box-lab', el).textContent.startsWith('Incolla') && ev.target.value.includes('}')) read(ev.target.value);
+  });
+
+  $('#gen', el)?.addEventListener('click', async () => {
     const it = val('it');
     if (!it) { f.elements.it.focus(); toast('Scrivi prima la parola italiana.'); return; }
     const b = $('#gen', el); if (b.disabled) return; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.lastChild.textContent = ' Sto scrivendo la voce…';
     $('#gen-msg', el).innerHTML = '';
     try {
-      const known = Object.fromEntries(LANGS.map(l => [l, existing ? '' : val(`${l}-w`)]));
-      const g = await generateEntry(it, val('note'), known);
-      f.elements.it.value = g.it || it;
-      if (!val('topic')) f.elements.topic.value = g.topic || '';
-      for (const l of LANGS) {
-        f.elements[`${l}-w`].value = g[l].w; f.elements[`${l}-s`].value = joinList(g[l].s);
-        f.elements[`${l}-a`].value = joinList(g[l].a); f.elements[`${l}-e`].value = joinEx(g[l].e);
-      }
-      $('#gen-msg', el).innerHTML = '<p class="note ok">Voce pronta. Controllala e premi «Salva la voce».</p>';
+      fillForm(await generateEntry(it, val('note'), known()));
     } catch (err) {
       $('#gen-msg', el).innerHTML = `<p class="note err">${esc(err.message)}${/Impostazioni/.test(err.message) ? ' <a href="#/impostazioni">Apri Impostazioni</a>' : ''}</p>`;
     } finally { b.disabled = false; b.removeAttribute('aria-busy'); b.lastChild.textContent = existing ? ' Rigenera con Claude' : ' Completa con Claude'; }
-  };
+  });
   f.onsubmit = ev => {
     ev.preventDefault();
     const it = val('it');
     if (!it) { f.elements.it.focus(); toast('Manca la parola italiana.'); return; }
-    if (!LANGS.some(l => val(`${l}-w`))) { toast('Scrivi almeno una traduzione, oppure usa «Completa con Claude».'); return; }
+    if (!LANGS.some(l => val(`${l}-w`))) { toast('Scrivi almeno una traduzione, oppure fattela preparare da Claude.'); return; }
     const out = { id: existing?.id || newId(it), src: existing?.src === 'base' ? 'base' : 'user', it, topic: val('topic') };
     for (const l of LANGS) out[l] = { w: val(`${l}-w`), s: splitList(val(`${l}-s`)), a: splitList(val(`${l}-a`)), e: splitEx(val(`${l}-e`)) };
     upsertUser(out);
+    if (!existing) localStorage.removeItem(DRAFT);
     toast(existing ? 'Voce aggiornata.' : 'Parola aggiunta al vocabolario.');
     location.hash = '#/voce/' + encodeURIComponent(out.id);
   };
 }
+
+const DRAFT = 'voc.draft';
 
 /* ── quiz ────────────────────────────────────────────────────── */
 const quiz = { running: false, mode: 'dice', n: 10, topic: '', items: [], i: 0, results: [], answered: false };
@@ -356,17 +413,20 @@ function renderSettings() {
   el.innerHTML = `
     <h2 class="title">Impostazioni</h2>
     <form id="st" autocomplete="off">
-      <span class="lab" style="margin-top:22px">Claude (per completare le parole nuove)</span>
-      <label class="field"><span>Chiave API Anthropic</span><input name="apiKey" type="password" value="${esc(s.apiKey)}" placeholder="sk-ant-…"><small>Resta solo su questo telefono. La crei su console.anthropic.com → API Keys.</small></label>
-      <label class="field"><span>Modello</span><select name="model">
-        ${[['claude-opus-5-5', 'Claude Opus 5.5 (più accurato)'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (più economico)']].map(([v, t]) => `<option value="${v}" ${s.model === v ? 'selected' : ''}>${t}</option>`).join('')}
-      </select></label>
       <span class="lab" style="margin-top:28px">Repository GitHub privato</span>
       <label class="field"><span>Utente o organizzazione</span><input name="ghOwner" autocapitalize="off" value="${esc(s.ghOwner)}" placeholder="es. mario-rossi"></label>
       <label class="field"><span>Repository</span><input name="ghRepo" autocapitalize="off" value="${esc(s.ghRepo)}" placeholder="es. vocabolario-dati"></label>
       <label class="field"><span>Token di accesso</span><input name="ghToken" type="password" value="${esc(s.ghToken)}" placeholder="github_pat_…"><small>Token «fine-grained» limitato a quel solo repository, permesso Contents: lettura e scrittura.</small></label>
       <label class="field"><span>File dei tuoi dati</span><input name="ghPath" value="${esc(s.ghPath)}"></label>
       <label class="field"><span>File del vocabolario base</span><input name="ghBasePath" value="${esc(s.ghBasePath)}"></label>
+      <details class="more-set" ${s.apiKey ? 'open' : ''}>
+        <summary>Chiave API (facoltativa, a pagamento)</summary>
+        <p class="muted">L'app funziona senza. Con una chiave, in «Aggiungi» compare «Completa con Claude», che compila la voce da solo; si paga a parte rispetto all'abbonamento Claude.</p>
+        <label class="field"><span>Chiave API Anthropic</span><input name="apiKey" type="password" value="${esc(s.apiKey)}" placeholder="sk-ant-…"><small>Resta solo su questo telefono. La crei su platform.claude.com → API keys.</small></label>
+        <label class="field"><span>Modello</span><select name="model">
+          ${[['claude-opus-5-5', 'Claude Opus 5.5 (più accurato)'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (più economico)']].map(([v, t]) => `<option value="${v}" ${s.model === v ? 'selected' : ''}>${t}</option>`).join('')}
+        </select></label>
+      </details>
       <button class="btn primary block" type="submit">Salva impostazioni</button>
     </form>
     <hr class="rule">
