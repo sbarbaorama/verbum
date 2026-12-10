@@ -1,7 +1,7 @@
 // Verbum service worker.
 // The app always tries the network first and falls back to this cached copy when offline.
 // Bump VERSION when you publish changes: open apps then show "Nuova versione · Aggiorna".
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'verbum-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',

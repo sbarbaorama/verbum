@@ -48,7 +48,6 @@ function setLang(l) {
 }
 function updateHead() {
   $('#lang-name').textContent = LANG_NAMES[lang];
-  $('#lang-flag use').setAttribute('href', '#f-' + lang);
   const c = counts(lang);
   $('#lang-count').innerHTML = `${c.total} voci · ${c.due ? `<b>${c.due}</b> da ripassare` : 'nessun ripasso oggi'}`;
 }
@@ -315,6 +314,7 @@ function renderQuestion() {
     inp.readOnly = true;
     $('#fb', el).innerHTML = feedback(r, d.w, inp.value, L);
     $('#go', el).textContent = quiz.i + 1 < quiz.items.length ? 'Prossima parola' : 'Vedi il risultato';
+    $('#go', el).classList.add('next'); // ink, not the language colour: after grading, only the pens may be red or blue
     el.querySelectorAll('.keys button').forEach(b => b.disabled = true);
     $('.q-bar', el).children[quiz.i].className = r.status === 'ok' ? 'done' : r.status;
     $('#go', el).focus();

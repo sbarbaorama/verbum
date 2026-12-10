@@ -144,7 +144,7 @@ The world explicitly rejects the category default of rounded flashcards on grey 
 
 **Key Characteristics:**
 - Cool paper ground, near-black ink, 1px ink rules.
-- One binding colour per language, taken from its national flag (EN Union Jack red, FR French blue, ES Spanish yellow), applied flat; the active language drives `--lang`. A small flag sits on each thumb tab and before the language name in the header.
+- One binding colour per language, taken from its national flag (EN Union Jack red, FR French blue, ES Spanish yellow), applied flat; the active language drives `--lang`. A small flag at its true proportions (Union Jack 2:1 at 22 by 11px, France and Spain 3:2 at 18 by 12px) sits on each thumb tab; the header carries the language name only.
 - Square corners everywhere; zero shadows.
 - Serif for entries and content, narrow grotesk in tracked capitals for labels and controls.
 - Lexicographic marks as content: ≈ synonyms, ≠ antonyms, the headword set bold inside italic examples.
@@ -229,7 +229,7 @@ Every corner is square (0px), including fields (native rounding is reset), butto
 Plain, typographic, square.
 - **Shape:** square corners (0px), 1px border, 50px minimum height, 20px horizontal padding.
 - **Default:** transparent fill, ink border and text, label-button type in tracked capitals.
-- **Primary:** filled with the active language cloth, white text. Full-width (`block`) for the main action of a view.
+- **Primary:** filled with the active language cloth, its `-on` text colour. After a quiz answer is graded the button turns ink ("Prossima parola"), and the quiz progress bar marks correct answers in ink, so red and blue on that screen belong only to the pens. Full-width (`block`) for the main action of a view.
 - **Disabled:** struck through and faded to 55%, not-allowed cursor.
 - **Busy:** progress cursor; the leading icon spins.
 - **Focus:** printed brackets [ ] drawn in the active language colour at the control's left and right edges (white on filled controls); no outline.
@@ -254,7 +254,7 @@ Plain, typographic, square.
 - **Bottom nav:** paper background, 1px ink top rule, 4 equal columns, stroke icon above a tracked-capital label in ink-2. The current section takes the language colour and its label is underlined (2px, 5px offset).
 
 ### Thumb-Index Tabs (signature)
-Three vertical cloth rectangles fixed to the right edge at mid-height, 6px apart, each in its own language colour with a 21 by 14px flag above vertical tracked capitals (EN, FR, ES). The active tab widens from 34px to 44px with a 0.3s ease-out. Switching tabs re-binds the app: the header and every `--lang` role change colour together (header fill eases over 0.35s).
+Three vertical cloth rectangles fixed to the right edge at mid-height, 6px apart, each in its own language colour with its flag above vertical tracked capitals (EN, FR, ES). The active tab widens from 34px to 44px with a 0.3s ease-out. Switching tabs re-binds the app: the header and every `--lang` role change colour together (header fill eases over 0.35s).
 
 ### Word List Row
 Target word in bold serif, Italian gloss under it in label-meta ink-2, memory ramp right-aligned. A row due for review carries a 7px solid square in the language colour after the word; user-added words carry a small "mia" tag in the language colour.
