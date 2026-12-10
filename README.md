@@ -5,7 +5,7 @@ App per il telefono (PWA) per studiare i vocaboli di inglese, francese e spagnol
 - **Voci**: 2448 parole di base tra le più usate (livello B1) in 20 argomenti, ognuna con traduzione nelle tre lingue, sinonimi (≈), contrari (≠) ed esempi tradotti. Le linguette EN / FR / ES sul bordo destro cambiano lingua.
 - **Aggiungi**: scrivi una parola italiana, premi **Copia richiesta**, incollala nella chat di Claude e riporta la risposta con **Incolla risposta**: tutti i campi si compilano da soli. Non serve una chiave API. Puoi anche scrivere a mano, e correggere tutto prima di salvare.
 - **Interroga**: «Come si dice?» (vedi l'italiano, scrivi la traduzione) e «Come si scrive?» (ascolti la parola e la scrivi). Un errore solo di accento conta come sbagliato, ma viene segnato in blu e spiegato; gli errori gravi sono in rosso. Le parole sbagliate tornano prima (ripasso a scatole di Leitner).
-- **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne generazione e sincronizzazione), avvisa quando esce una nuova versione.
+- **PWA completa**: installabile (pulsante in Impostazioni o banner del browser), scorciatoie «Interroga» e «Aggiungi» dall'icona, funziona offline (tranne la chat di Claude e la sincronizzazione), avvisa quando esce una nuova versione.
 
 Quando pubblichi modifiche, aumenta `VERSION` in `sw.js`: sui telefoni comparirà «Nuova versione · Aggiorna».
 
@@ -32,11 +32,11 @@ Quando pubblichi modifiche, aumenta `VERSION` in `sw.js`: sui telefoni comparir�
 4. **Sincronizza ora** salva le tue parole e i progressi in `vocabolario.json` nel repo privato (e unisce quello che c'è già, così puoi usare più dispositivi).
 5. **Copia il vocabolario base nel repository** crea `base-vocab.json` nel repo privato: da lì puoi modificarlo o ampliarlo e poi, sul telefono, premere **Aggiorna il vocabolario base dal repository**.
 
-Il token e la chiave API restano salvati solo nel browser del telefono (localStorage), mai nel codice.
+Il token resta salvato solo nel browser del telefono (localStorage), mai nel codice.
 
-## Chiave API (facoltativa)
+## Costi
 
-L'app non ne ha bisogno. Serve solo se vuoi il pulsante «Completa con Claude», che compila la voce senza passare dalla chat; si paga a consumo, a parte rispetto all'abbonamento Claude. Crea la chiave su [platform.claude.com](https://platform.claude.com) → API keys e incollala in **Impostazioni → Chiave API**. Il modello predefinito è Claude Opus 5.5 (il più accurato); per spendere meno puoi scegliere Sonnet 5.5 o Haiku 5.5. Ogni parola generata è una sola richiesta. La chiamata parte direttamente dal telefono verso l'API di Anthropic.
+Nessuna chiave API e nessun costo aggiuntivo: le parole nuove si completano con la chat di Claude del proprio abbonamento (o a mano).
 
 ## Aggiornare il vocabolario base nel codice
 
@@ -65,7 +65,6 @@ Poi apri `http://localhost:8777`.
 | `js/store.js` | dati locali, ripasso Leitner, unione dei dati sincronizzati |
 | `js/grade.js` | correzione delle risposte (articoli, accenti, sinonimi) |
 | `js/paste.js` | richiesta da copiare in Claude e lettura della risposta |
-| `js/claude.js` | generazione delle voci con l'API di Claude |
 | `js/sync.js` | sincronizzazione con il repository GitHub privato |
 | `sw.js`, `manifest.webmanifest`, `icons/` | installazione e funzionamento offline |
 | `data/base-vocab.json` | vocabolario base (generato da `tools/build_base.py` e `tools/vocab/`) |

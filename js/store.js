@@ -17,8 +17,13 @@ export const state = {
   user: read(K.user, []),          // words added by the student (or edited copies of base words)
   hidden: read(K.hidden, []),      // ids of base words the student deleted
   progress: read(K.progress, {}),  // "id|lang" -> {box, due, ok, ko, last}
-  settings: Object.assign({ lang: 'fr', model: 'claude-opus-5-5', apiKey: '', ghOwner: 'sbarbaorama', ghRepo: 'verbum-data', ghToken: '', ghPath: 'vocabolario.json', ghBasePath: 'base-vocab.json', lastSync: null }, read(K.settings, {})),
+  settings: Object.assign({ lang: 'fr', ghOwner: 'sbarbaorama', ghRepo: 'verbum-data', ghToken: '', ghPath: 'vocabolario.json', ghBasePath: 'base-vocab.json', lastSync: null }, read(K.settings, {})),
 };
+// Earlier versions could store a Claude API key: the app no longer uses one, so erase it.
+if ('apiKey' in state.settings || 'model' in state.settings) {
+  delete state.settings.apiKey; delete state.settings.model;
+  write(K.settings, state.settings);
+}
 
 export function saveUser() { write(K.user, state.user); }
 export function saveHidden() { write(K.hidden, state.hidden); }

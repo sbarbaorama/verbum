@@ -3,7 +3,6 @@ import {
   prog, isDue, record, pickQuiz, counts, loadBundledBase, useBundledBase, saveSettings, saveProgress, exportAll, mergeAll,
 } from './store.js';
 import { grade, norm, splitArticle, SPECIAL } from './grade.js';
-import { generateEntry } from './claude.js';
 import { syncNow, pullBase, pushBase } from './sync.js';
 import { buildPrompt, parseReply } from './paste.js';
 
@@ -197,7 +196,6 @@ function renderEditor(id) {
     if (editorPrefill && draft?.it !== editorPrefill) draft = null;
   }
   editorPrefill = '';
-  const hasKey = !!state.settings.apiKey;
   const block = l => `
     <fieldset class="lang-block" style="--c:var(--${l});border-left:0;border-right:0;border-bottom:0;padding-left:0;padding-right:0">
       <h3>${LANG_NAMES[l]}</h3>
@@ -212,10 +210,9 @@ function renderEditor(id) {
     <form id="ed" novalidate>
       <label class="field"><span>Parola italiana</span><input name="it" required autocapitalize="off" value="${esc(e.it)}" placeholder="es. la scelta"></label>
       <label class="field"><span>Nota (facoltativa)</span><input name="note" placeholder="significato o contesto, es. «nel senso di decisione»"><small>Aiuta quando la parola ha più significati.</small></label>
-      ${hasKey ? `<button type="button" class="btn primary block" id="gen">${icon('spark')} ${existing ? 'Rigenera con Claude' : 'Completa con Claude'}</button>` : ''}
-      <span class="lab" style="margin-top:22px">${hasKey ? 'Oppure con la chat di Claude' : 'Con la chat di Claude'}</span>
+      <span class="lab" style="margin-top:22px">Con la chat di Claude</span>
       <ol class="steps">
-        <li><button type="button" class="btn ${hasKey ? '' : 'primary '}block" id="copy">Copia richiesta</button></li>
+        <li><button type="button" class="btn primary block" id="copy">Copia richiesta</button></li>
         <li><a class="btn block" href="https://claude.ai/new" target="_blank" rel="noopener">Apri Claude</a><small>Incolla la richiesta, invia e copia la risposta.</small></li>
         <li><button type="button" class="btn block" id="paste">Incolla risposta</button></li>
       </ol>
@@ -273,18 +270,6 @@ function renderEditor(id) {
   };
   $('#box-text', el).addEventListener('input', ev => {
     if ($('#box-lab', el).textContent.startsWith('Incolla') && ev.target.value.includes('}')) read(ev.target.value);
-  });
-
-  $('#gen', el)?.addEventListener('click', async () => {
-    const it = val('it');
-    if (!it) { f.elements.it.focus(); toast('Scrivi prima la parola italiana.'); return; }
-    const b = $('#gen', el); if (b.disabled) return; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.lastChild.textContent = ' Sto scrivendo la voce…';
-    $('#gen-msg', el).innerHTML = '';
-    try {
-      fillForm(await generateEntry(it, val('note'), known()));
-    } catch (err) {
-      $('#gen-msg', el).innerHTML = `<p class="note err">${esc(err.message)}${/Impostazioni/.test(err.message) ? ' <a href="#/impostazioni">Apri Impostazioni</a>' : ''}</p>`;
-    } finally { b.disabled = false; b.removeAttribute('aria-busy'); b.lastChild.textContent = existing ? ' Rigenera con Claude' : ' Completa con Claude'; }
   });
   f.onsubmit = ev => {
     ev.preventDefault();
@@ -419,14 +404,6 @@ function renderSettings() {
       <label class="field"><span>Token di accesso</span><input name="ghToken" type="password" value="${esc(s.ghToken)}" placeholder="github_pat_…"><small>Token «fine-grained» limitato a quel solo repository, permesso Contents: lettura e scrittura.</small></label>
       <label class="field"><span>File dei tuoi dati</span><input name="ghPath" value="${esc(s.ghPath)}"></label>
       <label class="field"><span>File del vocabolario base</span><input name="ghBasePath" value="${esc(s.ghBasePath)}"></label>
-      <details class="more-set" ${s.apiKey ? 'open' : ''}>
-        <summary>Chiave API (facoltativa, a pagamento)</summary>
-        <p class="muted">L'app funziona senza. Con una chiave, in «Aggiungi» compare «Completa con Claude», che compila la voce da solo; si paga a parte rispetto all'abbonamento Claude.</p>
-        <label class="field"><span>Chiave API Anthropic</span><input name="apiKey" type="password" value="${esc(s.apiKey)}" placeholder="sk-ant-…"><small>Resta solo su questo telefono. La crei su platform.claude.com → API keys.</small></label>
-        <label class="field"><span>Modello</span><select name="model">
-          ${[['claude-opus-5-5', 'Claude Opus 5.5 (più accurato)'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (più economico)']].map(([v, t]) => `<option value="${v}" ${s.model === v ? 'selected' : ''}>${t}</option>`).join('')}
-        </select></label>
-      </details>
       <button class="btn primary block" type="submit">Salva impostazioni</button>
     </form>
     <hr class="rule">
@@ -454,7 +431,7 @@ function renderSettings() {
   const f = $('#st', el);
   f.onsubmit = ev => {
     ev.preventDefault();
-    for (const k of ['apiKey', 'model', 'ghOwner', 'ghRepo', 'ghToken', 'ghPath', 'ghBasePath']) s[k] = f.elements[k].value.trim();
+    for (const k of ['ghOwner', 'ghRepo', 'ghToken', 'ghPath', 'ghBasePath']) s[k] = f.elements[k].value.trim();
     saveSettings(); toast('Impostazioni salvate.');
   };
   const run = async (btn, fn) => {
@@ -513,7 +490,7 @@ window.addEventListener('appinstalled', () => { installEvent = null; toast('Verb
 
 const setOnline = () => document.body.classList.toggle('offline', !navigator.onLine);
 window.addEventListener('online', () => { setOnline(); toast('Di nuovo online.'); });
-window.addEventListener('offline', () => { setOnline(); toast('Sei offline: puoi studiare e interrogarti, la generazione e la sincronizzazione aspettano la connessione.', 5000); });
+window.addEventListener('offline', () => { setOnline(); toast('Sei offline: puoi studiare e interrogarti, Claude e la sincronizzazione aspettano la connessione.', 5000); });
 
 async function registerSW() {
   if (!('serviceWorker' in navigator)) return;
